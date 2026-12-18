@@ -1,10 +1,22 @@
 # Rive · Fleet collections in Abidjan
 
-**[Open the live dashboard](https://rive-fleet.ansarctica.workers.dev/) · [Full walkthrough · 4:39](https://rive-fleet.ansarctica.workers.dev/demo) · [Try the driver app](https://rive-fleet.ansarctica.workers.dev/driver)**
+**[Open the live dashboard](https://rive-fleet.ansarctica.workers.dev/) · [Watch with subtitles · 4:39](https://rive-fleet.ansarctica.workers.dev/demo) · [Try the driver app](https://rive-fleet.ansarctica.workers.dev/driver)**
 
-At the 08:00 close in Abidjan on 22 February 2027, **nine drivers owe 321,000 FCFA**. Seven can receive a reminder. Two need a closer look. One driver says he already paid, and another reported a breakdown on three days when his car recorded trips.
+**Nine drivers owe 321,000 FCFA. Seven can receive a reminder. Two need a closer look.** At the 08:00 close in Abidjan on 22 February 2027, one driver says he already paid. Another reported a breakdown on three days when his car recorded trips.
 
-**Rive calculates each balance from contracts and receipts.** Ask Rive can explain the figures and link to the evidence. Operations decides whom to contact. All data is fictional.
+Rive calculates each balance from contracts and receipts. The assistant explains the figures and links to the evidence. Operations decides whom to contact.
+
+### 1 · Ask Rive who earned the most · 24s
+
+https://github.com/user-attachments/assets/2abbdeef-2329-4cb3-b2cc-f13e3008d507
+
+The recorded AI answer ranks drivers by gross fares. Open Ouattara’s account to confirm **940,100 FCFA** in fares over 405 trips. He still owes **68,000 FCFA**. Because he reported a missing payment, the French draft asks for a receipt before any reminder.
+
+### 2 · Trace a cash receipt manually · 23s
+
+https://github.com/user-attachments/assets/d04003d3-1716-4696-a1ce-180e002788fe
+
+Search for **WA-11**. The cashier corrected Bamba’s payment from 22,000 to **20,000 FCFA**. Follow the split across two days, then see how a later receipt cleared the last 2,000.
 
 <details>
 <summary><strong>Play the full walkthrough on GitHub · 4:39</strong></summary>
@@ -17,7 +29,7 @@ Turn on sound for English narration. The [chapter player](https://rive-fleet.ans
 
 </details>
 
-The dashboard opens in French. Select **EN** for English. No sign-in or installation is required. Each browser gets a separate fictional fleet. **Share** gives anyone with the link permission to view and change that copy. No money moves and no message goes to a driver.
+The dashboard opens in French with fictional data. Select **EN** for English. No sign-in or installation is required. Each browser gets a separate fictional fleet. **Share** gives anyone with the link permission to view and change that copy. No money moves and no message goes to a driver.
 
 **En français** · [Démonstration sous-titrée](https://rive-fleet.ansarctica.workers.dev/demo?lang=fr) · [Fiche pratique](docs/quick-fr.pdf) · [Rapport et 22 soldes](docs/sample-fr.pdf) · [Schéma du système](docs/part-a/system-fr.pdf) · [Choix de rapprochement](docs/assumptions-fr.md)
 
@@ -249,6 +261,6 @@ The first command rebuilds both reports and five CSVs from the bundled files. Th
 
 I designed the product and the morning workflow. I used Codex for implementation, automated checks, the walkthrough and help preparing the provider research and bilingual documentation.
 
-I tried **“top 5 earners last 3 weeks”** myself. The first answer took about 20 seconds, too long for a routine question. I asked for a faster approach. Rive now calculates that ranking from recorded fares for the last three complete Monday–Sunday weeks. One later browser test displayed the chart in 1.57 seconds. That is a single observation. The walkthrough labels its [recorded reply](authoring/recorded-ranking.json) as a replay.
+I tried **“top 5 earners last 3 weeks”** myself. The first answer took about 20 seconds, too long for a routine question. I asked for a faster approach. Rive now calculates that ranking from recorded fares for the last three complete Monday–Sunday weeks. One later browser test displayed the chart in 1.57 seconds. That is a single observation. Both the short Ask Rive clip and the narrated walkthrough use the same [recorded reply](authoring/recorded-ranking.json), labelled on screen.
 
 A separate automated calculation from the raw exports matched all 22 balances, 438 opening and daily rows and 413 allocations under the documented assumptions. An early assistant answer mixed up how much of 2 February had been paid. The checks now distinguish the 3,000 FCFA applied from the 8,000 still outstanding. The [optional cash extraction tool](tools/ai_cash.py) suggests entries for a cashier to review. Staff remain responsible for disputed matches, waivers and contact decisions.

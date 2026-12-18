@@ -2,6 +2,8 @@
 
 [Project and results](README.md) · [Hosted dashboard](https://rive-fleet.ansarctica.workers.dev/) · [Cloud deployment](cloud/README.md)
 
+The two short demonstrations are included as silent, captioned MP4 files. Open [Ask Rive](docs/demo/ask-rive.mp4) to follow a recorded ranking back to the trip data, or [Trace a receipt](docs/demo/trace-a-receipt.mp4) to follow a cash correction by hand.
+
 These instructions cover the local Python server, the offline copy and optional development tools. Links to `127.0.0.1` open a running local server.
 
 **For the local app, extract the folder and open [Start Rive.command](Start%20Rive.command) on Mac or [Start Rive.bat](Start%20Rive.bat) on Windows.** Python 3.10+ and a current browser are enough. The app opens in French. Select EN for English. From a terminal, run `python3 run.py --open` in this folder. The [local address](http://127.0.0.1:8471/) works while the server is running.
