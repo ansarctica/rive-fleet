@@ -24,12 +24,12 @@ All visitors share the same estimated OpenAI allowance. Open Ask Rive to see tod
 
 | Limit | Scope |
 | --- | --- |
-| $0.80 | All cloud visitors together, resets at midnight UTC |
+| $1.00 | All cloud visitors together, resets at midnight UTC |
 | $4.00 | Cumulative cloud spending, including prior usage |
-| $0.05 | One question, including follow-ups by the model and any verification retry |
+| $0.10 | One question, including follow-ups by the model and any verification retry |
 | $0.50 | Separate cumulative allowance for local servers using the supplied split configuration |
 
-Ask Rive requests [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) on GPT-6 Luna with Medium reasoning. Fast costs [twice the Standard token rates](https://developers.openai.com/api/docs/models/gpt-6-luna). If the Fast reservation would exceed the per-question allowance, Rive checks whether the call fits at Standard rates before sending. An answer displays **Fast** when the provider confirms it on every call.
+Ask Rive uses GPT‑6 Luna with High reasoning and requests [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) for interactive questions. It estimates spending using [GPT‑6 Luna rates](https://developers.openai.com/api/docs/models/gpt-6-luna). For requests larger than 260,000 bytes, Rive asks OpenAI to count the input tokens. If the Fast estimate exceeds the remaining budget for a question, Rive checks whether Standard fits before requesting a reply. An answer displays **Fast** when the provider confirms it on every call.
 
 The hosted app accepts up to three concurrent investigations and ten paid submissions per minute across all visitors. It reserves the estimated cost before each model call, then adjusts both counters using reported token usage and service tier. A call crossing midnight settles against its original UTC day. Missing usage can leave the reservation in place. A new browser, a demo reset or a redeployment keeps the same spending counters.
 

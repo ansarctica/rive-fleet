@@ -96,7 +96,8 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(assistant.MODEL, "gpt-6-luna")
         self.assertEqual(preview["profile"]["model"], assistant.MODEL)
-        self.assertEqual(preview["profile"]["reasoning"], "medium")
+        self.assertEqual(preview["profile"]["reasoning"], "high")
+        self.assertEqual(preview["profile"]["serviceTier"], "fast")
         self.assertFalse(
             {"fallbacks", "models", "efforts"}.intersection(preview["profile"])
         )
@@ -124,7 +125,7 @@ class AssistantTests(unittest.TestCase):
             preview["payload"],
             preview["links"],
             model=assistant.MODEL,
-            reasoning="medium",
+            reasoning="high",
         )
 
     @patch.object(assistant, "generate")
@@ -211,7 +212,7 @@ class AssistantTests(unittest.TestCase):
             {"model": "gpt-5.6-luna"},
             {"model": "gpt-6.2-sol"},
             {"reasoning": "max"},
-            {"reasoning": "high"},
+            {"reasoning": "medium"},
             {"reasoning": "low"},
             {"reasoning": "auto"},
             {"reasoning": ["max"]},
@@ -232,7 +233,7 @@ class AssistantTests(unittest.TestCase):
                 status, result = self.post(second)
                 self.assertEqual(
                     (status, result["model"], result["reasoning"]),
-                    (200, assistant.MODEL, "medium"),
+                    (200, assistant.MODEL, "high"),
                 )
                 run.update(
                     {"op": "note", "rev": 0, "key": "claim05", "note": "Checking"},

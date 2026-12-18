@@ -49,7 +49,7 @@ class LookupTests(unittest.TestCase):
             }
             investigated = assistant.answer(self.report, deep)
             generate.assert_called_once_with(
-                preview["payload"], preview["links"], model=assistant.MODEL, reasoning="medium"
+                preview["payload"], preview["links"], model=assistant.MODEL, reasoning="high"
             )
             self.assertEqual(investigated["model"], assistant.MODEL)
             self.assertEqual(investigated["answer"], result["answer"])

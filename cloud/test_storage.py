@@ -167,11 +167,15 @@ class HostedTests(unittest.TestCase):
 
     def test_daily_limit_is_shared_and_survives_reset_and_restart(self):
         usage = self.store.usage()
-        self.assertEqual(usage["daily"], 800_000_000)
+        self.assertEqual(usage["daily"], 1_000_000_000)
         self.assertEqual(usage["limit"], 4_000_000_000)
-        self.assertEqual(usage["perQuestion"], 50_000_000)
+        self.assertEqual(usage["perQuestion"], 100_000_000)
         self.store.spend(100_000_000, reserving=True)
         self.other.spend(700_000_000, reserving=True)
+        # Upgrading a demo at the former cap leaves exactly $0.20 today.
+        initialize(self.db)
+        self.assertEqual(self.store.usage()["today"], 800_000_000)
+        self.other.spend(200_000_000, reserving=True)
         for demo in (False, True):
             run.update({"op": "reset", "rev": 0}, demo, store=self.store)
         initialize(self.db)
@@ -258,10 +262,10 @@ class HostedTests(unittest.TestCase):
             self.assertEqual(self.other.usage()["today"], next_call)
             self.assertEqual(self.other.usage()["nano"], settled + next_call)
 
-    def test_lifetime_limit_still_applies_after_five_days(self):
-        for day in range(5):
+    def test_lifetime_limit_still_applies_after_four_days(self):
+        for day in range(4):
             self.store.spend(DAILY_LIMIT, day=day, reserving=True)
-        with patch("cloud.storage.utc_day", return_value=5):
+        with patch("cloud.storage.utc_day", return_value=4):
             meter = CloudMeter(self.other, None)
             self.assertEqual(self.other.usage()["today"], 0)
             self.assertTrue(meter.exhausted())

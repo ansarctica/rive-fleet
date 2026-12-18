@@ -80,7 +80,7 @@ def run_checks(page):
             route.fulfill(
                 json={
                     "rev": 0,
-                    "model": "gpt-6-luna", "reasoning": "medium",
+                    "model": "gpt-6-luna", "reasoning": "high",
                     "answer": "LBP-09 owes 85,000 FCFA [1]. <em>See account</em>",
                     "citations": ["LBP-09"],
                     "links": [{"type": "driver", "id": "LBP-09"}],

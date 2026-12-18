@@ -54,14 +54,14 @@ def check(origin="http://127.0.0.1:8787"):
         desk.goto(origin + "/#ask")
         desk.wait_for_selector("#cloudEstimate:not(:empty)")
         estimate = desk.inner_text("#cloudEstimate")
-        assert "$0.80" in estimate and "$4.00" in estimate
+        assert "$1.00" in estimate and "$4.00" in estimate
         capture(desk, "ask-fr")
         desk.click('[data-act="close"]')
         original = switch_link(desk, "/driver")
         desk.click('[data-act="lang:1"]')
         desk.click('[data-act="assist"]')
         desk.wait_for_selector("#cloudEstimate:not(:empty)")
-        assert "$0.80" in desk.inner_text("#cloudEstimate")
+        assert "$1.00" in desk.inner_text("#cloudEstimate")
         capture(desk, "ask-en")
         desk.fill("#ask textarea", "How much does LBP-09 owe?")
         desk.click(".aiAccess > summary")

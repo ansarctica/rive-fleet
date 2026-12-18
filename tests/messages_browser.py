@@ -115,7 +115,7 @@ def exercise(page, backup, offline=False):
             page.route("**/assistant", lambda r: r.fulfill(
                 json={"answer": "Check the receipt.", "rev": 2, "links": [],
                       "model": "gpt-6-luna",
-                      "reasoning": "medium"}))
+                      "reasoning": "high"}))
         with page.expect_response("**/assistant", timeout=250000) as answer:
             submit("ask")
         assert answer.value.ok, answer.value.text()

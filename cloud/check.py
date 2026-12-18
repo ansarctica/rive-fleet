@@ -103,12 +103,17 @@ def check(origin="http://127.0.0.1:8787"):
     print("Driver account, scope and switching passed.")
     before = m.call("/usage")
     assert (before["daily"], before["limit"], before["perQuestion"]) == (
-        800_000_000,
+        1_000_000_000,
         4_000_000_000,
-        50_000_000,
+        100_000_000,
     )
-    m.call("/assistant/preview", dict(q, reasoning="high"), 400)
-    assert m.call("/assistant/preview", q)["profile"]["model"] == "gpt-6-luna"
+    m.call("/assistant/preview", dict(q, reasoning="medium"), 400)
+    profile = m.call("/assistant/preview", q)["profile"]
+    assert (profile["model"], profile["reasoning"], profile["serviceTier"]) == (
+        "gpt-6-luna",
+        "high",
+        "fast",
+    )
     ranking = m.call(
         "/assistant/preview", dict(q, question="top 5 earners last 3 weeks")
     )

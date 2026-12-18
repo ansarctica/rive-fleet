@@ -42,7 +42,7 @@ def success(*items, **overrides):
     return 200, {
         "status": "completed",
         "model": "gpt-6-luna-2026-12-01",
-        "reasoning": {"effort": "medium"},
+        "reasoning": {"effort": "high"},
         "service_tier": "fast",
         "usage": USAGE,
         "output": list(items) or [message()],
@@ -108,7 +108,7 @@ class ApiTests(unittest.TestCase):
         self.assertNotIn(KEY.encode(), content)
         body = json.loads(content)
         self.assertEqual(body["model"], "gpt-6-luna")
-        self.assertEqual(body["reasoning"], {"effort": "medium"})
+        self.assertEqual(body["reasoning"], {"effort": "high"})
         self.assertFalse(body["store"])
         self.assertEqual(body["service_tier"], "fast")
         self.assertEqual(body["max_output_tokens"], 1024)
@@ -151,7 +151,7 @@ class ApiTests(unittest.TestCase):
             ),
             (success(status="incomplete"), "incomplete"),
             (success(model="gpt-6.2-sol"), "runtime"),
-            (success(reasoning={"effort": "high"}), "runtime"),
+            (success(reasoning={"effort": "medium"}), "runtime"),
             (success({"type": "web_search_call"}), "runtime"),
         ):
             with (
@@ -270,13 +270,21 @@ class ApiTests(unittest.TestCase):
                 self.assertEqual(meter.tiers == {"fast"}, tier == "priority")
 
     def test_oversize_fast_reservation_chooses_standard_before_send(self):
-        with patch.object(
-            api, "exchange", return_value=success(service_tier="default")
-        ) as send:
-            ask({"question": "X" * 210000})
-        send.assert_called_once()
-        self.assertEqual(json.loads(send.call_args.args[1])["service_tier"], "default")
-        self.assertEqual(budget.update(0), 16000)
+        # A fresh question fits Fast above the old 5-cent ceiling. A later
+        # call with only 5 cents left must still choose Standard before sending.
+        for prior, tier in ((0, "fast"), (50_000_000, "default")):
+            with (
+                self.subTest(tier=tier),
+                budget.question() as meter,
+                patch.object(
+                    api, "exchange", return_value=success(service_tier=tier)
+                ) as send,
+            ):
+                meter.spent = prior
+                ask({"question": "X" * 210000})
+                send.assert_called_once()
+                self.assertEqual(json.loads(send.call_args.args[1])["service_tier"], tier)
+                self.assertEqual(meter.spent, prior + budget.cost(USAGE, tier=tier))
 
     def test_price_includes_cache_reads_writes_and_output_once(self):
         self.assertEqual(
@@ -346,9 +354,10 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(send.call_count, 6)
         with budget.question() as fresh:
             self.assertEqual(fresh.calls, 0)
-            fresh.reserve(240000, 4096)
+            self.assertEqual(budget.PER_QUESTION, 100_000_000)
+            fresh.reserve(240000, 4096, tier="fast")
             with self.assertRaisesRegex(api.Failure, "^question_budget$"):
-                fresh.reserve(240000, 4096)
+                fresh.reserve(240000, 4096, tier="fast")
 
     def test_big_context_is_counted_before_generation(self):
         with patch.object(
@@ -363,10 +372,10 @@ class ApiTests(unittest.TestCase):
         self.assertNotIn("count", generate.kwargs)
         self.assertEqual(budget.update(0), budget.cost(USAGE, tier="fast"))
         with patch.object(
-            api, "exchange", return_value=(200, {"input_tokens": 300000})
+            api, "exchange", return_value=(200, {"input_tokens": 410000})
         ) as send:
             with self.assertRaisesRegex(api.Failure, "^question_budget$"):
-                ask({"question": "X" * 295000})
+                ask({"question": "X" * 420000})
             send.assert_called_once()
 
     def test_callers_cannot_override_settings(self):

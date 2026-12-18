@@ -40,7 +40,7 @@ Try “If LBP-11 pays 20,000 FCFA now, what would he still owe?” Rive applies 
 
 Up to three independent questions can overlap. While a reply is pending, a new question in that conversation omits history. Afterward you can continue from the latest successful independent question. The tab keeps up to four exchanges for the same scope and ledger revision. Uncheck **Include prior questions and answers** to omit them or select **Clear** to discard them.
 
-**GPT‑6 Luna** handles every question. The server fixes the reasoning level at Medium. One correction is possible if verification fails. This can incur additional charges within the $0.05 local allowance for the question. A second unverifiable answer is withheld. See [API setup and spending limits](../README.md#setup-and-limits).
+Ask Rive uses **GPT‑6 Luna** with High reasoning. It requests Fast mode and can use Standard to stay within the budget. If verification fails, Rive can request one paid correction within the $0.10 limit per question. Rive withholds a second unverifiable answer. Everyone using the hosted demo shares a $1.00 daily limit that resets at midnight UTC. See [API setup and spending limits](../README.md#setup-and-limits).
 
 ## Read and reply to messages
 

@@ -67,7 +67,7 @@ def exercise(page):
                 json={
                     "rev": 0,
                     "model": "gpt-6-luna",
-                    "reasoning": "medium",
+                    "reasoning": "high",
                     "answer": "Check the review. [1] <b>text</b>",
                     "links": [{"type": "issue", "id": "claim05"}],
                 }
@@ -115,7 +115,7 @@ def exercise(page):
     assert brief["payload"]["onDemand"]["messagesWithText"] == 0
     assert not {"sourceText", "whatsapp"}.intersection(brief["access"]["payload"]["close"])
     settings = brief["profile"]
-    assert (settings["model"], settings["reasoning"]) == ("gpt-6-luna", "medium")
+    assert (settings["model"], settings["reasoning"]) == ("gpt-6-luna", "high")
     page.click("#ask [type=submit]")
     page.wait_for_selector(".thinking")
     assert not {"model","reasoning"}.intersection(submitted[0])
@@ -130,7 +130,8 @@ def exercise(page):
         json={
             "rev": 0,
             "model": "gpt-6-luna",
-            "reasoning": "medium",
+            "reasoning": "high",
+            "serviceTier": "fast",
             "citations": ["charge-LBP-09-2027-02-02", "LBP-09", "view-ready"],
             "answer": "LBP-09 owes 85,000 FCFA [2].\n\nOn 2027-02-02 [1], 3,000 FCFA [1] was covered and 8,000 FCFA [1] remains unpaid.",
             "links": [
@@ -147,7 +148,7 @@ def exercise(page):
     expect(page.locator("#answer .aiCite")).to_contain_text("2 Feb")
     expect(page.locator("#answer .aiBody")).to_contain_text("2 Feb 2027")
     check_widths()
-    expect(page.locator("#answer > .insight")).to_contain_text("GPT‑6 Luna")
+    expect(page.locator("#answer > .insight .aiOrigin")).to_have_text("GPT‑6 Luna · Fast")
     assert (
         page.locator(".aiCite")
         .first.get_attribute("aria-label")
@@ -174,7 +175,7 @@ def exercise(page):
     assert "sourceText" not in followup["close"] and "whatsapp" not in followup["close"]
     page.click("#ask [type=submit]")
     expect(page.locator("#answer > .insight")).to_contain_text("<b>text</b>")
-    expect(page.locator("#answer > .insight")).to_contain_text("GPT‑6 Luna")
+    expect(page.locator("#answer > .insight .aiOrigin")).to_have_text("GPT‑6 Luna")
     expect(page.locator(".insight p b")).to_have_count(0)
     assert len(submitted[1]["history"]) == 1
     assert submitted[1]["history"][0]["answer"].count("[charge-LBP-09-2027-02-02]") == 3
@@ -259,7 +260,7 @@ def exercise(page):
     page.evaluate("""() => {
         const thread = aiThreads.get("");
         thread.turns = [{
-            question: "Rapproche le portefeuille Wave.", model: "gpt-6-luna", reasoning: "medium",
+            question: "Rapproche le portefeuille Wave.", model: "gpt-6-luna", reasoning: "high",
             answer: [
                 "Clôture de 5 502 210 FCFA [1].",
                 "Variation de 4 252 210 FCFA [1].",
@@ -329,7 +330,7 @@ def exercise(page):
     page.locator(".chatPicker summary").click()
     page.locator(".chatPicker input").first.check()
     waiting.pop().fulfill(json={
-        "rev": 0, "model": "gpt-6-luna", "reasoning": "medium",
+        "rev": 0, "model": "gpt-6-luna", "reasoning": "high",
         "answer": "Check activity for LBP-18 [1] and LBP-21 [2].",
         "links": [{"type": "trips", "id": "LBP-18"}, {"type": "trips", "id": "LBP-21"}],
     })
@@ -353,7 +354,7 @@ def exercise(page):
             p.amount === b.amount && p.at.slice(0, 10) === b.at.slice(0, 10));
         const rows = [p, q, ...P.filter(a => a !== p && a !== q)];
         const turn = {
-            question: "Justificatifs", model: "gpt-6-luna", reasoning: "medium",
+            question: "Justificatifs", model: "gpt-6-luna", reasoning: "high",
             answer: "Reçus [1][2][3][1][100].\\nVoir [1] et [2].",
             citations: rows.map((p, i) => "receipt" + (i + 1)),
             links: rows.map(p => ({type: "pay", id: p.id})),
@@ -405,7 +406,7 @@ def access_preview(page):
     preview = {
         "rev": 0, "payload": initial, "access": dict(tool, payload=available),
         "instructions": "Check the evidence.", "links": ["case1"],
-        "profile": {"model": "gpt-6-luna", "reasoning": "medium"},
+        "profile": {"model": "gpt-6-luna", "reasoning": "high"},
     }
     page.route("**/assistant/preview", lambda route: route.fulfill(json=preview))
 
@@ -413,7 +414,7 @@ def access_preview(page):
         sent.append(route.request.post_data_json)
         route.fulfill(json={
             "rev": 0, "answer": "Check the claim [1].", "model": "gpt-6-luna",
-            "reasoning": "medium", "links": [{"type": "issue", "id": "claim05"}],
+            "reasoning": "high", "links": [{"type": "issue", "id": "claim05"}],
             "retrieval": {"batches": 1, "queries": 2, "sections": ["receipts", "reviews"]},
         })
 

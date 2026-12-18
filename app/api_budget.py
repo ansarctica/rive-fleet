@@ -13,7 +13,7 @@ from pathlib import Path
 
 PRIVATE = Path(__file__).resolve().parents[1] / ".private"
 DOLLAR = 1_000_000_000
-PER_QUESTION = DOLLAR // 20
+PER_QUESTION = DOLLAR // 10
 MAX_CALLS = 6
 _current = ContextVar("rive_api_budget", default=None)
 

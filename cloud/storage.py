@@ -12,7 +12,7 @@ CHUNK = 512 * 1024
 MAX_STATE = 8 * 1024 * 1024
 MAX_PUBLIC_BYTES = 512 * 1024 * 1024
 CLOUD_LIMIT = 4 * api_budget.DOLLAR
-DAILY_LIMIT = 80 * api_budget.DOLLAR // 100  # $0.80 across all visitors, per UTC day
+DAILY_LIMIT = api_budget.DOLLAR  # $1.00 across all visitors, per UTC day
 RETENTION = 30 * 86400
 
 

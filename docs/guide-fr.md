@@ -40,7 +40,7 @@ Essayez « Si LBP-11 verse 20 000 FCFA maintenant, combien lui restera-t-il à p
 
 Vous pouvez lancer jusqu’à trois analyses indépendantes à la fois. Tant qu’une réponse est en attente, toute nouvelle question de cette conversation part sans historique. Ensuite, vous pouvez reprendre le dernier échange indépendant ayant abouti. L’onglet conserve jusqu’à quatre échanges pour le même périmètre et la même version du registre. Décochez **Joindre les échanges précédents** pour les exclure ou choisissez **Effacer** pour les supprimer.
 
-L’assistant utilise **GPT‑6 Luna** pour chaque question. Le niveau de raisonnement est fixé à Moyen sur le serveur. En cas d’échec des contrôles, Rive peut demander une correction payante dans la limite locale de 0,05 USD par question. Si la vérification échoue encore, Rive rejette la réponse. Consultez le [guide de configuration et de suivi des dépenses](../README.md#setup-and-limits).
+L’assistant utilise **GPT‑6 Luna** avec un niveau de raisonnement élevé. Il demande le mode Fast et peut utiliser le mode Standard pour respecter le budget. En cas d’échec des contrôles, Rive peut demander une correction payante dans la limite de 0,10 USD par question. Si la vérification échoue encore, Rive rejette la réponse. Tous les utilisateurs de la démo hébergée partagent un budget de 1,00 USD par jour. Le compteur quotidien revient à zéro à minuit UTC. Consultez le [guide de configuration et de suivi des dépenses](../README.md#setup-and-limits).
 
 ## Lire les messages et répondre
 

@@ -11,7 +11,7 @@ from . import api_budget, ledger_queries
 from .api_budget import Failure
 
 MODEL = "gpt-6-luna"
-REASONING = "medium"
+REASONING = "high"
 SERVICE_TIER = "fast"
 TIMEOUT = 90
 HOST = "api.openai.com"
