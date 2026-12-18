@@ -318,7 +318,7 @@ On Windows use `py run.py --open`. The accounts and reports work without an API 
 
 ### Setup and limits
 
-- **Fictional data only.** Each browser gets its own hosted sample. Anyone with a **Share** link can view and change that copy. Anyone using the local computer can open every sample account. A real rollout needs verified identities, permissions, access logs, retention rules and tested backups.
+- **Fictional data only.** Each browser gets its own hosted sample. Anyone who receives a copy of the dashboard’s **Driver app** link can view and change the same sample. Anyone using the local computer can open every sample account. A real rollout needs verified identities, permissions, access logs, retention rules and tested backups.
 - **Optional AI.** Copy [.env.example](.env.example) to `.env`, enter `OPENAI_API_KEY` privately and restart the local server. The example sets a USD 0.50 allowance. The hosted demo shares estimated limits of USD 0.05 per question, USD 0.80 per UTC day and USD 4 overall. Use **What OpenAI sees → Preview locally** to inspect a request first.
 - **Checks.** GPT-6 Luna explains the results. Rive checks amounts, dates and links to the source records. If the answer fails twice, Rive withholds it. The [optional cash tool](tools/ai_cash.py) suggests entries for staff to verify.
 - **Storage.** The local server saves changes under `.local/`. The offline copy uses browser storage. Back up the version you use before moving or resetting it.

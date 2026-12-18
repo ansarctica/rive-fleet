@@ -1,6 +1,7 @@
 """Run against a fresh browser profile and fictional sample. No paid questions."""
 
 import os
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -31,21 +32,21 @@ def check(origin="http://127.0.0.1:8787"):
             page.wait_for_timeout(150)
         raise AssertionError((predicate, errors))
 
-    def share(page):
-        page.click("[data-share-demo]")
-        page.wait_for_selector(".demoShare[open]")
-        links = page.locator(".demoShare input").all()
-        assert len(links) == 2
-        urls = [field.input_value() for field in links]
-        assert all(url.startswith(origin + "/") and "#join=" in url for url in urls)
-        assert urlsplit(urls[0]).fragment == urlsplit(urls[1]).fragment
-        assert page.evaluate("""() => {
-            const d = document.querySelector('.demoShare');
-            return d.scrollWidth <= d.clientWidth + 1;
-        }""")
-        capture(page, "share-" + str(page.viewport_size["width"]))
-        page.click(".demoClose")
-        return urls
+    def switch_link(page, path):
+        bar = page.locator(".demoBar")
+        link = bar.locator("a.demoSwitch")
+        link.wait_for(state="visible")
+        assert bar.locator("a, button").count() == 1
+        english = page.locator("html").get_attribute("lang") == "en"
+        if path.startswith("/driver"):
+            label = "Driver app" if english else "Chauffeurs"
+        else:
+            label = "Dashboard" if english else "Tableau de bord"
+        assert bar.inner_text().strip() == label
+        url = link.get_attribute("href")
+        assert url.split("#")[0] == origin + path
+        assert re.fullmatch(r"join=[a-f0-9]{32}", urlsplit(url).fragment)
+        return url
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
@@ -56,6 +57,7 @@ def check(origin="http://127.0.0.1:8787"):
         assert "$0.80" in estimate and "$4.00" in estimate
         capture(desk, "ask-fr")
         desk.click('[data-act="close"]')
+        original = switch_link(desk, "/driver")
         desk.click('[data-act="lang:1"]')
         desk.click('[data-act="assist"]')
         desk.wait_for_selector("#cloudEstimate:not(:empty)")
@@ -68,31 +70,32 @@ def check(origin="http://127.0.0.1:8787"):
         assert preview.value.json()["payload"]["focusedTask"] == "currentBalance"
         desk.click('[data-act="close"]')
         capture(desk, "dashboard")
-        original = share(desk)
-        assert desk.locator(".demoSwitch").get_attribute("href") == original[1]
+        assert switch_link(desk, "/driver") == original
 
         phone.goto(origin + "/driver")
         phone.wait_for_selector("[data-driver]")
         assert phone.locator("[data-driver]").count() == 22
         capture(phone, "picker")
-        own = share(phone)
-        assert own != original
+        own = switch_link(phone, "/")
+        assert urlsplit(own).fragment != urlsplit(original).fragment
         other.goto(origin + "/?demo")
         other.wait_for_selector(".testbar")
-        isolated = share(other)
+        isolated = switch_link(other, "/driver?demo")
         capture(other, "small")
         desk.goto(origin + "/?demo")
         desk.wait_for_selector(".testbar")
-        links = share(desk)
-        assert "?demo#join=" in links[1] and isolated != links
-        phone.goto(links[1])
+        driver_link = switch_link(desk, "/driver?demo")
+        assert isolated != driver_link
+        assert urlsplit(driver_link).fragment == urlsplit(original).fragment
+        phone.goto(driver_link)
         phone.click('[data-driver="LBP-11"]')
         phone.wait_for_selector("nav")
         assert phone.url == origin + "/driver?demo"
-        assert share(phone) == links
+        desk_link = switch_link(phone, "/?demo")
+        assert urlsplit(desk_link).fragment == urlsplit(driver_link).fragment
         capture(phone, "driver")
         assert phone.evaluate("account.demo && account.balance === 66000")
-        print("Dashboard, budgets, sharing, driver picker and mobile layout passed.")
+        print("Dashboard, budgets, app links, driver picker and mobile layout passed.")
 
         phone.click('[data-action="simulate"]')
         phone.click("#simulate button")
@@ -127,9 +130,9 @@ def check(origin="http://127.0.0.1:8787"):
         assert other.evaluate("request('/rev?demo')") == 0
         # Joining a different room can be a fragment-only navigation.
         with other.expect_response("**/api?demo"):
-            other.goto(links[0])
+            other.goto(desk_link)
         other.wait_for_selector(".testbar")
-        assert share(other) == links
+        assert switch_link(other, "/driver?demo") == driver_link
         assert other.evaluate("R.rev") == 3
         assert not errors, errors
         print(

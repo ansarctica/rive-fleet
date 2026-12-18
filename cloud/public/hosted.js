@@ -39,60 +39,12 @@ window.RiveHost = (() => {
     const label = english ? (driver ? "Dashboard" : "Driver app") : (driver ? "Tableau de bord" : "Chauffeurs");
     const path = (driver ? "/" : "/driver") + (test ? "?demo" : "");
     return `<div class="demoBar"><div>
-      <span><i></i>${english ? "Demo" : "Démo"}<span class="demoHint"> · ${english ? "Fictional data" : "Données fictives"}</span></span>
-      <a class="demoVideo" href="/demo?lang=${english ? "en" : "fr"}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M6.5 5.2v5.6L11 8Z" style="stroke:none;fill:currentColor"/></svg>
-        ${english ? "Video" : "Vidéo"}<span>4:39</span></a>
       <a class="demoSwitch" href="${shared(path)}" target="_blank" rel="noopener">${label}
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M4.5 4H12v7.5"/></svg></a>
-      <button type="button" data-share-demo="${test ? "test" : "main"}">
-        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 11l4-4M7 6l1.8-1.8a3.5 3.5 0 0 1 5 5L12 11M11 12l-1.8 1.8a3.5 3.5 0 0 1-5-5L6 7"/></svg>
-        ${english ? "Share" : "Partager"}</button>
     </div></div>`;
   }
 
-  // Give a phone or second browser a link to exactly the same sample.
-  function share(test) {
-    const english = document.documentElement.lang === "en";
-    const dialog = document.createElement("dialog");
-    dialog.className = "demoShare";
-    dialog.setAttribute("aria-labelledby", "shareHeading");
-    const copyLabel = english ? "Copy" : "Copier";
-    const row = (path, label) => `<label>${label}<span>
-        <input readonly value="${shared(path + (test ? "?demo" : ""))}">
-        <button type="button" data-copy-demo aria-label="${copyLabel} · ${label}">${copyLabel}</button></span></label>`;
-    dialog.innerHTML = `<div>
-      <h2 id="shareHeading">${english ? "Share this demo" : "Partager cette démo"}</h2>
-      <p>${english ? "Open either link on another device. Anyone with a link can view and edit this same fictional fleet." :
-        "Ouvrez un lien sur un autre appareil. Toute personne disposant du lien peut consulter et modifier cette même flotte fictive."}</p>
-      ${row("/",english ? "Dashboard" : "Tableau de bord")}
-      ${row("/driver",english ? "Driver app" : "Espace chauffeur")}
-      <button class="demoClose" type="button">${english ? "Done" : "Fermer"}</button>
-    </div>`;
-    dialog.querySelector(".demoClose").onclick = () => dialog.close();
-    for (const button of dialog.querySelectorAll("[data-copy-demo]")) {
-      button.onclick = async () => {
-        const field = button.previousElementSibling;
-        try {
-          await navigator.clipboard.writeText(field.value);
-          button.textContent = english ? "Copied" : "Copié";
-          setTimeout(() => button.textContent = copyLabel, 1800);
-        } catch {
-          field.focus();
-          field.select();
-        }
-      };
-    }
-    dialog.onclose = () => dialog.remove();
-    document.body.append(dialog);
-    dialog.showModal();
-  }
   document.addEventListener("click", e => {
-    const button = e.target.closest("[data-share-demo]");
-    if (button) {
-      e.stopPropagation();
-      share(button.dataset.shareDemo === "test");
-    }
     // Carry this tab's invitation through the driver's account shortcut,
     // simulator and other links opened in a separate tab.
     const link = e.target.closest("a[href^='/']");

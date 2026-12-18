@@ -7,12 +7,12 @@ Open the [dashboard](https://rive-fleet.ansarctica.workers.dev/), [driver app](h
 ## Try both views
 
 1. Open the dashboard and select **Driver app**. Pick a name or search by driver ID. To change drivers, open **Profile → Switch driver**.
-2. To use a second device, select **Share** and copy the dashboard or driver link. Anyone with either link can view, edit and reset the same sample fleet. Both views receive changes over WebSockets.
+2. The top bar links the two views of the same fleet. Select **Dashboard** in the driver app to return. Both views receive changes over WebSockets.
 3. To practice payments, open the [test dashboard](https://rive-fleet.ansarctica.workers.dev/?demo), then select **Driver app**. Choose LBP-11 and simulate a payment. The test workspace has its own balances. No money moves and no real messaging service is connected.
 
 ## Data and recovery
 
-Each browser gets a random demo ID stored in that browser. A shared link opens the invited fleet in that tab. Opening a normal link in a new tab uses the browser’s own sample. Clearing browser storage can lose access to your sample. Keep a share link or use **Data → Back up** first. Check the restore preview before replacing a ledger.
+Each browser gets a random demo ID stored in that browser. The link between views carries the sample ID. Anyone with a copy of that link can view, edit and reset the same sample. Opening a normal link in a new tab uses the browser’s own sample. Clearing browser storage can lose access to your sample. Use **Data → Back up** first. Check the restore preview before replacing a ledger.
 
 One Python Worker serves the app and static assets. A SQLite-backed Durable Object keeps each sample’s ledger and test workspace separate. A driver selection lasts up to 12 hours and is tied to one sample, workspace and driver identity. Resets and restores clear selections for the affected workspace. Uploads and serialized ledgers are limited to 8 MiB each. Saved demo data can be removed after 30 days without edits. The storage limit for all public ledgers combined is 512 MiB.
 

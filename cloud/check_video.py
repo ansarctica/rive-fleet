@@ -66,8 +66,8 @@ def check(origin="http://127.0.0.1:8787"):
             )
             capture("video-mobile-" + str(width))
             page.goto(origin + "/")
-            page.wait_for_selector(".demoVideo")
-            assert page.locator(".demoVideo").get_attribute("href") == "/demo?lang=fr"
+            page.wait_for_selector(".demoBar a.demoSwitch")
+            assert page.locator(".demoBar").inner_text().strip() == "Chauffeurs"
             capture("dashboard-" + str(width))
         assert not errors, errors
         browser.close()
