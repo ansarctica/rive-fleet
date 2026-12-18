@@ -299,10 +299,6 @@ The demo uses files and simulations. Before connecting real accounts, confirm [W
 
 I designed the product and the morning workflow. I used Codex to implement it, run checks, make the walkthrough and help with provider research and bilingual documentation.
 
-I tried **“top 5 earners last 3 weeks”** myself. The first answer took about 20 seconds, so I asked for a faster way to calculate the ranking. Both videos that show this question use the same [recorded AI reply](authoring/recorded-ranking.json), labelled on screen.
-
-An independent calculation from the supplied files matched all 22 balances under the assumptions above. In one early test, the assistant confused the **3,000 paid** for Koffi Arsène’s 2 February charge with the **8,000 still due**. Rive now checks those amounts separately. [See the checks and remaining limits](docs/ask-rive-results.md).
-
 <details>
 <summary><strong>Run Rive locally, check the results or try a different daily rate</strong></summary>
 
