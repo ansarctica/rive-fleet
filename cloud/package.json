@@ -1,0 +1,13 @@
+{
+  "name": "rive-cloud",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "dev": "npm run build && wrangler dev",
+    "check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "wrangler": "4.176.0"
+  }
+}

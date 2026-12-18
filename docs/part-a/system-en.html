@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rive | Payments and driver accounts in Abidjan</title>
+  <link rel="stylesheet" href="print.css">
+  <script defer src="layout.js"></script>
+</head>
+<body>
+<article class="cover" data-section="Recommendation">
+  <main>
+    <h1>Daily payments in Abidjan</h1>
+    <p class="lead">Pilot one Wave Business account and keep the Yopougon cash desk open. Each morning at 08:00, show who owes money and which payments need checking.</p>
+
+    <h2>How a driver would pay</h2>
+    <p>Drivers use verified merchant details, add their code (e.g. <b>LBP-07</b>) where possible and keep the receipt. Staff check the transaction ID against the company statement. If a debit is uncertain, investigate before asking the driver to pay again.</p>
+
+    <h2>Which channels to accept</h2>
+    <table>
+      <thead><tr><th>Channel</th><th>Driver experience</th><th>Cost and control</th></tr></thead>
+      <tbody>
+        <tr><td>Wave Business<br>Primary</td><td>If enabled, drivers pay remotely after work. A code helps match payments by a third party.</td><td>One statement to reconcile. Add payment notifications after approval.</td></tr>
+        <tr><td>Office cash<br>Fallback</td><td>Works during an outage, but drivers must visit in office hours. Issue a numbered receipt.</td><td>No wallet fee. Budget for staff time and theft risk. Two staff count and sign at close.</td></tr>
+        <tr><td>Other wallets<br>On demand</td><td><a href="https://developer.orange.com/apis/om-webpay">Orange Money</a> lists web payments in Côte d’Ivoire. <a href="https://www.mtn.ci/momo/business-2/">MTN CI</a> offers MoMoPay QR and Cash Collect.</td><td>Each adds a contract and another statement. Compare quotes and failure rates if drivers struggle with Wave.</td></tr>
+        <tr><td>Yango deductions<br>Defer</td><td>Fewer steps for drivers, but cash rides may leave too little in the platform account.</td><td>Check consent, terms, fees and settlement before crediting.</td></tr>
+      </tbody>
+    </table>
+
+    <aside class="feature">
+      <div class="kicker">In-person payments only · One full day · XOF</div>
+      <div class="breakdown">
+        <div><strong>240,000</strong><span>Drivers credited</span></div>
+        <div><strong>2,200</strong><span>Estimated fleet fee</span></div>
+        <div><strong>237,800</strong><span>Net wallet increase</span></div>
+      </div>
+      <p>18 Economy payments of 11,000 and three Comfort payments of 14,000. <a href="https://www.wave.com/en/business/">Wave Business</a> advertises no customer fee and a merchant fee of 1% above 20,000 per day. The synthetic export charges 1% from the first franc.</p>
+    </aside>
+    <p class="note"><b>Remote payments after a shift.</b> Get written pricing, withdrawal costs and limits. Run a seven-day pilot with five drivers. Each successful payment must settle once by 08:00 the next day with a traceable reference. If matching or coverage fails, test another wallet before rollout.</p>
+  </main>
+</article>
+
+<article class="research" data-section="Provider evidence">
+  <main>
+    <h1>What the providers support</h1>
+    <p class="lead">Start with a small pilot. Confirm available data with an Abidjan merchant agreement, a sample statement and a partner account.</p>
+
+    <h2><span class="eyebrow">01</span> Yango in Côte d’Ivoire</h2>
+    <p><a href="https://yango.com/en_ci/driver/partner/">Yango’s local partner page</a> describes Fleetroom analytics, financial reports, driver performance and vehicle activity after onboarding. It lists a legal entity, a company bank account, a tax declaration of existence and three or more vehicles or willingness to invest. <a href="https://yango.com/driver/ci/abidjan/fr/">Yango Pro</a> is the driver’s tool for receiving trips.</p>
+    <p><b>Ask for one day of Fleetroom data.</b> Match each profile and plate to that day’s assignment. Check trip counts, online hours, fares, cash and commissions against the driver’s statement. If exports are unavailable, transcribe daily totals. Flag missing figures. Exclude passenger fares from collections.</p>
+    <p>The <a href="https://fleet.yandex.ru/docs/api/en/all-resources">Yandex Fleet API catalogue</a> lists vehicles, profiles, orders and transactions. Confirm API access, CSV exports, GPS and deductions separately with Yango in Côte d’Ivoire.</p>
+
+    <h2><span class="eyebrow">02</span> Wave in Côte d’Ivoire</h2>
+    <p>The <a href="https://www.wave.com/fr/terms_orabank_ci/">Wave and Orabank CI terms</a> include merchant and e-commerce payments. The <a href="https://docs.wave.com/business">Business API guide</a> describes a business account, access per wallet and developer settings for administrators. Confirm that the fleet can collect contractual daily instalments, plus its limits, settlement time, export format and available events.</p>
+    <p>Wave’s <a href="https://docs.wave.com/webhook">merchant.payment_received</a> example shows a sender phone and custom fields. Check which fields the fleet receives. With <a href="https://docs.wave.com/checkout">Checkout</a> approval, link a unique request ID to the driver via <code>client_reference</code>. Verify payment on the server before crediting it.</p>
+
+    <h2><span class="eyebrow">03</span> How to avoid a double credit</h2>
+    <p>The sample CSV gives gross <code>amount</code>. Credit 11,000 XOF to the driver even when the wallet gains 10,890 after a 110 fee. In Wave’s <a href="https://docs.wave.com/balance-api">reconciliation API</a>, <code>amount</code> is the wallet change. Its example reverses a receipt with the same transaction ID, a negative fee and <code>is_reversal</code>. Verify the mapping against paired receipts and statement rows.</p>
+    <p>Deliver one payment notice twice, then reverse the payment. Expect one credit, one debit and no net change. Keep both entries, evidence, time, reviewer and reason.</p>
+
+    <p class="note"><b>Acceptance test.</b> The opening balance plus inflows minus outflows must equal the wallet’s closing balance. Include transfers, expenses and deposits in that check. Keep them outside the daily collections total.</p>
+  </main>
+</article>
+
+<article class="register" data-section="Data map">
+  <main>
+    <h1>Who keeps each record current</h1>
+    <p class="lead">Use stable driver and vehicle codes. Date every assignment and change of rate so that a replacement driver never inherits a former driver’s debt.</p>
+
+    <table>
+      <thead><tr><th>Record</th><th>What to keep</th><th>Source, owner and timing</th></tr></thead>
+      <tbody>
+        <tr><td>Driver and contract</td><td>Code, name, verified phones, Yango ID, start, exit, opening balance, ownership terms.</td><td><b>Operations</b> enters signed contracts at onboarding and changes. Finance signs off opening balances.</td></tr>
+        <tr><td>Vehicle and handover</td><td>Code, plate, model, category, dated rates and assignment dates per driver.</td><td><b>Fleet lead</b> updates the register from each signed handover. Resolve overlapping assignments before billing.</td></tr>
+        <tr><td>Wave payments</td><td>Wallet, ID, time, currency, gross, fee, net, payer, code, type, status and reversal link.</td><td><b>Finance</b> imports the statement daily. Later, add webhooks and a daily API check.</td></tr>
+        <tr><td>Cash receipts</td><td>Serial, driver, amount, purpose, cashier, time, corrections and bank deposit reference.</td><td><b>Cashier</b> logs receipts immediately. A colleague checks the till and chat records at close.</td></tr>
+        <tr><td>Deposit and ownership</td><td>Deposit paid and released, purchase target, eligible share, amount earned and signed amendments.</td><td><b>Finance</b> checks receipts against the contract on payment and departure. Issue a monthly statement.</td></tr>
+        <tr><td>Trips and earnings</td><td>Day, Yango ID, plate, trips, online time, gross and cash fares, available fees and adjustments.</td><td><b>Dispatch</b> reviews Fleetroom reports or transcribes totals daily. Use an API if granted.</td></tr>
+        <tr><td>Mileage and location</td><td>Dated odometer photo, next service and last zone during work. Limit location to dispatch.</td><td><b>Driver</b> logs mileage at handover and weekly. Dispatch records location on incidents.</td></tr>
+        <tr><td>Downtime</td><td>Vehicle, start and return time, full days, cause, fault, evidence, waiver and approver.</td><td><b>Supervisor</b> opens a ticket on report, updates daily and closes it using garage or handover evidence.</td></tr>
+        <tr><td>Documents</td><td>Licence, insurance, inspection and transport permit. Track holder, expiry, evidence, renewal and next action.</td><td><b>Admin</b> verifies originals at intake and renewal. Run alerts daily at 30, 7 and 1 day before expiry.</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b>Missing in the sample.</b> Request ownership schedules, odometer readings, location and document dates beyond insurance. LBP-19 lacks a registered Yango ID. Confirm the proposed link from the plate and assignment with dispatch before saving it.</p>
+  </main>
+</article>
+
+<article class="design" data-section="System design">
+  <main>
+    <h1>From receipts to driver balances</h1>
+    <p class="lead">Use the same rules for files and future provider feeds so operations can trace each driver’s balance back to a receipt and the days it covered.</p>
+    <div class="flow">
+      <div class="node"><div class="tag">01 · Sources</div><h3>Collect evidence</h3>Wave and cash receipts, contracts, assignments, downtime and Yango activity.</div>
+      <div class="arrow"></div>
+      <div class="node middle"><div class="tag">02 · Accounts</div><h3>Apply the rules</h3>Match drivers, calculate daily charges, assign payments and retain any exceptions.</div>
+      <div class="arrow"></div>
+      <div class="node"><div class="tag">03 · Views</div><h3>Review and act</h3>Management summary, operations review queue and a private statement for each driver.</div>
+    </div>
+
+    <h2>What counts at 08:00 in Abidjan</h2>
+    <p>Bill Monday to Saturday up to yesterday within contract and assignment dates. Waive full days outside the driver’s control after verification. Personal absence and driver fault remain payable. Check trip activity against disputed downtime. Escalate conflicts before pursuing a disputed charge.</p>
+    <p>Match by verified phone through 08:00. Check codes, conflicts and new payers before posting. Apply gross receipts to opening debt and then the oldest unpaid day. Keep excess as credit. Record refunds against the original receipt. Track the 100,000 XOF security deposit separately.</p>
+    <p>Report yesterday’s receipts by payment date, the sum of positive balances, largest debts, unavailable cars and unmatched funds. Include later repayments by former drivers without adding charges after their exit.</p>
+
+    <div class="split">
+      <div>
+        <h2>The future driver app</h2>
+        <p>After login, show only that driver’s statement in French or English. Include the latest update, receipts, covered dates, next payment and a way to dispute a charge. The example uses LBP-02’s corrected cash total.</p>
+        <p>Show eligible purchase contributions divided by the signed target once the contract defines both. Until then, mark ownership progress as pending. Exclude the deposit.</p>
+      </div>
+      <div class="statement">
+        <span class="kicker">Example · LBP-02 · XOF</span>
+        <h3>22 February 2027, 08:00</h3>
+        <div>January debt <b>11,000</b></div>
+        <div>18 days × 11,000 <b>198,000</b></div>
+        <div>Cash credited <b>163,000</b></div>
+        <div>Wave credited <b>33,000</b></div>
+        <div>Still owed <b>13,000</b></div>
+        <small>2,000 left on 19 February and 11,000 on 20 February. Equivalent to 1.18 daily payments.</small>
+      </div>
+    </div>
+
+    <h2>Where AI helps</h2>
+    <p>Ask Rive uses GPT-6 Luna to explain balances with links to receipts. Check each answer against the ledger. Compare suggested cash entries with the receipt book. Only the accounting engine posts payments. Staff review French drafts and decide whether to send them.</p>
+  </main>
+</article>
+
+<article class="launch" data-section="Launch plan">
+  <main>
+    <h1>The first four weeks</h1>
+    <p class="lead">Run the morning close on files until finance can reproduce every balance. The plan below assumes no live access on day one. The delivered app uses synthetic data and simulated payments.</p>
+
+    <section class="week">
+      <div><span class="tag">Week 01</span><h3>Manual close</h3></div>
+      <p>Operations verifies contracts, phone numbers and assignments. Finance signs opening balances, numbers cash receipts and reconciles the statement to the wallet. Request sample reports and permissions from both providers. Record the owner and reason for each unresolved item.</p>
+    </section>
+    <section class="week">
+      <div><span class="tag">Week 02</span><h3>File imports</h3></div>
+      <p>Automate validation, duplicate detection, allocations and the daily report first. Replay a corrected cash receipt, refund, vehicle handover and Sunday. Reimport the same file and require unchanged balances. Compare every driver with the manual close before using the report.</p>
+    </section>
+    <section class="week">
+      <div><span class="tag">Week 03</span><h3>Parallel checks</h3></div>
+      <p>Test with simulated events. Once authorised, verify signed Wave notifications, save event IDs and match by wallet, transaction and movement type. A reversal may reuse the original ID. Read all <a href="https://docs.wave.com/balance-api">daily transaction pages</a> to catch missed events. Compare with imports in a separate ledger to prevent double credit.</p>
+    </section>
+    <section class="week">
+      <div><span class="tag">Week 04</span><h3>Decide on launch</h3></div>
+      <p>Test a read-only Yango feed if available. Add alerts for stale data, conflicting downtime and approaching expiries. Require seven consecutive daily closes with no unexplained wallet difference, a successful restore test and finance approval. Stay on files or revert to them if checks fail.</p>
+    </section>
+
+    <h2>Decisions before production</h2>
+    <ul class="questions">
+      <li><b>Management</b>What portion of each payment buys the car? How do early payoff, extra payments, a replacement vehicle or departure affect ownership?</li>
+      <li><b>Finance</b>What is the due hour and grace period? Who can credit a third-party payer, correct cash, release a deposit or authorise a refund?</li>
+      <li><b>Operations</b>What evidence supports a waiver? Who resolves disputed days, and when should reminders pause or a supervisor call?</li>
+      <li><b>Data owner</b>Who can see driver details and locations? What notices, retention periods, hosting and AI processing arrangements are acceptable?</li>
+    </ul>
+    <p class="note"><b>For a larger fleet,</b> use a shared database with role-based access, dated corrections, a review log and tested backups. Track minutes to close, unmatched funds older than 24 hours and duplicate credits. Add another wallet only if the measured benefit justifies the extra work.</p>
+  </main>
+</article>
+</body>
+</html>

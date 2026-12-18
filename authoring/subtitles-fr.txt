@@ -1,0 +1,95 @@
+Lundi matin à Abidjan.
+Qui nous doit de l’argent ? Qui faut-il appeler ?
+Neuf chauffeurs doivent 321 000 FCFA.
+L’avoir d’un autre chauffeur reste séparé.
+Dimanche était gratuit. Aucun encaissement.
+Les versements de lundi jusqu’à 8 h comptent aussi.
+Voici le rapport du jour.
+Aucun véhicule à l’arrêt selon le registre.
+Un paiement reste à identifier.
+Qui pouvons-nous relancer aujourd’hui ?
+Le registre indique sept chauffeurs.
+Deux autres dossiers restent à vérifier.
+Demandons aussi quels chauffeurs ont réalisé le plus de recettes.
+Le premier est en attente de vérification.
+Ce sont les recettes des courses. Seul un versement vérifié réduit sa dette.
+D’abord, la plus grosse dette.
+Ce chauffeur est parti le 10 février.
+Les charges s’arrêtent ce soir-là.
+Au report, ajoutons neuf journées, puis déduisons les versements.
+Deux paiements ont suivi son départ.
+Le bureau voit le relevé du chauffeur.
+Le rachat attend un accord signé.
+Revenons aux versements.
+Ouvrons le dernier reçu.
+Il couvre d’abord les dettes les plus anciennes.
+Ce chauffeur dit avoir payé par Wave.
+Son dossier contient le message d’origine.
+Aucun versement confirmé à ce jour.
+Relisons le brouillon en français.
+Il demande le reçu.
+L’opérateur décide de la suite.
+Voici une relance pour Bamba.
+Le brouillon indique le montant et son code chauffeur.
+Le dernier reçu Wave est arrivé ce matin à 7 h 41.
+Les 14 000 FCFA couvrent tout le samedi.
+La société paie les frais.
+Filtrons les versements en espèces.
+Ces neuf reçus proviennent des messages de la caisse.
+Ouvrons le reçu du 10 février.
+La caisse a corrigé le montant avant la clôture.
+On garde les deux messages et un seul reçu de 20 000 FCFA.
+11 000 FCFA couvrent le 9.
+9 000 FCFA vont au 10.
+Un autre reçu solde les 2 000 FCFA restants.
+« Partiels » regroupe les versements sous le tarif journalier.
+Vérifiez le compte avant de relancer.
+Deux nouveaux chauffeurs ont payé leur caution.
+L’un a payé en deux fois.
+La caution reste à part.
+Le payeur reste à identifier.
+Il précède de quatre jours le transfert déclaré.
+Laissons-le en attente d’un justificatif.
+Ici, le nom et le numéro correspondent à LBP-13.
+Le motif dit LBP-03.
+Exigez une preuve avant de valider ou corriger.
+Un autre chauffeur signale une panne moteur.
+Or, le véhicule a roulé les trois jours.
+Conservons les charges et vérifions avant de relancer.
+Ici, le garage n’a pas indiqué la date de sortie.
+Le bureau confirme la réparation le 11.
+Reprise prévue le lendemain matin.
+Ces preuves justifient trois jours d’exonération.
+Une ligne de courses manquante ne suffirait pas.
+Pour la mise à jour, ouvrons Données.
+Les soldes concordent. Le solde initial est déduit du relevé.
+Comparons les deux soldes avec ceux du portail.
+Ici, le dernier versement de samedi manque au relevé.
+L’aperçu signale LBP-20 avant toute modification des comptes.
+Annulons pour obtenir le relevé complet.
+Sélectionnons le relevé complet.
+L’aperçu maintient les impayés à 321 000 FCFA.
+Appliquons-la.
+Et si on importe deux fois le même relevé ?
+Chaque identifiant n’est compté qu’une fois.
+Les impayés restent inchangés.
+Testons la future connexion.
+À gauche, le simulateur de paiement.
+À droite, un tableau de bord de test séparé.
+LBP-11 doit 66 000 FCFA.
+Simulons un versement de 11 000 FCFA.
+Le serveur vérifie la notification signée.
+Sa dette passe à 55 000 FCFA.
+Les impayés de la flotte baissent du même montant.
+Le rapport est aussi marqué « Test ».
+La notification peut arriver deux fois.
+Rejouons-la.
+Le registre repère le doublon. Les deux soldes restent inchangés.
+Remboursons ce reçu.
+La dette revient au montant initial. Le reçu reste consultable.
+Simulons enfin un refus.
+Aucun crédit accordé.
+Dans le registre principal, les soldes sont inchangés.
+Avant le lancement, vérifiez avec Wave un reçu réel, ses frais et son annulation.
+L’équipe voit qui doit combien.
+Le rapport indique les justificatifs manquants et les priorités du jour.

@@ -1,0 +1,12 @@
+﻿case,type,driver,transaction,evidence
+linkLBP-19,plate,LBP-19,,4443 PA 01 · Christian A. · d680975d9bcf2213388e97eb42e88d51
+DT-06,disputed,LBP-18,,"V-18 · 2027-02-17 → 2027-02-19 · Panne moteur · Chauffeur (par téléphone) · Signalé par le chauffeur. Véhicule pas encore vu au garage. · 17/02/2027, 08:45 - Ops Yopougon: Kra Hervé appelle, V-18 panne moteur d'après lui. Je passe voir demain / 18/02/2027, 14:02 - Ops Yopougon: Pas pu voir V-18 aujourd'hui, Kra ne répond pas / 20/02/2027, 18:05 - Ops Yopougon: Kra Hervé dit que la voiture remarche toute seule ?? · 2027-02-17 · 9 / 2027-02-18 · 10 / 2027-02-19 · 13"
+T_DPBC2ZTDETKJLT,unmatched,,T_DPBC2ZTDETKJLT,TANOH EMMANUEL · —
+dupT_BHGSGQ9S3I1Q9A,duplicate,,,T_BHGSGQ9S3I1Q9A
+T_CRE6V6FWZLUZ6W,conflict,LBP-13,T_CRE6V6FWZLUZ6W,DOUMBIA MAMADOU · LBP-03
+absence11,illness,LBP-11,,"16/02/2027, 10:30 - Ops Yopougon: Koné Adama dit qu'il est malade, il ne travaille pas cette semaine"
+claim05,claim,LBP-05,,"18/02/2027, 09:30 - Ops Yopougon: Ouattara dit qu'il a envoyé 11 000 par Wave hier, à vérifier"
+refundT_GAUEXFMOYWTX80,refund,LBP-12,,T_GAUEXFMOYWTX80 → T_49IIOJ767BH9VI
+proxy0714248945,proxy,LBP-04,,"KOFFI ADJOUA MARIE × 11 · 121,000 XOF"
+proxy0566262717,proxy,LBP-19,,"DIOMANDE YACOUBA × 5 · 55,000 XOF"
+depositLBP-22,timing,LBP-22,,"100,000 XOF · 2027-02-08"

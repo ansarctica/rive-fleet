@@ -1,0 +1,23 @@
+driver_code,full_name,phone,phone_2,yango_driver_id,current_vehicle,contract_start,contract_end,status,opening_balance_xof_2027_01_31,notes
+LBP-01,Kouassi Jean-Marc,01 69 82 39 47,,c94c9b0b692ec20dce39650c24ecb2ea,V-01,2027-01-18,,active,0,
+LBP-02,Bamba Seydou,+225 0737438821,,08b821b162a91eccc5e7f07fbcd356ec,V-02,2027-01-18,,active,11000,
+LBP-03,Traoré Moussa,0103506159,,d8c80376d64467fd97a39d0c19de449a,V-03,2027-01-18,,active,0,
+LBP-04,Konan Yao Firmin,225 01 91 83 65 64,,ef77f85f3b8b101ce7fe599feaa112e4,V-04,2027-01-18,,active,0,
+LBP-05,Ouattara Ibrahim,+225-07-59-48-21-63,,84d25582a84aa50eabb8cabf236ed6c1,V-05,2027-01-18,,active,6000,
+LBP-06,Diabaté Awa,01 67 43 28 94,,d3d40744631620c549da79594c0b56dd,V-06,2027-01-18,,active,0,
+LBP-07,N'Guessan Kouadio Serge,+225 0527576500,,52e5c1bde23c34886c50099acb04e7ca,V-07,2027-01-18,,active,-12000,Paie plus pour accélérer le rachat
+LBP-08,Coulibaly Lassina,0543289858,,c32b0843fbbb7be8f9f8fb9325670552,V-08,2027-01-18,,active,0,
+LBP-09,Koffi Arsène,225 01 81 09 09 58,,70edb01d44fdc26b6e83dc06f7f225f3,,2027-01-18,2027-02-10,left,44000,Contrat résilié le 10/02/2027 - dette à rembourser
+LBP-10,Yao Aya Pélagie,+225-07-19-24-04-87,05 13 41 93 98,c61ba7d59695bce34fdc2c67596ca784,V-10,2027-01-18,,active,0,2e numéro Wave déclaré
+LBP-11,Koné Adama,07 69 72 11 38,,3c6d7394f923d454d3583c39eb3eae4d,V-11,2027-01-18,,active,0,
+LBP-12,Sanogo Drissa,+225 0702655678,,911f67ca4fe79e7327bd512a6de6b0f9,V-12,2027-01-18,,active,0,
+LBP-13,Doumbia Mamadou,0564728856,,39badbecd8a0514f7b816019a044ea02,V-13,2027-01-18,,active,0,
+LBP-14,Kamagaté Souleymane,225 07 87 91 63 23,,dc6f83cfe59e2237829738d81d5cf973,V-14,2027-01-18,,active,0,
+LBP-15,Fofana Bakary,+225-05-53-44-55-02,,dff187ce05536ef416e00f43f2c0b99a,V-15,2027-01-18,,active,0,
+LBP-16,Touré Mariam,07 58 11 63 74,,c6e0b0a560fd2686b8147a46f90798ea,V-16,2027-01-18,,active,33000,
+LBP-17,Soro Guillaume,+225 0141697685,,788114f818200e7abfe2127673ac8548,V-17,2027-01-18,,active,-11000,
+LBP-18,Kra Hervé,0114266074,,15502ce0e38a9499aad3fb111ab7b5b6,V-18,2027-01-18,,active,0,
+LBP-19,Aka Christian,225 05 10 94 44 80,,,V-19,2027-01-18,,active,0,
+LBP-20,Bakayoko Ali,+225-01-43-61-66-43,,f99a772e5cf4d6f3f7b341517bcf810c,V-20,2027-01-18,,active,14000,
+LBP-21,Ehui Patrick,01 73 02 86 57,,865823d1dccbd5265a044dddcd80ce5b,V-09,2027-02-12,,active,0,Remplace Koffi sur V-09 à partir du 12/02
+LBP-22,Zadi Rodrigue,+225 0529643701,,fedc1d892290bf62ab6ae27550ea8a14,V-21,2027-02-08,,active,0,Nouveau véhicule V-21

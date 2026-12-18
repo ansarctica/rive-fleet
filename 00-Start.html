@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rive · Abidjan</title>
+<link rel="icon" href="app/static/mark.svg">
+<style>
+@font-face{font-family:Inter;src:url(app/static/inter.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{font:15px/1.55 Inter,Arial,sans-serif;color:#16352e;background:#f7f9f5;letter-spacing:-.22px;margin:0}
+main{width:min(990px,93%);margin:0 auto 40px}
+header,.logo,nav,.files a,.actions,.tag{display:flex;align-items:center}
+header{justify-content:space-between;padding:21px 0}
+.logo{font-size:25px;font-weight:750;letter-spacing:-1.1px;gap:9px}
+.logo img{width:29px}.logo small{color:#546960;font:500 14px Inter,sans-serif;letter-spacing:-.2px;border-left:1px solid #c9d9d2;padding-left:17px;margin-left:8px}
+nav{border:1px solid #ccdbd2;border-radius:9px;padding:3px;background:white}
+button{font:600 13px Inter,sans-serif;cursor:pointer;border-radius:6px;border:none;background:white;padding:8px 13px;color:inherit}
+button[aria-pressed=true]{background:#e2f2ea;color:#006345}
+html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
+.hero{background:#094737 url(cloud/public/abidjan.svg) no-repeat right bottom / 41% auto;color:white;border-radius:16px;padding:29px 36px 35px}
+.tag{color:#b0e9cc;letter-spacing:1.4px;font-size:11px;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(30px,4.5vw,45px);line-height:1.06;letter-spacing:-1.85px;margin:18px 0 13px;max-width:640px}
+p{margin:0 0 10px}
+.hero p{color:#e3f2e9;font-size:16px;max-width:58%}
+a{color:#006848;text-underline-offset:3px;font-weight:600}
+.actions{gap:10px;flex-wrap:wrap;padding-top:11px}
+.actions a{padding:10px 17px;line-height:1.35;text-decoration:none;border:1px solid #75ad99;color:white;border-radius:9px}
+.actions a:first-child{background:#c3f49e;border-color:#c3f49e;color:#13392d}
+.actions a:hover{background:white;color:#12362b}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.65px;margin:0 0 14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin:29px 8px 19px}
+.files a{justify-content:space-between;gap:10px;text-decoration:none;padding:11px 0;border-top:1px solid #ccdbd2}
+.files a:last-child{border-bottom:1px solid #ccdbd2}
+.files a:hover{text-decoration:underline}
+.files small{font-size:12px;font-weight:500;color:#5a7067;white-space:nowrap}
+.step{display:grid;grid-template-columns:28px 1fr;gap:10px;margin-bottom:13px;color:#344f46}
+.step i{margin-top:2px;background:#e1efe8;color:#006649;border-radius:50%;font:700 12px/26px Inter;text-align:center;height:26px;width:26px}
+.step b{color:#133a2e}
+aside{margin:12px 8px 4px;font-size:14px;line-height:1.6;color:#3d574e}
+details{border-top:1px solid #ccdbd2;padding:12px 0}
+summary{color:#174133;cursor:pointer;font-weight:650;font-size:15px}
+details p{margin:13px 0 0;max-width:845px}
+code{font-size:13.5px;background:#e7f0ea;padding:2px 5px;border-radius:4px}
+footer{border-top:1px solid #ccdbd2;color:#496259;margin:0 8px;padding:14px 0;font-size:13.5px}
+@media(max-width:810px){.split{gap:25px}.hero{background-size:32% auto}.hero p{max-width:74%}}
+@media(max-width:720px){main{width:92%}.hero{padding:23px 20px 20px;background-image:none}.hero p{max-width:none;font-size:15px}.split{grid-template-columns:1fr;margin:23px 3px 10px;gap:13px}.files{order:2}.logo small{font-size:13px}.actions a{font-size:14px;padding:10px 12px}.actions{gap:8px}.logo img{width:25px}header{padding:15px 0}footer,aside{margin:0 3px}.files small{font-size:11px}h1{font-size:32px}h2{font-size:19px}.tag{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><img src="app/static/mark.svg" alt="">Rive <small>Abidjan</small></div>
+<nav aria-label="Language / Langue"><button aria-pressed="true" data-lang="en">EN</button><button aria-pressed="false" data-lang="fr">FR</button></nav></header>
+<div lang="en">
+<section class="hero">
+<div class="tag">Fleet payments &nbsp; / &nbsp; 22 February 2027 · 08:00 GMT</div>
+<h1>9 drivers owe 321,000 FCFA</h1>
+<p>Seven accounts are ready for follow-up. Two need evidence first. One transfer of 11,000 FCFA remains unidentified.</p>
+<div class="actions"><a href="https://rive-fleet.ansarctica.workers.dev/">Open dashboard ↗</a><a href="Rive-demo.mp4">Watch demo · 4:39</a></div>
+</section>
+<div class="split">
+<div class="files"><h2>Assessment files</h2>
+<a href="docs/part-a/system-en.pdf">Part A · System map <small>PDF · 5 pages</small></a>
+<a href="docs/sample-en.pdf">Part B · Report and 22 balances <small>PDF · 1 page</small></a>
+<a href="docs/quick-en.pdf">Daily operations guide <small>PDF · 1 page</small></a>
+<a href="docs/assumptions-en.html">Decisions and alternatives <small>Evidence ↗</small></a>
+<a href="results/balances.csv">All balances <small>CSV ↓</small></a>
+<a href="results/allocations.csv">Receipt allocations <small>CSV ↓</small></a>
+</div>
+<div><h2>Check the close in a minute</h2>
+<div class="step"><i>1</i><div><b>Check the largest debt.</b> Select EN in the dashboard. Open <span style="white-space:nowrap">LBP-09</span>. The 44,000 opening debt plus 99,000 in charges less 58,000 paid leaves 85,000 FCFA.</div></div>
+<div class="step"><i>2</i><div><b>Trace the correction.</b> Search for <span style="white-space:nowrap">WA-11</span>. The cashier corrected 22,000 to 20,000 FCFA. Only one receipt counts. It covers 11,000 on 9 February and 9,000 on 10 February.</div></div>
+<div class="step"><i>3</i><div><b>Review before contacting.</b> Compare the request for proof on <span style="white-space:nowrap">LBP-05</span> with the French reminder on <span style="white-space:nowrap">LBP-02</span>. No message goes out automatically.</div></div>
+<p><a href="https://rive-fleet.ansarctica.workers.dev/driver">Driver app ↗</a> &nbsp; · &nbsp; <a href="Rive-driver.mp4">French tour · 1:06</a></p>
+</div></div>
+<aside>
+<details><summary>Run offline or start the local server</summary>
+<p>Extract the whole folder. Open <a href="Rive.html">Rive.html</a> in desktop Chrome to try the management tools offline. The hosted demo, local server and offline file keep separate copies of the sample.</p>
+<p>With Python 3.10 or later, run <code>python3 run.py --open</code> in this folder on Mac or <code>py -3 run.py --open</code> on Windows. No API key is needed for accounting. <code>python3 results.py</code> regenerates the reports from the supplied files.</p>
+<p>See <a href="README.md">README.md</a> for setup and tests. The source starts in <a href="run.py">run.py</a>. Change tariffs in <a href="app/rules.json">app/rules.json</a> or try a temporary change in <b>Data → Test a rate</b>. The <a href="docs/04-Implementation.md">implementation notes</a> cover the live integration plan.</p>
+</details>
+<details><summary>How I used AI and what I checked</summary>
+<p>I designed the workflow and used Codex to implement it, automate checks and script the demo. I tried the top-five earners question myself and flagged a roughly 20-second wait. The app now calculates the ranking first. Automated checks compared every balance and allocation to a separate calculation from the original files.</p>
+<p>Ask Rive can explain figures and point to receipts. Questions use a paid API under a shared limit on the hosted demo. The video labels the recorded answer. The ledger works without AI. People review exceptions and decide whether to contact drivers. More detail is in the <a href="README.md">project notes</a>.</p>
+</details>
+</aside>
+<footer>Fictional data only. No sign-in is required. Anyone with a shared link can edit that sample. Payments and messages are simulated.</footer>
+</div>
+<div lang="fr">
+<section class="hero">
+<div class="tag">Versements &nbsp; / &nbsp; 22 février 2027 · 8 h GMT</div>
+<h1>9 chauffeurs doivent 321 000 FCFA</h1>
+<p>Sept relances sont possibles. Deux dossiers restent à vérifier. Un versement de 11 000 FCFA attend encore son affectation.</p>
+<div class="actions"><a href="https://rive-fleet.ansarctica.workers.dev/">Ouvrir le bureau ↗</a><a href="Rive-demo.mp4">Voir la démo · 4:39</a></div>
+</section>
+<div class="split">
+<div class="files"><h2>Documents de l’exercice</h2>
+<a href="docs/part-a/system-fr.pdf">Partie A · Schéma du système <small>PDF · 5 pages</small></a>
+<a href="docs/sample-fr.pdf">Partie B · Rapport et 22 soldes <small>PDF · 1 page</small></a>
+<a href="docs/quick-fr.pdf">Fiche pratique du matin <small>PDF · 1 page</small></a>
+<a href="docs/assumptions-fr.html">Décisions et variantes <small>Justificatifs ↗</small></a>
+<a href="results/balances.csv">Tous les soldes <small>CSV ↓</small></a>
+<a href="results/allocations.csv">Affectation des versements <small>CSV ↓</small></a>
+</div>
+<div><h2>Vérifier les soldes en une minute</h2>
+<div class="step"><i>1</i><div><b>Repérez le plus gros impayé.</b> Ouvrez <span style="white-space:nowrap">LBP-09</span>. Au report de 44 000 FCFA s’ajoutent 99 000 de charges. Après 58 000 versés, il reste 85 000 FCFA à régler.</div></div>
+<div class="step"><i>2</i><div><b>Suivez une correction.</b> Recherchez <span style="white-space:nowrap">WA-11</span>. La caisse a corrigé 22 000 en 20 000 FCFA. Un seul reçu couvre 11 000 le 9 février et 9 000 le 10 février.</div></div>
+<div class="step"><i>3</i><div><b>Vérifiez avant de relancer.</b> Comparez la demande de justificatif pour <span style="white-space:nowrap">LBP-05</span> et la relance de <span style="white-space:nowrap">LBP-02</span>. Aucun message ne part automatiquement.</div></div>
+<p><a href="https://rive-fleet.ansarctica.workers.dev/driver">Espace chauffeur ↗</a> &nbsp; · &nbsp; <a href="Rive-driver.mp4">Visite en français · 1:06</a></p>
+</div></div>
+<aside>
+<details><summary>Ouvrir la version hors ligne ou le serveur local</summary>
+<p>Décompressez tout le dossier. Ouvrez <a href="Rive.html">Rive.html</a> dans Chrome sur ordinateur pour tester le bureau hors connexion. Les versions en ligne, locale et autonome utilisent des registres distincts.</p>
+<p>Avec Python 3.10 ou plus récent, lancez <code>python3 run.py --open</code> sur Mac ou <code>py -3 run.py --open</code> sur Windows depuis ce dossier. Les calculs fonctionnent sans clé API. La commande <code>python3 results.py</code> recalcule les résultats à partir des fichiers fournis.</p>
+<p>Consultez <a href="README.md">README.md</a> pour l’installation et les tests. Le point d’entrée est <a href="run.py">run.py</a>. Les tarifs se règlent dans <a href="app/rules.json">app/rules.json</a>. Pour une simulation, utilisez <b>Données → Tester un tarif</b>. La <a href="docs/04-Implementation.md">note technique</a> détaille le passage aux flux réels.</p>
+</details>
+<details><summary>Mon utilisation de l’IA et mes vérifications</summary>
+<p>J’ai conçu le parcours utilisateur. J’ai utilisé Codex pour programmer l’application, automatiser des contrôles et préparer la vidéo. En testant le classement des cinq meilleurs chauffeurs, j’ai constaté un délai d’environ 20 secondes. Le registre calcule désormais ce classement en amont. Un calcul séparé à partir des fichiers d’origine a permis de contrôler les soldes et les affectations.</p>
+<p>L’assistant explique les montants et renvoie aux justificatifs. L’API est payante, avec une limite commune sur la démo en ligne. La vidéo signale la réponse enregistrée. Le registre fonctionne sans IA. L’équipe examine les anomalies et décide des relances. Le <a href="README.md">dossier technique</a> donne plus de détails.</p>
+</details>
+</aside>
+<footer>Données fictives uniquement. Accès sans mot de passe. Toute personne disposant d’un lien de partage peut modifier cet exemple. Versements et messages simulés.</footer>
+</div>
+</main>
+<script>
+function setLang(lang) {
+  document.documentElement.lang=lang
+  for(const button of document.querySelectorAll('button[data-lang]')) {
+    button.setAttribute('aria-pressed',String(button.dataset.lang===lang))
+  }
+}
+for(const button of document.querySelectorAll('button[data-lang]'))button.onclick=()=>setLang(button.dataset.lang)
+if(location.hash==='#fr')setLang('fr')
+</script>
+</body>
+</html>

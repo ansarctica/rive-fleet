@@ -1,0 +1,74 @@
+.demoBar {
+  color: #26594b;
+  background: #e6f3ec;
+  border-bottom: 1px solid #d5e8df;
+  font: 560 12px/1.4 Inter, system-ui, sans-serif;
+}
+.demoBar > div {
+  display: flex;
+  align-items: center;
+  width: var(--paper-width, calc(100% - 2 * var(--pad)));
+  margin: 0 auto;
+  gap: 18px;
+}
+.demoBar span:first-child { margin-right: auto; white-space: nowrap; }
+.demoBar i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #108467; vertical-align: 2px; margin-right: 6px; }
+.demoBar a, .demoBar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  color: #076750;
+  background: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  font: inherit;
+  font-weight: 630;
+}
+.demoBar svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.demoBar button svg { width: 18px; height: 18px; }
+.demoBar a:hover, .demoBar button:hover { text-decoration: underline; }
+.demoBar button:focus-visible, .demoBar a:focus-visible { outline: 2px solid #15816c; outline-offset: 1px; }
+dialog.demoShare {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  width: min(440px, 92vw);
+  height: fit-content;
+  max-height: 90dvh;
+  background: white;
+  color: #143831;
+  box-shadow: 0 12px 42px #063a322b;
+  inset: 0;
+}
+.demoShare::backdrop { background: #062d2a65; }
+.demoShare > div { display: grid; gap: 19px; padding: clamp(18px, 5vw, 26px); }
+.demoShare h2 { font: 680 22px/1.3 Inter, system-ui, sans-serif; letter-spacing: -.04em; margin: 0; }
+.demoShare p { color: #536961; margin: -9px 0 0; font: 400 14px/1.5 Inter, system-ui, sans-serif; }
+.demoShare label { display: grid; gap: 7px; font-size: 14px; font-weight: 630; min-width: 0; }
+.demoShare label span { display: flex; gap: 8px; min-width: 0; }
+.demoShare input { min-width: 0; flex: 1; font-size: 13px; font-weight: 400; color: #445d55; border: 1px solid #dce7e2; border-radius: 9px; padding: 10px; }
+.demoShare button { border-radius: 10px; min-height: 42px; justify-content: center; padding: 0 14px; font-size: 14px; font-weight: 600; color: #00644f; background: #e6f3ec; border: 0; }
+.demoShare .demoClose { background: #00664e; color: white; }
+#app .demoHint { display: none; }
+@media(max-width: 550px) {
+  .demoBar > div { gap: 13px; }
+  .demoHint { display: none; }
+  .demoBar a, .demoBar button { min-height: 40px; }
+}
+@media print { .demoBar, .demoShare { display: none; } }
+@media(max-width:550px) {
+  .demoVideo span {display:none}
+  .demoBar > div {gap:10px}
+}
+@media(max-width:420px) {
+  .demoBar > div {gap:8px;justify-content:space-between}
+  .demoBar span:first-child {margin-right:0}
+  .demoBar .demoSwitch svg,.demoBar .demoVideo svg {display:none}
+}
+@media(max-width:365px) {
+  .demoBar > div > span:first-child {display:none}
+}

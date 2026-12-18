@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Rive | Versements et comptes chauffeurs à Abidjan</title>
+  <link rel="stylesheet" href="print.css">
+  <script defer src="layout.js"></script>
+</head>
+<body>
+<article class="cover" data-section="Recommandation">
+  <main>
+    <h1>Les versements à Abidjan</h1>
+    <p class="lead">Tester un seul compte Wave Business et garder la caisse de Yopougon ouverte. À 8 h chaque matin, repérer les impayés et les versements à vérifier.</p>
+
+    <h2>Comment régler sa journée</h2>
+    <p>Le chauffeur paie sur le compte marchand vérifié, ajoute son code (ex. <b>LBP-07</b>) si possible et garde son reçu. La caisse vérifie la référence sur le relevé. En cas de doute sur un débit, faire le point avant de demander un nouveau versement.</p>
+
+    <h2>Les moyens de paiement à retenir</h2>
+    <table>
+      <thead><tr><th>Solution</th><th>Côté chauffeur</th><th>Coût et contrôle</th></tr></thead>
+      <tbody>
+        <tr><td>Wave Business<br>En priorité</td><td>Si le service est activé, paiement à distance après le travail. Le code facilite le suivi des tiers payeurs.</td><td>Un relevé unique. Activer les notifications après accord.</td></tr>
+        <tr><td>Espèces<br>En dépannage</td><td>Utile en cas de panne, mais il faut se déplacer aux heures d’ouverture. Remettre un reçu numéroté.</td><td>Sans frais mobiles. Prévoir le temps de travail et le risque de vol. Compter et signer à deux.</td></tr>
+        <tr><td>Autres services<br>Sur demande</td><td><a href="https://developer.orange.com/apis/om-webpay">Orange Money</a> propose le paiement en ligne en Côte d’Ivoire. <a href="https://www.mtn.ci/momo/business-2/">MTN CI</a> offre MoMoPay par QR et Cash Collect.</td><td>Un contrat et un relevé de plus. Comparer tarifs et taux d’échec à ceux de Wave.</td></tr>
+        <tr><td>Retenues Yango<br>À différer</td><td>Moins de démarches, mais les courses en espèces peuvent laisser un solde insuffisant sur la plateforme.</td><td>Vérifier consentement, accord écrit, tarifs et règlement.</td></tr>
+      </tbody>
+    </table>
+
+    <aside class="feature">
+      <div class="kicker">Paiements en personne uniquement · Une journée · FCFA</div>
+      <div class="breakdown">
+        <div><strong>240 000</strong><span>Crédités aux chauffeurs</span></div>
+        <div><strong>2 200</strong><span>Frais estimés pour le parc</span></div>
+        <div><strong>237 800</strong><span>Montant net encaissé</span></div>
+      </div>
+      <p>18 versements Economy à 11 000 et trois Comfort à 14 000. <a href="https://www.wave.com/fr/business/">Wave Business</a> annonce la gratuité pour le client et des frais de 1 % au-delà de 20 000 par jour pour le marchand. Le relevé fictif applique 1 % dès le premier franc.</p>
+    </aside>
+    <p class="note"><b>À distance en fin de service.</b> Obtenir par écrit tarifs, frais de retrait et plafonds. Tester avec cinq chauffeurs sur sept jours. À 8 h le lendemain, chaque paiement réussi doit figurer une seule fois avec sa référence. Tester un autre service en cas de difficulté de réseau ou de suivi.</p>
+  </main>
+</article>
+
+<article class="research" data-section="Offres disponibles">
+  <main>
+    <h1>Ce que proposent les prestataires</h1>
+    <p class="lead">Vérifier les données accessibles avec un contrat marchand à Abidjan, un exemple de relevé et un compte partenaire.</p>
+
+    <h2><span class="eyebrow">01</span> Yango en Côte d’Ivoire</h2>
+    <p><a href="https://yango.com/fr_ci/driver/partner/">Yango Côte d’Ivoire</a> annonce un tableau de bord avec rapports financiers, performances des chauffeurs et activité des véhicules. La plateforme s’appelle <a href="https://yango.com/en_ci/driver/partner/">Fleetroom</a>. Yango demande une société, un compte bancaire à son nom, une déclaration fiscale d’existence et au moins trois voitures ou un projet d’investissement. Le chauffeur reçoit ses courses dans <a href="https://yango.com/driver/ci/abidjan/fr/">Yango Pro</a>.</p>
+    <p><b>Demander une journée de données.</b> Relier profil et plaque à l’affectation du jour. Comparer courses, heures en ligne, recettes, espèces et commissions au relevé du chauffeur. Sans export, saisir les totaux et signaler les données absentes. Exclure les recettes passagers des versements.</p>
+    <p>Le <a href="https://fleet.yandex.ru/docs/api/en/all-resources">catalogue de l’API Yandex Fleet</a> liste véhicules, profils, courses et transactions. Confirmer auprès de Yango en Côte d’Ivoire les accès API, exports CSV, GPS et retenues.</p>
+
+    <h2><span class="eyebrow">02</span> Wave en Côte d’Ivoire</h2>
+    <p>Les <a href="https://www.wave.com/fr/terms_orabank_ci/">conditions de Wave et d’Orabank CI</a> prévoient le paiement marchand et le commerce en ligne. Le <a href="https://docs.wave.com/business">guide des API Business</a> décrit le compte professionnel, les accès par portefeuille et les réglages réservés aux administrateurs. Faire confirmer l’encaissement des versements contractuels, les plafonds, les délais, les formats d’export et les notifications disponibles.</p>
+    <p>L’exemple <a href="https://docs.wave.com/webhook">merchant.payment_received</a> montre le numéro du payeur et des champs personnalisés. Vérifier les données réellement transmises. Avec <a href="https://docs.wave.com/checkout">Checkout</a> si autorisé, relier chaque demande au chauffeur via <code>client_reference</code>. Confirmer le paiement côté serveur avant de le créditer.</p>
+
+    <h2><span class="eyebrow">03</span> Éviter les doubles crédits</h2>
+    <p>Dans le CSV fourni, <code>amount</code> indique le brut. Créditer le chauffeur de 11 000 FCFA même si le compte reçoit 10 890 après 110 de frais. Dans l’<a href="https://docs.wave.com/balance-api">API de rapprochement Wave</a>, <code>amount</code> indique la variation du solde. L’exemple d’annulation reprend le même identifiant avec des frais négatifs et <code>is_reversal</code>. Comparer chaque reçu au relevé.</p>
+    <p>Simuler deux notifications puis l’annulation du paiement. Garder un crédit et un débit de même montant. Dater et justifier chaque correction. Identifier son auteur.</p>
+
+    <p class="note"><b>Contrôle de clôture.</b> Le solde initial du portefeuille ajusté de tous les mouvements doit égaler le solde final. Inclure les virements, les dépenses et les cautions dans ce contrôle. Les exclure des versements journaliers.</p>
+  </main>
+</article>
+
+<article class="register" data-section="Données">
+  <main>
+    <h1>Qui tient chaque registre à jour ?</h1>
+    <p class="lead">Conserver des codes stables pour les chauffeurs et les véhicules. Dater les affectations et changements de tarif pour qu’un remplaçant n’hérite pas d’une dette antérieure.</p>
+
+    <table>
+      <thead><tr><th>Registre</th><th>Données à conserver</th><th>Source, responsable et rythme</th></tr></thead>
+      <tbody>
+        <tr><td>Chauffeur et contrat</td><td>Code, nom, téléphones vérifiés, ID Yango, début, fin, solde initial et modalités de rachat.</td><td><b>L’exploitation</b> saisit contrats et avenants à la signature. La comptabilité valide le solde initial.</td></tr>
+        <tr><td>Véhicule et affectation</td><td>Code, plaque, modèle, catégorie, tarifs datés et périodes par chauffeur.</td><td><b>Le chef de parc</b> saisit chaque remise signée. Régler les chevauchements avant facturation.</td></tr>
+        <tr><td>Versements Wave</td><td>Compte, référence, heure, devise, brut, frais, net, payeur, code, type, statut et annulation liée.</td><td><b>La comptabilité</b> importe le relevé du jour. Ajouter ensuite les notifications et le contrôle quotidien par API.</td></tr>
+        <tr><td>Espèces</td><td>Numéro, chauffeur, somme, motif, caissier, heure, corrections et bordereau de dépôt.</td><td><b>La caisse</b> saisit le reçu à l’émission. Un collègue contrôle la caisse et les messages à la clôture.</td></tr>
+        <tr><td>Caution et rachat</td><td>Caution versée et rendue, prix cible, part affectée au rachat, cumul acquis et avenants signés.</td><td><b>La comptabilité</b> compare reçus et contrat au paiement et au départ. Relevé mensuel.</td></tr>
+        <tr><td>Courses et recettes</td><td>Jour, ID Yango, plaque, courses, heures en ligne, brut, espèces, frais et ajustements disponibles.</td><td><b>L’exploitation</b> vérifie les rapports Fleetroom ou saisit les totaux chaque jour. API sous réserve d’accord.</td></tr>
+        <tr><td>Kilométrage et position</td><td>Photo datée du compteur, prochain entretien et dernière zone en service. Accès réservé à l’exploitation.</td><td><b>Le chauffeur</b> relève le compteur à la remise, puis chaque semaine. L’exploitation note le lieu des incidents.</td></tr>
+        <tr><td>Immobilisation</td><td>Véhicule, début, reprise, jours complets, cause, responsabilité, preuve, exonération et validation.</td><td><b>Le superviseur</b> ouvre la fiche au signalement, vérifie chaque jour et clôt sur justificatif du garage ou de remise.</td></tr>
+        <tr><td>Documents</td><td>Permis, assurance, visite technique et carte de transport. Titulaire, échéance, justificatif, renouvellement et suite à donner.</td><td><b>L’administration</b> vérifie les originaux à l’entrée et au renouvellement. Alertes à 30, 7 et 1 jour de l’échéance.</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b>À compléter.</b> Demander les échéanciers de rachat, le kilométrage, la position et les échéances hors assurance. L’ID Yango de LBP-19 manque au registre. Faire confirmer le rapprochement par plaque et affectation avant de l’enregistrer.</p>
+  </main>
+</article>
+
+<article class="design" data-section="Système cible">
+  <main>
+    <h1>Du reçu au solde du chauffeur</h1>
+    <p class="lead">Appliquer les mêmes règles aux fichiers et aux futures connexions pour remonter du solde de chaque chauffeur aux reçus et aux journées réglées.</p>
+    <div class="flow">
+      <div class="node"><div class="tag">01 · Sources</div><h3>Collecter les preuves</h3>Reçus Wave et espèces, contrats, affectations, arrêts et activité Yango.</div>
+      <div class="arrow"></div>
+      <div class="node middle"><div class="tag">02 · Comptes</div><h3>Calculer le solde</h3>Identifier le chauffeur, calculer le dû, imputer les versements et signaler les anomalies.</div>
+      <div class="arrow"></div>
+      <div class="node"><div class="tag">03 · Suivi</div><h3>Contrôler et agir</h3>Synthèse pour la direction, dossiers à vérifier et relevé privé du chauffeur.</div>
+    </div>
+
+    <h2>Le point de 8 h à Abidjan</h2>
+    <p>Facturer jusqu’à la veille, du lundi au samedi, selon le contrat et l’affectation. Exonérer les journées complètes perdues pour une cause externe vérifiée. Maintenir le dû en cas d’absence personnelle ou de faute du chauffeur. En cas de doute, comparer les courses et les arrêts déclarés avant toute relance.</p>
+    <p>À 8 h, vérifier les numéros déclarés. Contrôler les codes et les nouveaux payeurs avant imputation. Déduire le brut du solde initial puis des plus anciens impayés. Reporter tout excédent en crédit. Relier chaque remboursement au reçu initial. Séparer la caution de 100 000 FCFA.</p>
+    <p>Afficher les encaissements de la veille, la somme des dettes positives, les plus gros impayés, les véhicules indisponibles et les fonds non affectés. Un ancien chauffeur peut rembourser sa dette après son départ sans nouvelle facturation.</p>
+
+    <div class="split">
+      <div>
+        <h2>La future appli chauffeur</h2>
+        <p>Une fois connecté, le chauffeur ne voit que son relevé, en français ou en anglais. Indiquer la mise à jour, les reçus, les jours couverts, la prochaine échéance et un recours en cas d’erreur. L’exemple intègre la correction de caisse de LBP-02.</p>
+        <p>Pour le rachat, diviser les versements éligibles par le prix contractuel, hors caution. Afficher « En attente » si le contrat ne précise pas le calcul.</p>
+      </div>
+      <div class="statement">
+        <span class="kicker">Exemple · LBP-02 · FCFA</span>
+        <h3>22 février 2027 à 8 h</h3>
+        <div>Dette de janvier <b>11 000</b></div>
+        <div>18 jours × 11 000 <b>198 000</b></div>
+        <div>Espèces reçues <b>163 000</b></div>
+        <div>Versements Wave <b>33 000</b></div>
+        <div>Reste à payer <b>13 000</b></div>
+        <small>Il reste 2 000 pour le 19 février et 11 000 pour le 20 février, soit 1,18 jour de retard.</small>
+      </div>
+    </div>
+
+    <h2>Le rôle de l’IA</h2>
+    <p>Avec GPT-6 Luna, l’assistant explique le solde et renvoie aux justificatifs. Comparez ses réponses au registre et les propositions de saisie aux reçus. Seul le moteur comptable impute les paiements. L’équipe relit les brouillons et décide de l’envoi.</p>
+  </main>
+</article>
+
+<article class="launch" data-section="Déploiement">
+  <main>
+    <h1>Les quatre premières semaines</h1>
+    <p class="lead">Garder les fichiers jusqu’à ce que la comptabilité puisse reproduire chaque solde. Ce plan suppose un départ sans accès direct. Le prototype utilise des données fictives et simule les paiements.</p>
+
+    <section class="week">
+      <div><span class="tag">Semaine 01</span><h3>Suivi manuel</h3></div>
+      <p>L’exploitation vérifie contrats, téléphones et affectations. La comptabilité valide les soldes initiaux, numérote les reçus et rapproche le relevé du portefeuille. Demander aux prestataires des exemples et les droits d’accès. Désigner un responsable pour chaque écart et en consigner le motif.</p>
+    </section>
+    <section class="week">
+      <div><span class="tag">Semaine 02</span><h3>Imports</h3></div>
+      <p>Automatiser les contrôles, la détection des doublons, les imputations et le rapport quotidien. Tester une correction de caisse, un remboursement, une réaffectation et un dimanche. Réimporter le fichier sans modifier les soldes. Comparer chaque compte au suivi manuel.</p>
+    </section>
+    <section class="week">
+      <div><span class="tag">Semaine 03</span><h3>Double contrôle</h3></div>
+      <p>Simuler les événements Wave. Après accord, vérifier les notifications signées et conserver leur identifiant. Rapprocher par compte, transaction et type de mouvement. Une annulation peut reprendre le même identifiant. Relire <a href="https://docs.wave.com/balance-api">toutes les pages du jour</a> et comparer aux imports dans un registre séparé.</p>
+    </section>
+    <section class="week">
+      <div><span class="tag">Semaine 04</span><h3>Décision</h3></div>
+      <p>Tester l’accès Yango en lecture si possible. Signaler données périmées, arrêts incohérents et échéances. Exiger sept clôtures consécutives sans écart inexpliqué, un test de restauration réussi et l’accord de la comptabilité. En cas d’échec, conserver ou reprendre les imports.</p>
+    </section>
+
+    <h2>Questions avant la mise en service</h2>
+    <ul class="questions">
+      <li><b>Direction</b>Quelle part finance le rachat ? Que deviennent les versements en cas de paiement anticipé, de supplément, de remplacement ou de départ ?</li>
+      <li><b>Comptabilité</b>Quelle heure limite et quelle tolérance appliquer ? Qui peut valider un paiement par un tiers, corriger la caisse, rendre une caution ou rembourser ?</li>
+      <li><b>L’exploitation</b>Quels justificatifs permettent une exonération ? Qui tranche les litiges ? Quand suspendre une relance ou demander l’appel du superviseur ?</li>
+      <li><b>Responsable des données</b>Qui voit les coordonnées et positions ? Quelles règles retenir pour l’information des chauffeurs, la conservation, l’hébergement et l’IA ?</li>
+    </ul>
+    <p class="note"><b>Si le parc grandit,</b> prévoir une base commune, des accès par rôle, un historique daté des corrections et des sauvegardes testées. Suivre la durée de clôture, les fonds non affectés après 24 h et les doubles crédits. N’ajouter un service de paiement que si le gain mesuré justifie le travail supplémentaire.</p>
+  </main>
+</article>
+</body>
+</html>

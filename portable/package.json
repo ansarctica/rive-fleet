@@ -1,0 +1,7 @@
+{
+  "name": "rive-offline",
+  "private": true,
+  "dependencies": {
+    "pyodide": "0.27.7"
+  }
+}

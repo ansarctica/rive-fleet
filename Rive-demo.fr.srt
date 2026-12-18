@@ -1,0 +1,418 @@
+1
+00:00:00,200 --> 00:00:01,892
+Lundi matin à Abidjan.
+
+2
+00:00:02,092 --> 00:00:04,583
+Qui nous doit de l’argent ?
+Qui faut-il appeler ?
+
+3
+00:00:05,403 --> 00:00:08,682
+Neuf chauffeurs doivent 321 000 FCFA.
+
+4
+00:00:08,882 --> 00:00:11,032
+L’avoir d’un autre chauffeur reste séparé.
+
+5
+00:00:12,022 --> 00:00:14,208
+Dimanche était gratuit.
+Aucun encaissement.
+
+6
+00:00:14,408 --> 00:00:17,094
+Les versements de lundi
+jusqu’à 8 h comptent aussi.
+
+7
+00:00:17,914 --> 00:00:19,876
+Voici le rapport du jour.
+
+8
+00:00:20,076 --> 00:00:22,068
+Aucun véhicule à l’arrêt
+selon le registre.
+
+9
+00:00:22,268 --> 00:00:24,430
+Un paiement reste à identifier.
+
+10
+00:00:25,250 --> 00:00:27,365
+Qui pouvons-nous relancer aujourd’hui ?
+
+11
+00:00:27,770 --> 00:00:29,918
+Le registre indique sept chauffeurs.
+
+12
+00:00:30,118 --> 00:00:32,243
+Deux autres dossiers restent à vérifier.
+
+13
+00:00:33,063 --> 00:00:35,503
+Demandons aussi quels chauffeurs
+ont réalisé le plus de recettes.
+
+14
+00:00:36,743 --> 00:00:38,496
+Le premier est en attente de vérification.
+
+15
+00:00:38,696 --> 00:00:42,967
+Ce sont les recettes des courses. Seul
+un versement vérifié réduit sa dette.
+
+16
+00:00:43,787 --> 00:00:45,298
+D’abord, la plus grosse dette.
+
+17
+00:00:46,307 --> 00:00:48,534
+Ce chauffeur est parti le 10 février.
+
+18
+00:00:48,734 --> 00:00:50,704
+Les charges s’arrêtent ce soir-là.
+
+19
+00:00:51,524 --> 00:00:55,607
+Au report, ajoutons neuf journées,
+puis déduisons les versements.
+
+20
+00:00:55,807 --> 00:00:57,735
+Deux paiements ont suivi son départ.
+
+21
+00:00:58,947 --> 00:01:01,512
+Le bureau voit le relevé du chauffeur.
+
+22
+00:01:01,712 --> 00:01:04,480
+Le rachat attend un accord signé.
+
+23
+00:01:04,680 --> 00:01:06,269
+Revenons aux versements.
+
+24
+00:01:07,820 --> 00:01:09,508
+Ouvrons le dernier reçu.
+
+25
+00:01:09,708 --> 00:01:12,235
+Il couvre d’abord les
+dettes les plus anciennes.
+
+26
+00:01:13,055 --> 00:01:15,157
+Ce chauffeur dit avoir payé par Wave.
+
+27
+00:01:15,575 --> 00:01:17,983
+Son dossier contient le message d’origine.
+
+28
+00:01:18,183 --> 00:01:20,295
+Aucun versement confirmé à ce jour.
+
+29
+00:01:21,115 --> 00:01:23,661
+Relisons le brouillon en français.
+
+30
+00:01:23,861 --> 00:01:25,101
+Il demande le reçu.
+
+31
+00:01:25,301 --> 00:01:27,784
+L’opérateur décide de la suite.
+
+32
+00:01:28,604 --> 00:01:30,573
+Voici une relance pour Bamba.
+
+33
+00:01:31,124 --> 00:01:33,690
+Le brouillon indique le
+montant et son code chauffeur.
+
+34
+00:01:34,510 --> 00:01:37,808
+Le dernier reçu Wave est
+arrivé ce matin à 7 h 41.
+
+35
+00:01:38,190 --> 00:01:40,454
+Les 14 000 FCFA couvrent tout le samedi.
+
+36
+00:01:40,654 --> 00:01:42,025
+La société paie les frais.
+
+37
+00:01:42,845 --> 00:01:44,872
+Filtrons les versements en espèces.
+
+38
+00:01:45,365 --> 00:01:48,881
+Ces neuf reçus proviennent
+des messages de la caisse.
+
+39
+00:01:49,701 --> 00:01:51,888
+Ouvrons le reçu du 10 février.
+
+40
+00:01:52,088 --> 00:01:54,550
+La caisse a corrigé le
+montant avant la clôture.
+
+41
+00:01:54,750 --> 00:01:58,830
+On garde les deux messages et
+un seul reçu de 20 000 FCFA.
+
+42
+00:01:59,650 --> 00:02:01,504
+11 000 FCFA couvrent le 9.
+
+43
+00:02:01,704 --> 00:02:03,474
+9 000 FCFA vont au 10.
+
+44
+00:02:03,674 --> 00:02:06,027
+Un autre reçu solde les
+2 000 FCFA restants.
+
+45
+00:02:06,847 --> 00:02:09,750
+« Partiels » regroupe les
+versements sous le tarif journalier.
+
+46
+00:02:09,950 --> 00:02:12,166
+Vérifiez le compte avant de relancer.
+
+47
+00:02:12,986 --> 00:02:15,540
+Deux nouveaux chauffeurs
+ont payé leur caution.
+
+48
+00:02:15,740 --> 00:02:17,460
+L’un a payé en deux fois.
+
+49
+00:02:17,660 --> 00:02:19,710
+La caution reste à part.
+
+50
+00:02:20,530 --> 00:02:22,549
+Le payeur reste à identifier.
+
+51
+00:02:23,050 --> 00:02:26,472
+Il précède de quatre jours
+le transfert déclaré.
+
+52
+00:02:26,672 --> 00:02:29,347
+Laissons-le en attente d’un justificatif.
+
+53
+00:02:30,167 --> 00:02:33,003
+Ici, le nom et le numéro
+correspondent à LBP-13.
+
+54
+00:02:33,203 --> 00:02:34,341
+Le motif dit LBP-03.
+
+55
+00:02:34,541 --> 00:02:37,060
+Exigez une preuve avant
+de valider ou corriger.
+
+56
+00:02:37,880 --> 00:02:40,129
+Un autre chauffeur
+signale une panne moteur.
+
+57
+00:02:40,400 --> 00:02:42,842
+Or, le véhicule a roulé les trois jours.
+
+58
+00:02:43,042 --> 00:02:46,152
+Conservons les charges et
+vérifions avant de relancer.
+
+59
+00:02:46,972 --> 00:02:49,945
+Ici, le garage n’a pas
+indiqué la date de sortie.
+
+60
+00:02:50,652 --> 00:02:53,259
+Le bureau confirme la réparation le 11.
+
+61
+00:02:53,459 --> 00:02:55,409
+Reprise prévue le lendemain matin.
+
+62
+00:02:56,229 --> 00:02:58,306
+Ces preuves justifient
+trois jours d’exonération.
+
+63
+00:02:58,749 --> 00:03:01,231
+Une ligne de courses
+manquante ne suffirait pas.
+
+64
+00:03:02,051 --> 00:03:04,119
+Pour la mise à jour, ouvrons Données.
+
+65
+00:03:04,571 --> 00:03:07,601
+Les soldes concordent. Le solde
+initial est déduit du relevé.
+
+66
+00:03:07,801 --> 00:03:10,296
+Comparons les deux soldes
+avec ceux du portail.
+
+67
+00:03:11,116 --> 00:03:13,944
+Ici, le dernier versement
+de samedi manque au relevé.
+
+68
+00:03:14,796 --> 00:03:18,395
+L’aperçu signale LBP-20 avant
+toute modification des comptes.
+
+69
+00:03:18,595 --> 00:03:20,627
+Annulons pour obtenir le relevé complet.
+
+70
+00:03:21,447 --> 00:03:23,276
+Sélectionnons le relevé complet.
+
+71
+00:03:23,967 --> 00:03:27,171
+L’aperçu maintient les
+impayés à 321 000 FCFA.
+
+72
+00:03:27,371 --> 00:03:28,471
+Appliquons-la.
+
+73
+00:03:29,351 --> 00:03:31,745
+Et si on importe deux
+fois le même relevé ?
+
+74
+00:03:33,031 --> 00:03:36,364
+Chaque identifiant n’est
+compté qu’une fois.
+
+75
+00:03:36,564 --> 00:03:38,329
+Les impayés restent inchangés.
+
+76
+00:03:39,704 --> 00:03:41,485
+Testons la future connexion.
+
+77
+00:03:41,685 --> 00:03:43,537
+À gauche, le simulateur de paiement.
+
+78
+00:03:43,737 --> 00:03:46,558
+À droite, un tableau
+de bord de test séparé.
+
+79
+00:03:47,378 --> 00:03:50,180
+LBP-11 doit 66 000 FCFA.
+
+80
+00:03:50,380 --> 00:03:52,520
+Simulons un versement de 11 000 FCFA.
+
+81
+00:03:52,720 --> 00:03:54,984
+Le serveur vérifie la notification signée.
+
+82
+00:03:55,804 --> 00:03:58,203
+Sa dette passe à 55 000 FCFA.
+
+83
+00:03:58,403 --> 00:04:01,040
+Les impayés de la flotte
+baissent du même montant.
+
+84
+00:04:01,240 --> 00:04:03,292
+Le rapport est aussi marqué « Test ».
+
+85
+00:04:04,112 --> 00:04:06,922
+La notification peut arriver deux fois.
+
+86
+00:04:07,122 --> 00:04:07,744
+Rejouons-la.
+
+87
+00:04:08,482 --> 00:04:12,162
+Le registre repère le doublon.
+Les deux soldes restent inchangés.
+
+88
+00:04:12,982 --> 00:04:14,127
+Remboursons ce reçu.
+
+89
+00:04:14,342 --> 00:04:17,930
+La dette revient au montant
+initial. Le reçu reste consultable.
+
+90
+00:04:18,750 --> 00:04:20,935
+Simulons enfin un refus.
+
+91
+00:04:21,270 --> 00:04:22,589
+Aucun crédit accordé.
+
+92
+00:04:23,409 --> 00:04:26,896
+Dans le registre principal,
+les soldes sont inchangés.
+
+93
+00:04:27,096 --> 00:04:31,489
+Avant le lancement, vérifiez avec Wave un
+reçu réel, ses frais et son annulation.
+
+94
+00:04:32,309 --> 00:04:34,132
+L’équipe voit qui doit combien.
+
+95
+00:04:34,332 --> 00:04:38,164
+Le rapport indique les justificatifs
+manquants et les priorités du jour.
+

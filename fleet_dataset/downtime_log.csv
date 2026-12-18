@@ -1,0 +1,7 @@
+id,vehicle,date_debut,date_fin,motif,signale_par,commentaire
+DT-01,V-06,03/02/2027,03/02/2027,Vidange programmée,Ops Yopougon,"Matin seulement, véhicule rendu à la chauffeuse à 11h"
+DT-02,4626 CB 01,03/02/2027,04/02/2027,Fourrière,Ops Yopougon,Contrôle police Adjamé : carte de transport du véhicule absente du dossier. Récupéré le 04/02 au soir après paiement de l'amende par LBP.
+DT-03,V-08,2027-02-09,,Panne embrayage - Garage Koné & Fils,Ops Yopougon,Devis 185 000
+DT-04,V-01,14/02/2027,14/02/2027,Entretien programmé (vidange + pneus),Ops Yopougon,
+DT-05,2940 FK 01,16/02/2027,18/02/2027,Accident,Superviseur,Constat amiable : chauffeur en tort (feu rouge grillé). Réparation à la charge du chauffeur.
+DT-06,V-18,17/02/2027,19/02/2027,Panne moteur,Chauffeur (par téléphone),Signalé par le chauffeur. Véhicule pas encore vu au garage.

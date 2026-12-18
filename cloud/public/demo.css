@@ -1,0 +1,60 @@
+@font-face {font-family:Inter;src:url(/inter.woff2);font-weight:100 900;font-display:swap}
+* {box-sizing:border-box}
+body {margin:0;color:#123a30;background:#f6f8f6;font:15px/1.5 Inter,system-ui,sans-serif}
+header {background:white;border-bottom:1px solid #dbe5e0}
+main,nav {width:min(1140px,92%);margin:auto}
+nav,.logo,.open,.languages,.under,footer {display:flex;align-items:center}
+nav {padding:16px 0;gap:20px}
+a,button {font:inherit;font-weight:600;color:#05694e;text-decoration:none;cursor:pointer}
+a:hover {text-decoration:underline}
+button {background:none;border:0;padding:0}
+:focus-visible {outline:3px solid #00a77c;outline-offset:3px}
+.logo {margin-right:auto;font-size:26px;font-weight:760;letter-spacing:-1.4px;color:#102f28;gap:6px}
+.logo img {width:30px}
+.logo small {margin-left:12px;border-left:1px solid #c7d5d0;padding-left:18px;font:530 14px Inter,sans-serif;letter-spacing:0;color:#536961}
+.languages {gap:2px;border-radius:8px;background:#eef3f0;padding:3px}
+.languages button {padding:5px 8px;font-size:12px;color:#52675e;border-radius:6px}
+.languages [aria-pressed=true] {background:white;color:#13332e;box-shadow:0 1px 3px #1c3d2c25}
+.open {gap:10px;color:white;background:#086d55;padding:10px 16px;border-radius:9px;font-size:14px}
+.open:hover {background:#00553f;text-decoration:none}
+.heading {margin:32px 0 26px}
+.heading p {margin:0;font-size:11px;font-weight:710;color:#087257;text-transform:uppercase;letter-spacing:1.5px}
+h1 {font-size:clamp(30px,3.5vw,46px);letter-spacing:-.055em;line-height:1.14;margin:8px 0;font-weight:680}
+.heading div {color:#50655e}
+.theater {display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:34px;align-items:start}
+.screen {position:relative}
+video {display:block;width:100%;height:auto;border-radius:13px;box-shadow:0 1px 5px #0d3a2822,0 12px 22px #0d3a2809;background:#123a30}
+#play {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(56px,6.5vw,82px);aspect-ratio:1;border-radius:50%;background:#0b4337;color:#b7f79d;box-shadow:0 6px 22px #09332b33;border:2px solid #e8fcdb}
+#play:hover {color:#0b4337;background:#b7f79d}
+#play svg {display:block;margin:auto;width:42%}
+.under {justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#526c60;margin-top:15px}
+h2 {font-size:21px;font-weight:660;letter-spacing:-.03em;margin:0 0 12px}
+ol {list-style:none;padding:0;margin:0}
+li button {width:100%;border-radius:8px;display:flex;align-items:center;text-align:left;padding:12px 14px;gap:16px;color:#24463d;font-size:14px;font-weight:540}
+li button:hover {background:#e8eee9}
+li [aria-current=true] {background:#d8f2e4;color:#045943;font-weight:680}
+time {font-size:13px;font-variant-numeric:tabular-nums;color:#287461;font-weight:590}
+.notes {border-top:1px solid #d6e0d9;margin-top:16px;padding:16px 0 0;font-size:13px;color:#536a62}
+.notes p {margin:0}
+footer {border-top:1px solid #d6e0d9;padding:20px 0 28px;gap:12px 26px;font-size:14px;flex-wrap:wrap;margin-top:28px}
+footer a:last-child {margin-left:auto}
+@media(max-width:980px) {
+  .theater {grid-template-columns:1fr;gap:26px}
+  ol {display:grid;grid-template-columns:1fr 1fr}
+  footer a:last-child {margin-left:0}
+}
+@media(max-width:650px) {
+  .logo small {display:none}
+  nav {gap:9px;padding:10px 0}
+  .logo {font-size:22px}
+  .logo img {width:23px}
+  .open {font-size:12px;padding:10px;gap:5px}
+  .heading {margin:24px 0 18px}
+  .heading div {font-size:14px}
+  .under {font-size:12px}
+  ol {grid-template-columns:1fr}
+  li button {padding:11px}
+  .languages button {padding:6px}
+  footer {display:grid;gap:14px}
+}
+#play[aria-busy=true] {cursor:progress;opacity:.65}

@@ -1,0 +1,426 @@
+1
+00:00:00,200 --> 00:00:01,892
+It’s Monday morning in Abidjan.
+
+2
+00:00:02,092 --> 00:00:04,583
+Who owes the fleet money,
+and who should we call?
+
+3
+00:00:05,403 --> 00:00:08,682
+Nine drivers owe three hundred
+and twenty one thousand francs.
+
+4
+00:00:08,882 --> 00:00:11,032
+We keep another driver’s credit separate.
+
+5
+00:00:12,022 --> 00:00:14,208
+Sunday was free and no payments came in.
+
+6
+00:00:14,408 --> 00:00:17,094
+But we still count receipts
+through eight on Monday morning.
+
+7
+00:00:17,914 --> 00:00:19,876
+The manager opens the daily report.
+
+8
+00:00:20,076 --> 00:00:22,068
+No car is logged as still off the road.
+
+9
+00:00:22,268 --> 00:00:24,430
+One payment remains unidentified.
+
+10
+00:00:25,250 --> 00:00:27,365
+Which drivers can we contact today?
+
+11
+00:00:27,770 --> 00:00:29,918
+The ledger identifies seven drivers.
+
+12
+00:00:30,118 --> 00:00:32,243
+Two others need verification first.
+
+13
+00:00:33,063 --> 00:00:35,503
+We can also ask which
+drivers earned the most.
+
+14
+00:00:36,743 --> 00:00:38,496
+The first driver here is on hold.
+
+15
+00:00:38,696 --> 00:00:42,967
+These are passenger fares. Only a
+verified payment reduces what he owes.
+
+16
+00:00:43,787 --> 00:00:45,298
+Start with the largest debt.
+
+17
+00:00:46,307 --> 00:00:48,534
+This driver left on February tenth.
+
+18
+00:00:48,734 --> 00:00:50,704
+His daily charges stopped that evening.
+
+19
+00:00:51,524 --> 00:00:55,607
+Add nine daily charges to his opening
+debt, then subtract his payments.
+
+20
+00:00:55,807 --> 00:00:57,735
+Two receipts came in after he left.
+
+21
+00:00:58,947 --> 00:01:01,512
+The office can preview the
+driver's own statement.
+
+22
+00:01:01,712 --> 00:01:04,480
+Ownership stays pending until
+there is a signed agreement.
+
+23
+00:01:04,680 --> 00:01:06,269
+Then return to his receipts.
+
+24
+00:01:07,820 --> 00:01:09,508
+Open the most recent receipt.
+
+25
+00:01:09,708 --> 00:01:12,235
+Here’s how it pays down
+the oldest debt first.
+
+26
+00:01:13,055 --> 00:01:15,157
+The next driver says he paid by Wave.
+
+27
+00:01:15,575 --> 00:01:17,983
+Open his case to read
+the original message.
+
+28
+00:01:18,183 --> 00:01:20,295
+There’s no verified transaction yet.
+
+29
+00:01:21,115 --> 00:01:23,661
+Go back to the account and
+check the French draft.
+
+30
+00:01:23,861 --> 00:01:25,101
+It asks for evidence.
+
+31
+00:01:25,301 --> 00:01:27,784
+The operator decides
+whether to send anything.
+
+32
+00:01:28,604 --> 00:01:30,573
+Here is a payment reminder for Bamba.
+
+33
+00:01:31,124 --> 00:01:33,690
+The draft includes the
+amount and his driver code.
+
+34
+00:01:34,510 --> 00:01:37,808
+The final Wave receipt came in
+at seven forty one this morning.
+
+35
+00:01:38,190 --> 00:01:40,454
+The full fourteen
+thousand covers Saturday.
+
+36
+00:01:40,654 --> 00:01:42,025
+The company pays the fee.
+
+37
+00:01:42,845 --> 00:01:44,872
+Now filter the payments by cash.
+
+38
+00:01:45,365 --> 00:01:48,881
+These nine receipts came from
+messages sent by the office cashier.
+
+39
+00:01:49,701 --> 00:01:51,888
+Open the receipt from February tenth.
+
+40
+00:01:52,088 --> 00:01:54,550
+The cashier corrected
+the amount before close.
+
+41
+00:01:54,750 --> 00:01:58,830
+Both messages stay on file, with a
+single receipt for twenty thousand.
+
+42
+00:01:59,650 --> 00:02:01,504
+Eleven thousand covers the ninth.
+
+43
+00:02:01,704 --> 00:02:03,474
+Nine thousand goes to the tenth.
+
+44
+00:02:03,674 --> 00:02:06,027
+A later receipt clears
+the last two thousand.
+
+45
+00:02:06,847 --> 00:02:09,750
+The partial filter shows
+payments below the daily rate.
+
+46
+00:02:09,950 --> 00:02:12,166
+Check the full account
+before following up.
+
+47
+00:02:12,986 --> 00:02:15,540
+Two new drivers paid security deposits.
+
+48
+00:02:15,740 --> 00:02:17,460
+One paid in two installments.
+
+49
+00:02:17,660 --> 00:02:19,710
+Neither deposit reduces daily debt.
+
+50
+00:02:20,530 --> 00:02:22,549
+This payment has no reliable match.
+
+51
+00:02:23,050 --> 00:02:26,472
+It came four days before the
+transfer our driver described.
+
+52
+00:02:26,672 --> 00:02:29,347
+Leave it unassigned until
+the payer supplies proof.
+
+53
+00:02:30,167 --> 00:02:33,003
+Here, the name and phone
+agree with driver thirteen.
+
+54
+00:02:33,203 --> 00:02:34,341
+The memo says three.
+
+55
+00:02:34,541 --> 00:02:37,060
+Confirm or change the
+match only with evidence.
+
+56
+00:02:37,880 --> 00:02:40,129
+Another driver reported an engine failure.
+
+57
+00:02:40,400 --> 00:02:42,842
+Yet the car recorded
+trips on all three days.
+
+58
+00:02:43,042 --> 00:02:46,152
+Keep the charges and investigate
+before requesting payment.
+
+59
+00:02:46,972 --> 00:02:49,945
+For a different car, the
+garage log lacks an end date.
+
+60
+00:02:50,652 --> 00:02:53,259
+Operations confirmed
+repairs on the eleventh.
+
+61
+00:02:53,459 --> 00:02:55,409
+The driver would return the next morning.
+
+62
+00:02:56,229 --> 00:02:58,306
+That evidence supports three waived days.
+
+63
+00:02:58,749 --> 00:03:01,231
+A missing trip record alone
+would be insufficient.
+
+64
+00:03:02,051 --> 00:03:04,119
+For the daily update, open Data.
+
+65
+00:03:04,571 --> 00:03:07,601
+The running balances agree,
+but the opening is inferred.
+
+66
+00:03:07,801 --> 00:03:10,296
+Check both ends against
+the provider’s records.
+
+67
+00:03:11,116 --> 00:03:13,944
+Here’s a test file missing
+that last Saturday payment.
+
+68
+00:03:14,796 --> 00:03:18,395
+The preview flags driver twenty
+before we change anyone’s account.
+
+69
+00:03:18,595 --> 00:03:20,627
+Cancel and get the complete export.
+
+70
+00:03:21,447 --> 00:03:23,276
+Now select the complete statement.
+
+71
+00:03:23,967 --> 00:03:27,171
+The preview keeps arrears at three
+hundred and twenty one thousand.
+
+72
+00:03:27,371 --> 00:03:28,471
+Apply the update.
+
+73
+00:03:29,351 --> 00:03:31,745
+What happens if the
+office imports it twice?
+
+74
+00:03:33,031 --> 00:03:36,364
+The ledger counts each
+transaction identifier only once.
+
+75
+00:03:36,564 --> 00:03:38,329
+Total arrears stay unchanged.
+
+76
+00:03:39,704 --> 00:03:41,485
+Let’s test the future connection.
+
+77
+00:03:41,685 --> 00:03:43,537
+On the left is a payment simulator.
+
+78
+00:03:43,737 --> 00:03:46,558
+The dashboard on the right
+uses a separate test ledger.
+
+79
+00:03:47,378 --> 00:03:50,180
+Driver eleven owes sixty
+six thousand francs.
+
+80
+00:03:50,380 --> 00:03:52,520
+Simulate a payment of eleven thousand.
+
+81
+00:03:52,720 --> 00:03:54,984
+The server checks the signed notification.
+
+82
+00:03:55,804 --> 00:03:58,203
+His balance falls to fifty five thousand.
+
+83
+00:03:58,403 --> 00:04:01,040
+Fleet arrears fall by
+exactly the same amount.
+
+84
+00:04:01,240 --> 00:04:03,292
+Even the report carries a test label.
+
+85
+00:04:04,112 --> 00:04:06,922
+The network might deliver
+that notification twice.
+
+86
+00:04:07,122 --> 00:04:07,744
+Replay it.
+
+87
+00:04:08,482 --> 00:04:12,162
+The ledger recognizes the duplicate
+and leaves both balances alone.
+
+88
+00:04:12,982 --> 00:04:14,127
+Now refund the payment.
+
+89
+00:04:14,342 --> 00:04:17,930
+The reversal restores the debt and
+keeps the original receipt traceable.
+
+90
+00:04:18,750 --> 00:04:20,935
+Finally, simulate a decline.
+
+91
+00:04:21,270 --> 00:04:22,589
+No credit is posted.
+
+92
+00:04:23,409 --> 00:04:26,896
+Back in the ordinary workspace,
+the accounts are unchanged.
+
+93
+00:04:27,096 --> 00:04:31,489
+Before launch, verify a real receipt,
+its fee and a reversal with Wave.
+
+94
+00:04:32,309 --> 00:04:34,132
+The team can now see who owes what.
+
+95
+00:04:34,332 --> 00:04:38,164
+The report shows which accounts need
+evidence, and where to start today.
+

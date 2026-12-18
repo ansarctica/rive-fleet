@@ -1,0 +1,22 @@
+{
+  "start": "2027-02-01",
+  "cutoff": "2027-02-22T08:00",
+  "free_weekdays": [6],
+  "deposit_xof": 100000,
+  "rate_overrides": {},
+  "rates_from": {},
+  "third_party_window_end": "2027-02-21",
+  "reviewed_payers": {"0714248945":"LBP-04","0566262717":"LBP-19"},
+  "reference_conflicts": {"T_CRE6V6FWZLUZ6W":"LBP-13"},
+  "refunds": {
+    "T_GAUEXFMOYWTX80": ["T_49IIOJ767BH9VI", "LBP-12", -14000, "Remboursement double paiement 05/02", "2027-02-06T10:02:09"]
+  },
+  "outages": {
+    "DT-01":["V-06","2027-02-03","2027-02-03","partial"],
+    "DT-02":["V-15","2027-02-03","2027-02-04","company"],
+    "DT-03":["V-08","2027-02-09","2027-02-11","garage"],
+    "DT-04":["V-01","2027-02-14","2027-02-14","sunday"],
+    "DT-05":["V-14","2027-02-16","2027-02-18","fault"],
+    "DT-06":["V-18","2027-02-17","2027-02-19","disputed"]
+  }
+}

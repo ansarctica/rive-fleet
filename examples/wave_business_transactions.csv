@@ -1,0 +1,2 @@
+transaction_id,timestamp,type,amount,fee,net_amount,currency,counterparty_name,counterparty_mobile,payment_reason,status,balance_after
+SIM_IMPORT_01,2027-02-22T07:59:00Z,merchant_payment,1000,10,990,XOF,KOFFI ARSENE,+2250181090958,LBP-09,succeeded,5503200

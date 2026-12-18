@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "rive-fleet",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["python_workers", "disable_python_external_sdk"],
+  "main": "dist/server/worker.py",
+  "base_dir": "dist/server",
+  "rules": [
+    { "type": "Data", "globs": ["**/*.json", "**/*.csv"], "fallthrough": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "dist/assets",
+    "binding": "ASSETS",
+    "run_worker_first": ["/system-en.pdf", "/system-fr.pdf"],
+    "html_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "FLEET", "class_name": "Fleet" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Fleet"] }]
+}

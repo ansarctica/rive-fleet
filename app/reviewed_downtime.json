@@ -1,0 +1,88 @@
+{
+  "DT-01": {
+    "log": {
+      "vehicle": "V-06",
+      "date_debut": "03/02/2027",
+      "date_fin": "03/02/2027",
+      "motif": "Vidange programmée",
+      "signale_par": "Ops Yopougon",
+      "commentaire": "Matin seulement, véhicule rendu à la chauffeuse à 11h"
+    },
+    "alias": "",
+    "messages": [
+      "03/02/2027, 11:10 - Ops Yopougon: Vidange V-06 terminée, Awa a récupéré la voiture"
+    ]
+  },
+  "DT-02": {
+    "log": {
+      "vehicle": "4626 CB 01",
+      "date_debut": "03/02/2027",
+      "date_fin": "04/02/2027",
+      "motif": "Fourrière",
+      "signale_par": "Ops Yopougon",
+      "commentaire": "Contrôle police Adjamé : carte de transport du véhicule absente du dossier. Récupéré le 04/02 au soir après paiement de l'amende par LBP."
+    },
+    "alias": "Fofana",
+    "messages": [
+      "03/02/2027, 09:05 - Ops Yopougon: V-15 Fofana à la fourrière Adjamé, contrôle police. La carte de transport n'était pas dans le dossier du véhicule",
+      "04/02/2027, 20:05 - Ops Yopougon: V-15 récupéré à la fourrière, Fofana reprend demain"
+    ]
+  },
+  "DT-03": {
+    "log": {
+      "vehicle": "V-08",
+      "date_debut": "2027-02-09",
+      "date_fin": "",
+      "motif": "Panne embrayage - Garage Koné & Fils",
+      "signale_par": "Ops Yopougon",
+      "commentaire": "Devis 185 000"
+    },
+    "alias": "Coulibaly",
+    "messages": [
+      "09/02/2027, 07:50 - Ops Yopougon: V-08 Coulibaly en panne, embrayage. Il est au garage Koné",
+      "11/02/2027, 15:22 - Ops Yopougon: Le véhicule de Coulibaly est réparé, il reprend demain matin"
+    ]
+  },
+  "DT-04": {
+    "log": {
+      "vehicle": "V-01",
+      "date_debut": "14/02/2027",
+      "date_fin": "14/02/2027",
+      "motif": "Entretien programmé (vidange + pneus)",
+      "signale_par": "Ops Yopougon",
+      "commentaire": ""
+    },
+    "alias": "",
+    "messages": []
+  },
+  "DT-05": {
+    "log": {
+      "vehicle": "2940 FK 01",
+      "date_debut": "16/02/2027",
+      "date_fin": "18/02/2027",
+      "motif": "Accident",
+      "signale_par": "Superviseur",
+      "commentaire": "Constat amiable : chauffeur en tort (feu rouge grillé). Réparation à la charge du chauffeur."
+    },
+    "alias": "",
+    "messages": [
+      "16/02/2027, 12:10 - Ops Yopougon: Accident V-14 Kamagaté au Plateau, constat fait, pas de blessés"
+    ]
+  },
+  "DT-06": {
+    "log": {
+      "vehicle": "V-18",
+      "date_debut": "17/02/2027",
+      "date_fin": "19/02/2027",
+      "motif": "Panne moteur",
+      "signale_par": "Chauffeur (par téléphone)",
+      "commentaire": "Signalé par le chauffeur. Véhicule pas encore vu au garage."
+    },
+    "alias": "Kra",
+    "messages": [
+      "17/02/2027, 08:45 - Ops Yopougon: Kra Hervé appelle, V-18 panne moteur d'après lui. Je passe voir demain",
+      "18/02/2027, 14:02 - Ops Yopougon: Pas pu voir V-18 aujourd'hui, Kra ne répond pas",
+      "20/02/2027, 18:05 - Ops Yopougon: Kra Hervé dit que la voiture remarche toute seule ??"
+    ]
+  }
+}
