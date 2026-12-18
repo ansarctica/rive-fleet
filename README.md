@@ -1,16 +1,23 @@
 # Rive · Fleet collections in Abidjan
 
-**[Open the live dashboard](https://rive-fleet.ansarctica.workers.dev/) · [Watch the 4:39 demo](https://rive-fleet.ansarctica.workers.dev/demo) · [Try the driver app](https://rive-fleet.ansarctica.workers.dev/driver)**
+**[Open the live dashboard](https://rive-fleet.ansarctica.workers.dev/) · [Full walkthrough · 4:39](https://rive-fleet.ansarctica.workers.dev/demo) · [Try the driver app](https://rive-fleet.ansarctica.workers.dev/driver)**
 
-At 08:00 on Monday 22 February 2027, **nine drivers owe 321,000 FCFA**. Seven are ready for a reminder. Two need a different conversation. One says he already paid. Another reported a breakdown, yet his car recorded trips on all three disputed days.
+At the 08:00 close in Abidjan on 22 February 2027, **nine drivers owe 321,000 FCFA**. Seven can receive a reminder. Two need a closer look. One driver says he already paid, and another reported a breakdown on three days when his car recorded trips.
 
-Rive brings the receipts, contracts and trip records together so the person making that call can check the evidence first.
+**Rive calculates each balance from contracts and receipts.** Ask Rive can explain the figures and link to the evidence. Operations decides whom to contact. All data is fictional.
 
-[![Play the 4 minute 39 second walkthrough of the Rive dashboard, with English narration and French or English captions](docs/demo/preview.png)](https://rive-fleet.ansarctica.workers.dev/demo)
+<details>
+<summary><strong>Play the full walkthrough on GitHub · 4:39</strong></summary>
+
+https://github.com/user-attachments/assets/251cb857-ab4c-48ea-8fe7-eefb2004acc6
+
+Turn on sound for English narration. The [chapter player](https://rive-fleet.ansarctica.workers.dev/demo) also offers [French subtitles](https://rive-fleet.ansarctica.workers.dev/demo?lang=fr).
 
 [0:44 · Trace a balance](https://rive-fleet.ansarctica.workers.dev/demo?t=43.6) · [1:13 · French drafts](https://rive-fleet.ansarctica.workers.dev/demo?t=72.84) · [1:50 · Corrected cash](https://rive-fleet.ansarctica.workers.dev/demo?t=109.52) · [3:02 · Imports](https://rive-fleet.ansarctica.workers.dev/demo?t=181.84) · [3:40 · Payment and refund](https://rive-fleet.ansarctica.workers.dev/demo?t=219.52)
 
-The [synthetic fleet](fleet_dataset/) opens in French. Select **EN** for English. No sign-in or installation is required. Each browser gets a separate fictional fleet. **Share** gives anyone with the link permission to view and change that copy. No money moves and no message goes to a driver.
+</details>
+
+The dashboard opens in French. Select **EN** for English. No sign-in or installation is required. Each browser gets a separate fictional fleet. **Share** gives anyone with the link permission to view and change that copy. No money moves and no message goes to a driver.
 
 **En français** · [Démonstration sous-titrée](https://rive-fleet.ansarctica.workers.dev/demo?lang=fr) · [Fiche pratique](docs/quick-fr.pdf) · [Rapport et 22 soldes](docs/sample-fr.pdf) · [Schéma du système](docs/part-a/system-fr.pdf) · [Choix de rapprochement](docs/assumptions-fr.md)
 
@@ -129,7 +136,7 @@ The distinction matters. Subtracting one driver’s credit from other drivers’
 
 - **A corrected cash entry.** On 10 February the cashier [reported 22,000 and corrected it to 20,000](fleet_dataset/whatsapp_ops_group_export.txt#L11-L12). Search **WA-11** in Payments. The single receipt assigns 11,000 to 9 February and 9,000 to 10 February. Bamba’s nine cash receipts total 163,000. Add 33,000 via Wave and his balance is 11,000 + 198,000 − 196,000 = **13,000**.
 - **A payment after departure.** Koffi left on 10 February. His 44,000 opening debt plus nine 11,000 charges less 58,000 received leaves **85,000**. Two 10,000 payments arrived after departure. The replacement driver starts a separate account on 12 February. The last receipt put 3,000 toward 2 February, leaving 8,000 for that day.
-- **Two real transfers and a refund.** Sanogo sent two 14,000 payments under different IDs on 5 February. The refund on 6 February reverses the second. Both posting dates remain visible. Only one payment funds the charge.
+- **Two transfers and a refund.** Sanogo sent two 14,000 payments under different IDs on 5 February. The refund on 6 February reverses the second. Both posting dates remain visible. Only one payment funds the charge.
 
 ### What still needs a decision
 
