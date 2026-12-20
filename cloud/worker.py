@@ -96,9 +96,10 @@ class Fleet(DurableObject):
             "origin"
         ) != f"{url.scheme}://{url.netloc}":
             return error("origin", 403)
-        if url.query and path != "/replay" and url.query != "demo":
+        if url.query and path != "/replay":
             return error("invalid", 400)
-        demo = url.query == "demo"
+        # Retain the existing main storage key and WebSocket channel.
+        demo = False
         route = path + ("?" + url.query if url.query else "")
         data = None
         try:
@@ -132,7 +133,7 @@ class Fleet(DurableObject):
                 if (
                     set(data) != {"role", "driver", "demo"}
                     or data["role"] != "driver"
-                    or type(data["demo"]) is not bool
+                    or data["demo"] is not False
                     or not isinstance(data["driver"], str)
                     or not re.fullmatch(r"LBP-\d+", data["driver"])
                 ):
@@ -164,7 +165,7 @@ class Fleet(DurableObject):
             elif path in ("/assistant", "/assistant/preview") and not url.query:
                 return self.ask(path, data, store)
             elif path == "/simulate":
-                return self.change(store, True, lambda: run.simulate(data, store=store))
+                return self.change(store, False, lambda: run.simulate(data, store=store))
             elif path == "/api":
                 if type(data.get("rev")) is not int or data["rev"] != store.revision(
                     demo

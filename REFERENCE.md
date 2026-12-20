@@ -8,9 +8,9 @@ These instructions cover the local Python server, the offline copy and optional 
 
 **For the local app, extract the folder and open [Start Rive.command](Start%20Rive.command) on Mac or [Start Rive.bat](Start%20Rive.bat) on Windows.** Python 3.10+ and a current browser are enough. The app opens in French. Select EN for English. From a terminal, run `python3 run.py --open` in this folder. The [local address](http://127.0.0.1:8471/) works while the server is running.
 
-**For a standalone offline copy**, open [Rive.html](Rive.html) in current desktop Chrome. Its bundled Python runtime loads on first use. Accounting and the built-in **Ledger tools** work without a connection. Ask Rive runs on the hosted site or the local Python server with an OpenAI API key.
+**For a standalone offline copy**, open [Rive.html](Rive.html) in current desktop Chrome. Its bundled Python runtime loads on first use. You can check balances, trace payments and review accounts without an internet connection. Ask Rive runs on the hosted site or the local Python server with an OpenAI API key.
 
-**En français** · Lancez **Start Rive** pour le bureau local. Seul l’assistant en ligne nécessite une clé API OpenAI sur ce serveur. Sans installation, ouvrez [Rive.html](Rive.html) dans Chrome. Consultez le [guide du matin](docs/guide-fr.md) et les [22 soldes](results/report-fr.md). Le simulateur est isolé. Aucun message n’est envoyé.
+**En français** · Lancez **Start Rive** pour le bureau local. Seul l’assistant en ligne nécessite une clé API OpenAI sur ce serveur. Sans installation, ouvrez [Rive.html](Rive.html) dans Chrome. Consultez le [guide du matin](docs/guide-fr.md) et les [22 soldes](results/report-fr.md). Les paiements simulés mettent à jour la flotte. Aucun message n’est envoyé.
 
 At 08:00 GMT on 22 February 2027, nine drivers owe **321,000 XOF** in the supplied synthetic data. The largest debt is LBP-09 at 85,000 XOF. Verify LBP-05 and LBP-18 before requesting payment. One driver has 30,000 XOF in credit and a separate 11,000 XOF payment remains unidentified.
 
@@ -30,21 +30,21 @@ At 08:00 GMT on 22 February 2027, nine drivers owe **321,000 XOF** in the suppli
 
 **Local workstation access.** The [management desk](http://127.0.0.1:8471/) opens directly without a sign-in. Anyone on this computer can view and change the fleet ledger or choose any driver. Keep Rive on one trusted workstation with fictional records. The offline file contains the entire fleet and is for management only.
 
-Open the [driver app](http://127.0.0.1:8471/driver) for the current ledger or [the test workspace](http://127.0.0.1:8471/driver?demo) to practice. Search by name or driver ID and tap a name. No driver password is required. Tap the initials and choose **Switch driver** to return to the list.
+The dashboard and [driver app](http://127.0.0.1:8471/driver) share one fleet. Tap the initials and choose **Switch driver** to return to the list.
 
-1. In **Overview**, open Koné Adama (LBP-11). Choose **Driver access → Try in test workspace**. The amber banner marks the separate rehearsal ledger. Switch to EN in the header if needed.
-2. Select **Open driver app**. Koné’s account opens directly in a new tab. Tap his initials and choose EN for English.
-3. **Simulate Wave payment** for 11,000 FCFA. The driver sees 55,000 remaining. Open the newest receipt to see 15 February covered. The management test ledger shows the same change. The working ledger still shows 66,000. No money moves.
-4. Back in the test desk, open **Draft → Simulate WhatsApp send** for LBP-11. In the driver tab, open **Messages** and ask which day the receipt covered. Find Koné in **Messages → Needs reply** on the desk and reply there. His payment is already recorded. No payment report is needed.
-5. Under **Driver access → Vehicle ownership**, try a fictional target of 1,000,000 and a 25% share from 1 February 2027. **Vehicle** now shows 35,750 contributed. Deposits stay separate. Without terms, the app shows **Terms pending**.
+1. In **Overview**, find Koné Adama (LBP-11). His starting balance is 66,000 FCFA. Switch to EN in the header if needed.
+2. Select **Driver app** in the header and choose **LBP-11**. Tap his initials and choose EN for English.
+3. **Simulate Wave payment** for 11,000 FCFA. The driver sees 55,000 remaining. Open the newest receipt to see 15 February covered. The dashboard shows the same change. No money moves.
+4. Back on the dashboard, open **Draft → Simulate WhatsApp send** for LBP-11. In the driver tab, open **Messages** and ask which day the receipt covered. Find Koné in **Messages → Needs reply** on the desk and reply there. His payment is already recorded. No payment report is needed.
+5. Under **Vehicles → V-11 → Vehicle ownership**, try a fictional target of 1,000,000 and a 25% share from 1 February 2027. **Vehicle** now shows 35,750 contributed. Deposits stay separate. Without terms, the app shows **Terms pending**.
 
-The Wave simulation button is limited to eligible accounts in the test workspace. Both tabs check for changes. An open form preserves the draft if another person updates the account.
+The Wave simulation button is limited to eligible accounts with a balance due and no review hold. Both tabs check for changes. An open form preserves the draft if another person updates the account.
 
-**Français** · Dans [l’espace de test](http://127.0.0.1:8471/driver?demo), touchez **Koné Adama**. Pour revenir à la liste, touchez les initiales puis **Changer de chauffeur**. Au bureau, **Messages → À répondre** regroupe les échanges en attente. Toute personne sur cet ordinateur peut modifier le registre et ouvrir chaque compte chauffeur. Utilisez uniquement des données fictives. Consultez le [guide du matin](docs/guide-fr.md).
+**Français** · Dans [l’espace chauffeur](http://127.0.0.1:8471/driver), touchez **Koné Adama**. Pour revenir à la liste, touchez les initiales puis **Changer de chauffeur**. Au bureau, **Messages → À répondre** regroupe les échanges en attente. Toute personne sur cet ordinateur peut modifier le registre et ouvrir chaque compte chauffeur. Utilisez uniquement des données fictives. Consultez le [guide du matin](docs/guide-fr.md).
 
 ## Verify it in a minute
 
-1. Open **Overview**. The red day counts show the largest arrears. Switch to **Verify** for evidence-only French drafts. Open **Daily report** to print the management summary.
+1. Open **Overview**. The red day counts show the largest arrears. Open **Needs verification** to see why a reminder is on hold. Choose **Verify** to review the evidence. Open **Daily report** to print the management summary.
 2. Open Koffi Arsène, LBP-09. Opening debt of 44,000 plus nine charges of 11,000 less receipts of 58,000 leaves 85,000. Select a day to see its funding or a payment to see the days covered. His replacement has a separate account.
 3. Search for **WA-11**. The cashier’s 20,000 correction supersedes 22,000. It covers 11,000 on 9 February and 9,000 on 10 February.
 4. Choose the date at the top. Replay 11 February, first with messages available by 08:00 and then with later repair evidence. LBP-08 moves from 22,000 pending verification to zero. **Current close** returns to the working ledger. Neither replay edits it.
@@ -53,8 +53,8 @@ The Wave simulation button is limited to eligible accounts in the test workspace
 
 - **Overview** puts the outstanding amount and worklist together. Seven drivers totaling 220,000 XOF are eligible for drafts. Two accounts totaling 101,000 XOF need evidence first. Select a metric to inspect it, or open **Total collected** and select a chart date.
 - **Payments** opens by day. Expand a date or search for a payer, driver, amount or receipt. Set dates and filters to narrow the totals. **Export view** includes the entire selection, including collapsed days and receipts beyond the current page.
-- **Drivers** shows the calendar, payment allocations, trip history and French statement. Select **Schedule follow-up** on an overdue account to defer contact without changing the balance. The reporting cutoff controls that date. Staff can end the pause with a reason. A cleared account automatically loses its pause. Evidence checks remain separate.
-- **Vehicles** flags missing, expired and soon-to-expire insurance records. **Data** contains imports, backups, rate tests and the separate simulator.
+- **Drivers** shows the calendar, payment allocations, trip history and French statement. Select **Remind me later** on an overdue account to defer contact without changing the balance. The reporting cutoff controls that date. Staff can end the pause with a reason. A cleared account automatically loses its pause. Evidence checks remain separate.
+- **Vehicles** flags missing, expired and soon-to-expire insurance records. **Data** contains imports, backups, rate tests and Wave simulation.
 
 See [payment cases](docs/payment-edges.md) and [calendar decisions](docs/calendar-edges.md) for the extra assumptions, including partial returns, ambiguous references, deposit installments, one-off billable days and future vehicle handovers.
 
@@ -62,7 +62,7 @@ See [payment cases](docs/payment-edges.md) and [calendar decisions](docs/calenda
 
 Open [Messages](http://127.0.0.1:8471/#messages) on the desk. Search by driver name, code or message text. To start a conversation, select someone under **Drivers without a conversation**. A hold or scheduled pause limits what you can send. The internal group opens separately through **Operations group**. The desk sends the office side of each private conversation. Use the [driver app](http://127.0.0.1:8471/driver) to write as a driver, flag a missing payment or dispute a charge.
 
-**Needs reply** lists conversations where the driver wrote last. **Review** lists those with open cases. Replying clears the first flag and leaves the review open. Messages in the normal workspace survive a restart. The separate server test workspace resets on restart. Rive sends nothing to WhatsApp.
+**Needs reply** lists conversations where the driver wrote last. **Review** lists those with open cases. Replying clears the first flag and leaves the review open. Messages and simulated receipts survive a restart. Rive sends nothing to WhatsApp.
 
 Under the [fleet rules](fleet_dataset/README.md), drivers normally pay without sending a separate report.
 
@@ -120,7 +120,7 @@ Ask Rive requests [Fast mode](https://developers.openai.com/api/docs/guides/fast
 
 **Check the estimate** with `python3 -m app.api_budget` in the Rive folder. The split configuration uses **$0.50 locally** and **$4.00 in total on Cloudflare**. All visitors share a **$1.00 daily limit** within that cloud allowance. Only the daily counter resets at midnight UTC. An unconfigured standalone server defaults to $4.50. Each has a **$0.10 limit per question**, including lookups and any correction. The [local counter](app/api_budget.py) persists in `.private/usage.sqlite3` across restarts, workspaces and paid tests in the same folder. It reserves funds before each generation and reconciles them with returned token usage. A timeout can leave the reservation in place. Deleting the file or running a separate copy starts a fresh counter.
 
-Set `RIVE_API_BUDGET_USD` on the local server to change the local cumulative allowance. Use `0` to pause online questions. These are local estimates at [Luna rates](https://developers.openai.com/api/docs/models/gpt-6-luna). Other applications, billing adjustments and changes in price can affect the actual credit balance. Check the [OpenAI usage dashboard](https://platform.openai.com/usage) for account usage. The offline file, historical replay and test workspace offer **Ledger tools → Local calculations**. The driver app has its own local statement.
+Set `RIVE_API_BUDGET_USD` on the local server to change the local cumulative allowance. Use `0` to pause online questions. These are local estimates at [Luna rates](https://developers.openai.com/api/docs/models/gpt-6-luna). Other applications, billing adjustments and changes in price can affect the actual credit balance. Check the [OpenAI usage dashboard](https://platform.openai.com/usage) for account usage. In the offline file and historical replay, use Overview and individual accounts to check balances and payments. The driver app has its own local statement.
 
 You can close the panel during analysis or submit up to three independent questions at once. A fourth can receive a busy response. While a reply is pending, a new question in that thread starts without history. A manual retry needs a fresh selection of any attachments. See the [evaluation results and limitations](docs/ask-rive-results.md).
 
@@ -128,11 +128,11 @@ You can close the panel during analysis or submit up to three independent questi
 
 The [hosted demo](cloud/README.md) uses separate cloud storage. A shared link grants access to that fictional workspace. For the local versions, choose one of the stores below.
 
-Use a single trusted operator and fictional records. Browser changes live in IndexedDB for this file path and browser profile. Moving the file, private browsing or clearing browser data can lose that workspace. The standalone simulator has its own persistent store. Use **Data → Back up** before moving, resetting or changing versions. **Restore** previews a compatible JSON snapshot, then replaces the working ledger after confirmation. Never open a backup from an untrusted source. The files contain readable personal and payment fields.
+Use a single trusted operator and fictional records. Browser changes live in IndexedDB for this file path and browser profile. Moving the file, private browsing or clearing browser data can lose that workspace. Simulated payments use this same store. Use **Data → Back up** before moving, resetting or changing versions. **Restore** previews a compatible JSON snapshot, then replaces the working ledger after confirmation. Never open a backup from an untrusted source. The files contain readable personal and payment fields.
 
-The local server runs the same accounting code with filesystem storage. Set the PORT environment variable if port 8471 is occupied. Keep one server running in a writable folder and stop it with Ctrl+C. State lives in `.local/state.json` with previous revisions alongside it. The server simulator clears on restart.
+The local server runs the same accounting code with filesystem storage. Set the PORT environment variable if port 8471 is occupied. Keep one server running in a writable folder and stop it with Ctrl+C. State lives in `.local/state.json` with previous revisions alongside it. Simulated payments are saved with the other receipts.
 
-The browser and server have separate stores. Use a backup to transfer a close. Each driver session loads only the selected account’s statement. Driver sessions expire after 30 idle minutes or 12 hours total. Restarting clears driver sessions and test data. Backups exclude session tokens.
+The browser and server have separate stores. Use a backup to transfer a close. Each driver session loads only the selected account’s statement. Driver sessions expire after 30 idle minutes or 12 hours total. Restarting clears driver sessions. Backups exclude session tokens.
 
 Keep the server on loopback. Use the hosted demo on a phone. A real fleet would require individual staff identities, verified driver enrollment and access controls. No Wave, Yango or WhatsApp account is connected. The offline file and backups must stay private. See the [implementation notes](docs/04-Implementation.md) for the access model and deployment limits.
 

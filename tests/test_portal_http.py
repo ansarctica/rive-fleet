@@ -48,7 +48,6 @@ class PortalTests(unittest.TestCase):
         self.now = 100_000
         for replacement in (
             patch.object(run, "HOME", Path(home.name)),
-            patch.object(run, "DEMO", {}),
             patch.object(run, "ACCESS", access.Store(clock=lambda: self.now)),
             patch.object(run.Handler, "log_message"),
             patch.object(gateway, "deliver", self.webhook),
@@ -109,7 +108,7 @@ class PortalTests(unittest.TestCase):
         self.assertEqual(len(current), 22)
         self.assertTrue(all(set(row) == {"code", "name"} for row in current))
         self.assertIn(dict(code="LBP-11", name="Koné Adama"), current)
-        self.assertEqual(self.request("/driver/list?demo"), current)
+        self.request("/driver/list?demo", status=400)
         self.request("/driver/list?driver=LBP-11", status=400)
 
         source = (DATA / "drivers.csv").read_text(encoding="utf-8-sig")
@@ -123,13 +122,13 @@ class PortalTests(unittest.TestCase):
         )
         changed = self.request("/driver/list")
         self.assertIn(dict(code="LBP-11", name="Koné Adama Test"), changed)
-        self.assertEqual(self.request("/driver/list?demo"), current)
+        self.request("/driver/list?demo", status=400)
         live = self.request(ACCOUNT, self.driver())
-        demo = self.request(ACCOUNT, self.driver(demo=True))
         self.assertEqual(live["name"], "Koné Adama Test")
-        self.assertFalse(live["demo"])
-        self.assertEqual(demo["name"], "Koné Adama")
-        self.assertTrue(demo["demo"])
+        self.request("/login", data=PROFILE | {"demo": True}, status=400)
+        self.desk("/api?demo", status=400)
+        self.desk("/api?demo", dict(op="reset", rev=1), status=400)
+        self.assertEqual(self.desk("/rev"), 1)
 
     def test_selection_requires_valid_code_and_workspace_and_same_origin(self):
         for invalid in (
@@ -160,15 +159,15 @@ class PortalTests(unittest.TestCase):
         self.assertEqual(self.desk("/rev"), 0)
 
     def test_desk_cannot_write_private_messages_as_a_driver(self):
-        for path in ("/api", "/api?demo"):
-            before = self.desk(path)
-            for kind in ("claim", "cashCheck", "message", "dispute"):
-                self.desk(path, dict(REMINDER, kind=kind, text="Message"), 400)
-            self.assertEqual(self.desk(path), before)
-            self.desk(path, dict(REMINDER, channel="group", kind="cashCheck", text="Reçu"))
-            group = self.desk(path)["messages"][-1]
-            self.assertEqual(group["sender"], "Caisse Bureau")
-            self.assertFalse(group["direct"])
+        path = "/api"
+        before = self.desk(path)
+        for kind in ("claim", "cashCheck", "message", "dispute"):
+            self.desk(path, dict(REMINDER, kind=kind, text="Message"), 400)
+        self.assertEqual(self.desk(path), before)
+        self.desk(path, dict(REMINDER, channel="group", kind="cashCheck", text="Reçu"))
+        group = self.desk(path)["messages"][-1]
+        self.assertEqual(group["sender"], "Caisse Bureau")
+        self.assertFalse(group["direct"])
 
     def test_role_boundaries_and_account_selectors(self):
         driver = self.driver()
@@ -201,7 +200,7 @@ class PortalTests(unittest.TestCase):
         self.assertEqual(current["code"], "LBP-11")
         self.assertNotIn("LBP-05", json.dumps(current))
         self.assertNotIn("rev", current)
-        self.assertNotIn("wallet", current)
+        self.assertEqual(current["wallet"], 150000)
         claim = dict(
             kind="claim",
             text="Wave reçu",
@@ -226,9 +225,9 @@ class PortalTests(unittest.TestCase):
         self.request("/logout", token, {})
         self.request(ACCOUNT, token, status=401)
         token = self.driver()
-        rehearsal = self.driver(demo=True)
         self.desk("/api", dict(op="reset", rev=0))
         self.request(ACCOUNT, token, status=401)
+        rehearsal = self.driver()
         self.now += 1799
         self.request(ACCOUNT, rehearsal, **{"X-Rive-Poll": "1"})
         self.now += 1
@@ -313,8 +312,8 @@ class PortalTests(unittest.TestCase):
         self.assertEqual(len(self.request(ACCOUNT, driver)["messages"]), 1)
 
     def test_dispute_blocks_payment_and_cannot_redirect_a_private_thread(self):
-        driver = self.driver(demo=True)
-        other = self.driver(driver="LBP-05", demo=True)
+        driver = self.driver()
+        other = self.driver(driver="LBP-05")
         current = self.request(ACCOUNT, driver)
         dispute = dict(
             kind="dispute",
@@ -337,16 +336,16 @@ class PortalTests(unittest.TestCase):
             ),
             400,
         )
-        self.assertEqual(self.desk("/rev?demo"), 1)
+        self.assertEqual(self.desk("/rev"), 1)
 
-    def test_payment_exactly_once_and_signed_refund_in_simulator_only(self):
-        daily, demo = self.driver(), self.driver(demo=True)
+    def test_payment_exactly_once_and_signed_refund_across_tabs(self):
+        daily, demo = self.driver(), self.driver()
         live = self.request(ACCOUNT, daily)
         start = self.request(ACCOUNT, demo)
         pay = dict(
             kind="simulate", amount=11000, version=start["version"], requestId="c" * 32
         )
-        self.request(ACCOUNT, daily, dict(pay, version=live["version"]), 400)
+        self.assertEqual(live, start)
         for amount in (0, True, -1, 1.5, "11000", 66001):
             self.request(ACCOUNT, demo, dict(pay, amount=amount), 400)
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -356,7 +355,8 @@ class PortalTests(unittest.TestCase):
         self.assertEqual(first, retry)
         self.assertEqual(first["wallet"], 139000)
         self.assertEqual(first["balance"], 55000)
-        manager = self.desk("/api?demo")
+        manager = self.desk("/api")
+        self.assertEqual(self.request(ACCOUNT, daily), first)
         self.assertEqual(manager["rev"], 1)
         self.assertEqual(manager["drivers"]["LBP-11"]["balance"], first["balance"])
         self.assertEqual(len(manager["events"]), 1)
@@ -365,6 +365,6 @@ class PortalTests(unittest.TestCase):
         refunded = self.request(ACCOUNT, demo, pay)
         self.assertEqual(refunded["balance"], 66000)
         self.assertEqual(refunded["wallet"], 150000)
-        self.assertEqual(self.desk("/rev?demo"), 2)
-        self.assertEqual(self.request(ACCOUNT, daily), live)
-        self.assertFalse(list(run.HOME.iterdir()))
+        self.assertEqual(self.desk("/rev"), 2)
+        self.assertEqual(self.request(ACCOUNT, daily), refunded)
+        self.assertEqual(len(run.load(False)["events"]), 2)

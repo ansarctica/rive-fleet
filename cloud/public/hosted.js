@@ -35,9 +35,9 @@ window.RiveHost = (() => {
     url.hash = hash.toString();
     return url.href;
   }
-  function bar(driver, test, english) {
+  function bar(driver, english) {
     const label = english ? (driver ? "Dashboard" : "Driver app") : (driver ? "Tableau de bord" : "Chauffeurs");
-    const path = (driver ? "/" : "/driver") + (test ? "?demo" : "");
+    const path = driver ? "/" : "/driver";
     return `<div class="demoBar"><div>
       <a class="demoSwitch" href="${shared(path)}" target="_blank" rel="noopener">${label}
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M4.5 4H12v7.5"/></svg></a>
@@ -45,8 +45,7 @@ window.RiveHost = (() => {
   }
 
   document.addEventListener("click", e => {
-    // Carry this tab's invitation through the driver's account shortcut,
-    // simulator and other links opened in a separate tab.
+    // Keep navigation and simulator links in the same fleet.
     const link = e.target.closest("a[href^='/']");
     if (link && link.origin === location.origin && ["/", "/driver", "/sim"].includes(link.pathname)) {
       link.href = shared(link.href);
@@ -63,12 +62,12 @@ window.RiveHost = (() => {
       socket = null;
     }
   }
-  function watch(demo, refresh, token) {
+  function watch(refresh, token) {
     stop();
     delay = 1500;
     const update = () => { if (!document.hidden) refresh(); };
     function connect() {
-      const url = new URL(demo ? "/changes?demo" : "/changes", location.href);
+      const url = new URL("/changes", location.href);
       url.protocol = location.protocol === "https:" ? "wss:" : "ws:";
       socket = new WebSocket(url, token ? ["rive", room, token] : ["rive", room]);
       socket.onopen = () => { delay = 1500; update(); };

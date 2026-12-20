@@ -92,8 +92,8 @@ class HostedTests(unittest.TestCase):
 
     def test_demo_retry_refund_reset_and_expiry(self):
         main, user = self.driver()
-        key, test = self.driver(True)
-        original = run.driver_view(user, store=self.store)
+        key, test = self.driver()
+        self.assertEqual(self.store.revision(False), 0)
         initial = run.driver_view(test, store=self.store)
         data = {
             "kind": "simulate",
@@ -104,16 +104,17 @@ class HostedTests(unittest.TestCase):
         first = run.driver_view(test, data, store=self.store)
         self.assertEqual(first, run.driver_view(test, data, store=self.store))
         self.assertEqual(first["balance"], 55000)
-        self.assertEqual(self.store.revision(True), 1)
-        self.assertEqual(self.other.revision(True), 0)
-        self.assertEqual(self.other.load(True), run.fresh())
+        self.assertEqual(self.store.revision(False), 1)
+        self.assertEqual(self.other.revision(False), 0)
+        self.assertEqual(self.other.load(False), run.fresh())
+        self.assertEqual(first, run.driver_view(user, store=self.store))
         run.simulate({"mode": "refund"}, store=self.store)
         self.assertEqual(run.driver_view(test, store=self.store)["balance"], 66000)
-        run.update({"op": "reset", "rev": 2}, True, store=self.store)
+        run.update({"op": "reset", "rev": 2}, False, store=self.store)
         with self.assertRaises(access.Denied):
             self.store.driver(key)
-        self.assertEqual(run.driver_view(user, store=self.store), original)
-        self.assertEqual(self.store.revision(False), 0)
+        self.assertEqual(self.store.revision(False), 3)
+        main, _ = self.driver()
         with (
             patch("cloud.storage.time.time", return_value=4_000_000_000),
             self.assertRaises(access.Denied),
@@ -176,8 +177,7 @@ class HostedTests(unittest.TestCase):
         initialize(self.db)
         self.assertEqual(self.store.usage()["today"], 800_000_000)
         self.other.spend(200_000_000, reserving=True)
-        for demo in (False, True):
-            run.update({"op": "reset", "rev": 0}, demo, store=self.store)
+        run.update({"op": "reset", "rev": 0}, False, store=self.store)
         initialize(self.db)
         meter = CloudMeter(self.other, None)
         for try_spend in (

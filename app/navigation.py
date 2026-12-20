@@ -75,12 +75,9 @@ TASKS = {
     "Back up the ledger": ("view-data", "Sauvegarder / Back up"),
     "Find a driver's phone number": ("CODE", "shown at the top of the account"),
     "Read, copy or send a reminder": ("draft-CODE", ""),
-    "Postpone contact": ("CODE", "Planifier un suivi / Schedule follow-up"),
+    "Postpone contact": ("CODE", "Me le rappeler plus tard / Remind me later"),
     "Write to a driver": ("chat-CODE", ""),
-    "Give a driver access to the driver app": (
-        "CODE",
-        "Accès chauffeur / Driver access",
-    ),
+    "Open the driver app": ("view-overview", "Header · Chauffeurs / Driver app"),
     "Decide a review or add a note to it": ("the case", ""),
     "Correct, reassign or suspend a payment": (
         "the receipt",

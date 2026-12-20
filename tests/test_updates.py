@@ -256,21 +256,29 @@ class Updates(unittest.TestCase):
         self.assertEqual(payment(current(), REFUND)["covers"], [[ORIGINAL, -14000]])
 
     def test_simulator_reverses_named_receipt_despite_later_identical_payment(self):
-        with patch.object(run, "DEMO", {}):
-            d = current()["drivers"]["LBP-11"]
-            first = gateway.event(d, 11000, d["code"], CUTOFF)
-            second = gateway.event(d, 11000, d["code"], CUTOFF)
-            target = first["data"]["id"]
-            refund = gateway.event(d, 11000, d["code"], CUTOFF, refund=target)
-            for event in (first, second, refund):
-                self.assertEqual(run.receive(event)["result"], "posted")
-            self.assertEqual(run.receive(refund)["result"], "duplicate")
-            demo = run.report(run.load(True))
-            self.assertEqual(
-                payment(demo, refund["data"]["id"])["covers"], [[target, -11000]]
-            )
-            self.assertEqual(demo["drivers"]["LBP-11"]["balance"], 55000)
-            self.assertEqual(current()["drivers"]["LBP-11"]["balance"], 66000)
+        d = current()["drivers"]["LBP-11"]
+        first = gateway.event(d, 11000, d["code"], CUTOFF)
+        second = gateway.event(d, 11000, d["code"], CUTOFF)
+        target = first["data"]["id"]
+        refund = gateway.event(d, 11000, d["code"], CUTOFF, refund=target)
+        for event in (first, second, refund):
+            self.assertEqual(run.receive(event)["result"], "posted")
+        self.assertEqual(run.receive(refund)["result"], "duplicate")
+        demo = current()
+        self.assertEqual(
+            payment(demo, refund["data"]["id"])["covers"], [[target, -11000]]
+        )
+        self.assertEqual(demo["drivers"]["LBP-11"]["balance"], 55000)
+        backup = post("backup")
+        post("reset")
+        post("restore", backup=backup, confirmed=True)
+        self.assertEqual(current()["drivers"]["LBP-11"]["balance"], 55000)
+        self.assertEqual(run.receive(first)["result"], "duplicate")
+        backup = post("backup")
+        backup["state"]["events"].pop()
+        backup["checksum"] = run.operations.digest(backup["state"])
+        with self.assertRaises(ValueError):
+            post("restorePreview", backup=backup)
 
     def assert_proxy_reopens(self, wave):
         post("review", key=PROXY, note="Verified all eleven receipts")
@@ -349,7 +357,6 @@ class Updates(unittest.TestCase):
 
     def test_return_to_original_sender_after_manual_beneficiary_decision(self):
         with (
-            patch.object(run, "DEMO", {}),
             patch.object(
                 gateway, "deliver", side_effect=lambda evt, port: run.receive(evt)
             ),
@@ -357,7 +364,7 @@ class Updates(unittest.TestCase):
             run.simulate(
                 dict(mode="pay", driver="LBP-10", amount=11000, reference="LBP-11")
             )
-            first = run.DEMO["events"][0]["data"]
+            first = run.load(False)["events"][0]["data"]
             run.update(
                 dict(
                     op="review",
@@ -366,15 +373,15 @@ class Updates(unittest.TestCase):
                     note="Proof of third-party transfer",
                     rev=1,
                 ),
-                True,
+                False,
             )
             self.assertEqual(
-                run.report(run.DEMO)["drivers"]["LBP-11"]["balance"], 55000
+                run.report(run.load(False))["drivers"]["LBP-11"]["balance"], 55000
             )
             run.simulate(dict(mode="refund"))
-            refund = run.DEMO["events"][-1]["data"]
+            refund = run.load(False)["events"][-1]["data"]
             self.assertEqual(refund["sender_mobile"], first["sender_mobile"])
             self.assertEqual(refund["original"], first["id"])
             self.assertEqual(
-                run.report(run.DEMO)["drivers"]["LBP-11"]["balance"], 66000
+                run.report(run.load(False))["drivers"]["LBP-11"]["balance"], 66000
             )

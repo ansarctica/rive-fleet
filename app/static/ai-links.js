@@ -1,14 +1,14 @@
 // Only local code chooses the action and label for each server-resolved link.
 // None of these buttons submit a form or execute an action on render.
 function assistantView(key) {
-  if (key === "later" && !debts().some(waitingForCall)) return null;
+  if (key === "later" && !debts().some((d) => accountStatus(d) === "postponed")) return null;
   const views = {
     overview: ["jump:home/0", "LayoutDashboard", t("Vue d’ensemble", "Overview")],
     ready: ["jump:home/1", "UserRoundCheck", t("À relancer", "Ready for contact")],
     verify: ["jump:home/2", "ClipboardCheck", t("Soldes à vérifier", "Balances to verify")],
     later: ["jump:home/3", "CalendarCheck", t("Relances reportées", "Deferred reminders")],
     drivers: ["jump:drivers/0", "Users", t("Tous les chauffeurs", "All drivers")],
-    overdue: ["jump:drivers/1", "Clock", t("Chauffeurs en retard", "Overdue drivers")],
+    overdue: ["jump:drivers/" + outstandingFilter, "Clock", t("Soldes à recouvrer", "Outstanding balances")],
     settled: ["jump:drivers/2", "CheckCheck", t("Comptes à jour", "Settled accounts")],
     credit: ["jump:drivers/3", "Banknote", t("Comptes avec avoir", "Accounts in credit")],
     payments: ["jump:payments/0", "ArrowLeftRight", t("Versements par jour", "Payments by day")],

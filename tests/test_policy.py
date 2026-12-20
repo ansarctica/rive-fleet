@@ -57,16 +57,15 @@ class Controls(unittest.TestCase):
         self.assertEqual(run.load(False)["rev"], 0)
 
     def test_simulator_rejects_a_conflicting_replay(self):
-        with patch.object(run, "DEMO", {}):
-            r = run.view("/api?demo")
-            event = gateway.event(r["drivers"]["LBP-09"], 11000, "LBP-09", r["cutoff"])
-            run.receive(event)
-            for fields in [dict(id="changed"), dict(amount="1000")]:
-                with self.assertRaises(ValueError):
-                    run.receive(dict(event, data=dict(event["data"], **fields)))
-            self.assertEqual(
-                run.view("/api?demo")["drivers"]["LBP-09"]["balance"], 74000
-            )
+        r = run.view("/api")
+        event = gateway.event(r["drivers"]["LBP-09"], 11000, "LBP-09", r["cutoff"])
+        run.receive(event)
+        for fields in [dict(id="changed"), dict(amount="1000")]:
+            with self.assertRaises(ValueError):
+                run.receive(dict(event, data=dict(event["data"], **fields)))
+        self.assertEqual(
+            run.view("/api")["drivers"]["LBP-09"]["balance"], 74000
+        )
 
     def test_scheduled_reminder_and_hold_remain_independent(self):
         run.update(

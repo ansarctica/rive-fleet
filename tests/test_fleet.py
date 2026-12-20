@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import tempfile
 import time
 import unittest
@@ -223,15 +224,14 @@ class Accounting(unittest.TestCase):
             self.assertFalse(gateway.verify(body + b" ", header))
 
     def test_duplicate_events(self):
-        run.DEMO.clear()
-        event = gateway.event(self.d["LBP-11"], 11000, "LBP-11", RULES["cutoff"])
-        self.assertEqual(run.receive(event)["result"], "posted")
-        self.assertEqual(run.receive(event)["result"], "duplicate")
-        self.assertEqual(
-            run.receive(dict(event, id="different"))["result"], "duplicate"
-        )
-        self.assertEqual(run.report(run.DEMO)["drivers"]["LBP-11"]["balance"], 55000)
-        run.DEMO.clear()
+        with tempfile.TemporaryDirectory() as home, patch.object(run, "HOME", Path(home)):
+            event = gateway.event(self.d["LBP-11"], 11000, "LBP-11", RULES["cutoff"])
+            self.assertEqual(run.receive(event)["result"], "posted")
+            self.assertEqual(run.receive(event)["result"], "duplicate")
+            self.assertEqual(
+                run.receive(dict(event, id="different"))["result"], "duplicate"
+            )
+            self.assertEqual(run.report(run.load(False))["drivers"]["LBP-11"]["balance"], 55000)
 
     def test_state(self):
         old = run.HOME

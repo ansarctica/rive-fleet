@@ -87,7 +87,7 @@ def exercise(browser, api):
         page.reload()
         expect(page.locator("#findDriver")).to_be_visible()
 
-    page.goto(BASE + "/driver?demo")
+    page.goto(BASE + "/driver")
     check("#app", "Choisir un chauffeur")
     # A preexisting claim suspends payment in the simulator until reviewed.
     sign_in("LBP-05", "Ouattara", "68 000")
@@ -96,10 +96,10 @@ def exercise(browser, api):
     click("messages", ".notice")
     check("main .dim", "Paiement Wave signalé", "En attente de vérification")
     api(
-        "/api?demo",
+        "/api",
         dict(
             op="review",
-            rev=api("/rev?demo"),
+            rev=api("/rev"),
             key="claim05",
             claim="reject",
             note="PRIVATE REVIEW · no supporting receipt",
@@ -114,7 +114,7 @@ def exercise(browser, api):
     expect(page.locator('[data-action="simulate"]')).to_be_visible()
     # Reset invalidates the session. No previous account detail should linger.
     click("profile")
-    api("/api?demo", dict(op="reset", rev=api("/rev?demo")))
+    api("/api", dict(op="reset", rev=api("/rev")))
     click("refresh", "dialog")
     check(".gate", "Session terminée")
     expect(page.locator(".hero")).to_have_count(0)
@@ -193,7 +193,7 @@ def exercise(browser, api):
     expect(page.locator('dialog [data-action^="day:"]')).to_have_count(0)
     click("close", "dialog")
     sign_out()
-    # All drivers are available straight from the regular workspace as well.
+    # All drivers are available from the header picker.
     page.goto(BASE + "/driver")
     expect(page.locator("[data-driver]")).to_have_count(22)
     page.fill("#findDriver", "kone")
@@ -212,7 +212,7 @@ def exercise(browser, api):
         click("logout", "dialog")
     expect(page.locator("[data-driver]")).to_have_count(22)
     assert not errors, errors
-    assert api("/rev") == 0
+    assert api("/rev") == 2
     context.close()
 
 

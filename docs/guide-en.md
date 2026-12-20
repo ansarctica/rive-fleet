@@ -12,17 +12,19 @@ In the [phone layout](manager-mobile-en.png), tap the menu beside the Rive logo 
 2. Enter both independently read Wave portal balances when available. **Preview** and compare totals, removed IDs, changed accounts and coverage. A green arithmetic check alone cannot detect every missing row. Cancel unexplained changes. Explain a legitimate correction or quiet day and confirm coverage when moving forward. Use complete statements periodically even if you usually append.
 3. **Add receipt** records office cash with a unique ID, driver, purpose and actual GMT time. **Import cash register** accepts one completed day from 22 February onward. Count all receipts and deposits for that day, including entries already posted manually. Do not re-enter the nine original cashier messages. If a new cashier message appears in Review, check it against the book before posting or closing.
 4. In **Vehicles**, log a one-day incident with the reporter and evidence. Use one entry per day or import the full downtime log. Remove overlapping local entries with a reason before bringing the same events into the file. In **Review**, check the assignment, garage and Yango activity. Only verified full-day outages outside the driver’s control qualify. A missing record alone is insufficient. Correct contradictory sources before granting relief.
-5. Open **Overview**. Sort the list by amount, driver or days. **Ready** lists normal French drafts. **Verify** asks only for evidence. Review the text before copying. The app sends nothing. Print **Daily report** for management and back up the close.
+5. Open **Overview**. Sort the list by amount, driver or days. **Overdue** lists accounts ready for reminders. **Needs verification** shows the reason for each hold. **Postponed** shows the follow-up date. Review the text before copying. The app sends nothing. Print **Daily report** for management and back up the close.
+
+**Drivers** gives each account one status. A zero balance is **Settled** and a negative balance is **Credit**. **Total outstanding** includes all three groups with positive balances. If an account has both a hold and a future follow-up, **Needs verification** takes priority. You can check the records while contact stays paused.
 
 ## From a total to a receipt
 
 On Overview, choose **Total collected** and click a date on the chart. Under **Payments**, expand any day or enter a name, amount or receipt ID. Narrow it by date or channel. The export includes every match. An account’s calendar distinguishes paid, partly paid, unpaid and free days. Click a day to find its receipts. Select an allocation in a receipt to return to the charge.
 
-**Schedule follow-up** records a date and reason. This pauses drafts until that date’s close. A partial payment keeps the pause. Full settlement clears it. End a pause with a reason if needed. Evidence checks still apply. Nothing is sent on the follow-up date.
+**Remind me later** records a date and reason. This pauses drafts until that date’s close. A partial payment keeps the pause. Full settlement clears it. End a pause with a reason if needed. Evidence checks still apply. Nothing is sent on the follow-up date.
 
 ### Ask Rive
 
-On the current management desk, open [Ask Rive](https://rive-fleet.ansarctica.workers.dev/#ask) from the header to compare the fleet or from a driver’s account to stay within that account. **Selecting Ask sends the question to the paid OpenAI API.** Use fictional data only. In the offline file, historical replay or test workspace, choose **Ledger tools → Local calculations** for the built-in checks without an API call.
+On the current management desk, open [Ask Rive](https://rive-fleet.ansarctica.workers.dev/#ask) from the header to compare the fleet or from a driver’s account to stay within that account. **Selecting Ask sends the question to the paid OpenAI API.** Use fictional data only. In the offline file or historical replay, use **Overview** to find accounts to check and open a driver’s calendar to trace payments.
 
 1. [Open the assistant for LBP-09](https://rive-fleet.ansarctica.workers.dev/#ask/LBP-09/balance). The link only selects the account. Type “How much does LBP-09 owe?” Open **What OpenAI sees → Preview locally** to check the data, instructions and available links without sending anything to OpenAI.
 2. Select **Ask**. The model writes the answer and Rive checks its figures and sources before showing it. The sample account owes 85,000 FCFA. You can close the panel during analysis and return later.
@@ -56,12 +58,12 @@ The driver can use **Missing payment?** if a receipt is missing. This pauses rem
 
 Use **Start Rive**. The [management desk](http://127.0.0.1:8471/) opens directly. **Anyone on this computer can change the fleet ledger and open any driver account.** Use one trusted workstation and fictional data only. The offline file is for management only.
 
-1. Open the [test workspace](http://127.0.0.1:8471/driver?demo) to practice or the [current ledger](http://127.0.0.1:8471/driver). Tap a name. You can search by name or ID, for example **Koné Adama** or **LBP-11**.
-2. On the desk, open a driver’s account and choose **Driver access → Open driver app** to open that driver directly in a new tab. To practice from management, choose **Try in test workspace** first.
+1. Choose **Driver app** in the header to open the [driver list](http://127.0.0.1:8471/driver).
+2. Search for **Koné Adama** or **LBP-11**. Select the driver to see the same balance as the dashboard.
 3. In the driver app, **Balance details** explains the amount. Tap a receipt to see its days, then a day to see every contribution. Open the question mark for quick answers. **Messages** lets the driver write, dispute or report money already paid.
-4. To practice with LBP-11, simulate 11,000 using Wave in the test workspace. The 66,000 balance falls to 55,000. The new receipt covers 15 February. This button is hidden on the working ledger and during a review hold. No transfer takes place.
+4. Simulate a Wave payment of 11,000 FCFA for LBP-11. Both views show the balance falling from 66,000 to 55,000. The new receipt covers 15 February. A review hold disables this action. No money moves.
 5. When a driver reports a missing payment, check the statement or till in **Review**. Record a missing confirmed office receipt once. Match the receipt to the claim or reject the claim with evidence. The driver sees the outcome in **Messages**. Review notes stay on the desk. During a hold use the fixed acknowledgement. Investigate disputes and apply any corrections separately.
-6. **Driver access → Vehicle ownership** saves an illustration only. For example, try a target of 1,000,000 FCFA and 25% from 1 February on LBP-11. The 33,000 attributed before the simulation becomes 35,750 after it. **Vehicle** shows the days behind the total. Amendments take effect on a later service day. Pausing stops new eligible days. Ending is final.
+6. **Vehicles → V-11 → Vehicle ownership** saves an illustration only. For example, try a target of 1,000,000 FCFA and 25% from 1 February on LBP-11. The 33,000 attributed before the simulation becomes 35,750 after it. **Vehicle** shows the days behind the total. Amendments take effect on a later service day. Pausing stops new eligible days. Ending is final.
 7. Tap the initials, then **Switch driver** to sign out and choose another account. Check the latest balance after losing connectivity. If a form is still open, retry with the same details. Verify the receipt list before starting a new payment.
 
 ## When something looks wrong
@@ -80,4 +82,4 @@ Back up first. At the original close, append [the single Wave receipt](../exampl
 
 For a separate practice close, move the cutoff to 23 February, 08:00. In this exercise only, assume no new Wave activity. Explain that assumption and confirm coverage. Import [the cashier register](../examples/cash.csv). Its count is 19,000 XOF. The missing Yango feed is flagged. Keep the close provisional until the evidence arrives. Restore the original backup after the exercise.
 
-For a separate test of signed notifications, open **Data → Simulator** and the test dashboard. Send 11,000 for LBP-11. Test debt falls to 55,000. Replay leaves it unchanged. Refund restores 66,000. The main ledger is isolated.
+Under **Data → Wave simulation**, use **Replay** to repeat the last notification. The balance stays unchanged. **Refund** reverses the last simulated payment in both views.

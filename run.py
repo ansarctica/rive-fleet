@@ -24,7 +24,6 @@ LOCK = threading.RLock()
 SEND = threading.Lock()
 # Share three concurrent investigations across all tabs on this desk.
 ASK = threading.BoundedSemaphore(3)
-DEMO = {}
 ACCESS = access.Store()
 STATIC = APP / "static"
 
@@ -42,8 +41,7 @@ def fresh():
 
 
 def load(demo):
-    if demo:
-        return json.loads(json.dumps(DEMO)) if DEMO else fresh()
+    require(demo is False, "Invalid ledger")
     f = HOME / "state.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else fresh()
 
@@ -56,23 +54,21 @@ def stamp(s, action):
 
 
 def save(s, demo, action):
+    require(demo is False, "Invalid ledger")
     stamp(s, action)
-    if demo:
-        DEMO.clear()
-        DEMO.update(s)
-    else:
-        HOME.mkdir(exist_ok=True, parents=True)
-        dest = HOME / "state.json"
-        tmp = HOME / "next.json"
-        tmp.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
-        if dest.exists():
-            (HOME / "revision-{:06d}.json".format(load(False)["rev"])).write_bytes(
-                dest.read_bytes()
-            )
-        tmp.replace(dest)
+    HOME.mkdir(exist_ok=True, parents=True)
+    dest = HOME / "state.json"
+    tmp = HOME / "next.json"
+    tmp.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+    if dest.exists():
+        (HOME / "revision-{:06d}.json".format(load(False)["rev"])).write_bytes(
+            dest.read_bytes()
+        )
+    tmp.replace(dest)
 
 
 def update(data, demo, *, store=None):
+    require(demo is False, "Invalid ledger")
     s = (store.load if store else load)(demo)
     sessions = store if store else ACCESS
     require(s["rev"] == data["rev"], "Refresh / Actualiser")
@@ -83,10 +79,8 @@ def update(data, demo, *, store=None):
     if op == "rate":
         return rate_scenario(s, before, data)
     if op == "backup":
-        require(not demo, "Test")
         return operations.backup(s)
     if op in ("restorePreview", "restore"):
-        require(not demo, "Test")
         recovered = operations.unpack(data["backup"])
         require(not revalidate(recovered), "Preuves modifiées / Changed evidence")
         restored = report(recovered)
@@ -103,7 +97,6 @@ def update(data, demo, *, store=None):
     elif op == "reset":
         s = dict(fresh(), rev=s["rev"])
     elif op in ("import", "preview"):
-        require(not demo, "Test")
         op_label = prepare(s, before, data)
         if op == "preview":
             return op_label
@@ -342,7 +335,7 @@ def simulate(data, *, store=None):
 
     with SEND:
         with LOCK:
-            s = (store.load if store else load)(True)
+            s = (store.load if store else load)(False)
             r = report(s)
         if data.get("rev", s["rev"]) != s["rev"]:
             raise portal.Conflict()
@@ -378,7 +371,7 @@ def simulate(data, *, store=None):
 
 
 def receive(event, *, store=None):
-    s = (store.load if store else load)(True)
+    s = (store.load if store else load)(False)
     for prior in s["events"]:
         if prior["id"] == event["id"] or prior["data"]["id"] == event["data"]["id"]:
             require(
@@ -389,7 +382,7 @@ def receive(event, *, store=None):
     if event.get("revision", s["rev"]) != s["rev"]:
         return {"result": "stale"}
     post_event(s, event)
-    (store.save if store else save)(s, True, event["type"] + " · " + event["id"])
+    (store.save if store else save)(s, False, event["type"] + " · " + event["id"])
     return {"result": "posted"}
 
 
@@ -432,8 +425,8 @@ def management_report(state, *, for_assistant=False):
 
 def view(path, *, store=None):
     url = urlsplit(path)
-    demo = url.query == "demo"
-    s = (store.load if store else load)(demo)
+    require(not url.query or url.path == "/replay", "Path")
+    s = (store.load if store else load)(False)
     if url.path == "/rev":
         return s["rev"]
     replay = ""
@@ -452,7 +445,7 @@ def view(path, *, store=None):
     else:
         require(url.path == "/api", "URL")
         result = management_report(s)
-        if not demo and (store or sys.platform != "emscripten"):
+        if store or sys.platform != "emscripten":
             from app import assistant
 
             result["assistant"] = assistant.profile()
@@ -469,7 +462,6 @@ def view(path, *, store=None):
         rev=s["rev"],
         files=FILES,
         events=s["events"],
-        demo=demo,
         replay=replay,
     )
 
@@ -515,9 +507,9 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         try:
             if url.path == "/driver/list":
-                require(self.path in ("/driver/list", "/driver/list?demo"), "Path")
+                require(self.path == "/driver/list", "Path")
                 with LOCK:
-                    drivers = report(load(url.query == "demo"))["drivers"]
+                    drivers = report(load(False))["drivers"]
                 # The demo picker exposes names and codes only. Account details
                 # always require the session of a selected register entry.
                 return self.respond(
@@ -643,7 +635,7 @@ class Handler(BaseHTTPRequestHandler):
                 code, demo = data["driver"], data["demo"]
                 require(
                     data["role"] == "driver"
-                    and type(demo) is bool
+                    and demo is False
                     and isinstance(code, str),
                     "Profile",
                 )
@@ -664,13 +656,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.ask(data)
             if self.path == "/simulate":
                 return self.respond(simulate(data))
-            require(self.path in ("/api", "/api?demo"), "Path")
+            require(self.path == "/api", "Path")
             with LOCK:
-                demo = self.path.endswith("?demo")
-                state = load(demo)
+                state = load(False)
                 if type(data.get("rev")) is not int or state["rev"] != data["rev"]:
                     raise portal.Conflict()
-                result = update(data, demo)
+                result = update(data, False)
             self.respond(result)
         except access.Denied as exc:
             self.respond({"error": str(exc)}, status=exc.status)

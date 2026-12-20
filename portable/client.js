@@ -39,8 +39,7 @@ const offlineRequest = (() => {
     pending.clear();
   };
   return async (path, data) => {
-    const sandbox = path.endsWith("?demo") || path === "/simulate";
-    const key = location.pathname + (sandbox ? "|test" : "|main");
+    const key = location.pathname + "|main";
     const current = await access(key);
     const revision = current?.rev ?? 0;
     if (path.startsWith("/rev")) return revision;
@@ -50,7 +49,7 @@ const offlineRequest = (() => {
       pending.set(id, { resolve, reject });
       worker.postMessage({
         id,
-        request: [path, data ?? null, sandbox, current],
+        request: [path, data ?? null, current],
         assets: id === 1 ? bundle : null,
       });
     });

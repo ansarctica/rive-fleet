@@ -43,6 +43,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     try:
         page.goto(base)
         check()
+        assert not page.locator('[data-act="assist"]').count()
         assert page.evaluate("totalDebt()") == 321000
         for width in [320, 375, 390, 760, 905, 1024, 1150, 1280, 1440]:
             page.set_viewport_size(dict(width=width, height=850))
@@ -69,6 +70,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
         click("find")
         page.fill("#find", "LBP-05")
         page.locator('#found [data-act="driver:LBP-05"]').click()
+        assert not page.locator('#drawer [data-act^="assist:"]').count()
         click("detail:2")
         assert "405" in page.inner_text("#drawer")
         click("statement:LBP-05")
@@ -87,6 +89,10 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
         click("live")
         page.wait_for_function("!R.replay")
         click("lang:1")
+        assert not page.locator('[data-act="assist"]').count()
+        page.goto(base + "#ask/LBP-09/balance")
+        page.wait_for_function("location.hash === '#ask/LBP-09/balance' && !!R")
+        assert not page.locator("#drawer[open]").count()
         nav("review")
         click("issue:proxy0714248945")
         click("holdGroup:proxy0714248945")
@@ -193,7 +199,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
         check()
         assert balance("LBP-09") == 84000
         print(
-            "Offline checks passed · French and English · 320–1440 px · simulated events isolated"
+            "Offline checks passed · French and English · 320–1440 px · simulated events shared"
         )
     except Exception:
         print(page.inner_text("body")[-650:], errors)

@@ -185,7 +185,7 @@ class Store:
 
     def driver(self, hashed):
         rows = self.sql.exec(
-            "SELECT code,identity,demo FROM selections WHERE id=? AND space=? AND expires>?",
+            "SELECT code,identity,demo FROM selections WHERE id=? AND space=? AND demo=0 AND expires>?",
             hashed,
             self.space,
             int(time.time()),

@@ -31,21 +31,23 @@ def exercise(browser):
             )
 
     manage("driver:LBP-11")
-    manage("access:LBP-11")
-    manager.click('a[href^="/?demo#access"]')
+    assert not manager.locator('#drawer [data-act^="access:"], #drawer a[href^="/driver"]').count()
+    assert manager.inner_text('[data-act="followUp:LBP-11"]') == "Me le rappeler plus tard"
+    manage("car:V-11")
     manage("ownership:LBP-11")
     manager.fill("#ownership [name=target]", "1000000")
     manager.fill("#ownership [name=share]", "25")
     manager.click("#ownership [type=submit]")
     manager.wait_for_selector("#drawer details")
     assert manager.evaluate("R.ownership['LBP-11'].accumulated") == 33000
-    manage("access:LBP-11")
+    manage("close")
     with manager.context.expect_page() as opened:
-        manager.click('a[href="/driver?demo#driver=LBP-11"]')
+        manager.click('header a[href="/driver"]')
     phone = opened.value
     phone.set_viewport_size(dict(width=390, height=844))
     phone.on("pageerror", lambda error: errors.append(str(error)))
     phone.set_default_timeout(5000)
+    phone.click('[data-driver="LBP-11"]')
     phone.wait_for_selector("nav")
     assert phone.evaluate("!window.opener")
 
@@ -62,7 +64,7 @@ def exercise(browser):
             phone.inner_text("body")[:120],
         )
 
-    assert phone.evaluate("account.demo && account.code === 'LBP-11'")
+    assert phone.evaluate("account.code === 'LBP-11'")
     balance(66000)
     assert "LBP-09" not in phone.evaluate("JSON.stringify(account)")
     snap("driver-home", phone)
@@ -183,20 +185,21 @@ def exercise(browser):
     act("profile")
     act("logout")
     phone.wait_for_selector("#findDriver")
-    assert not phone.evaluate("sessionStorage.getItem('rive.driver.demo')")
+    assert not phone.evaluate("sessionStorage.getItem('rive.driver')")
     sync_manager()
     manager.goto(BASE)
     manager.wait_for_selector("nav")
     assert manager.evaluate(
-        "R.rev===0 && !R.ownership['LBP-11'] && R.drivers['LBP-11'].balance===66000"
+        "R.rev>0 && R.ownership['LBP-11'] && R.drivers['LBP-11'].balance===55000"
     )
     # The office can start a conversation and see the reply in the open thread.
     manager.locator('nav a[href="#messages"]').click()
+    manager.click(".directory summary")
     manage("chat:LBP-01")
     manager.fill("#reply textarea", "Bonjour, le bureau ouvre à huit heures.")
     manager.click("#reply button")
     manager.wait_for_selector(".bubble.out")
-    phone.goto(BASE + "/driver#driver=LBP-01")
+    phone.click('[data-driver="LBP-01"]')
     act("messages")
     assert "huit heures" in phone.inner_text(".message")
     act("message")
@@ -206,7 +209,7 @@ def exercise(browser):
     manager.bring_to_front()
     manager.wait_for_selector(".bubble:nth-child(2)", timeout=10000)
     assert "Merci pour cette information" in manager.inner_text(".bubble:last-child")
-    assert manager.inner_text('nav a[href="#messages"] b') == "1"
+    assert manager.inner_text('nav a[href="#messages"] b') == "2"
     assert manager.evaluate("R.drivers['LBP-01'].balance === 0")
     assert not errors, errors
 

@@ -12,9 +12,17 @@ from app.imports import report, revalidate
 class DriverStatementTests(unittest.TestCase):
     def setUp(self):
         # The real management update method, isolated to an in-memory workspace.
-        workspace = patch.object(run, "DEMO", run.fresh())
-        self.state = workspace.start()
-        self.addCleanup(workspace.stop)
+        self.state = run.fresh()
+
+        def save(state, demo, action):
+            run.stamp(state, action)
+            self.state.clear()
+            self.state.update(state)
+
+        for mock in (patch.object(run, "load", side_effect=lambda _: json.loads(json.dumps(self.state))),
+                     patch.object(run, "save", side_effect=save)):
+            mock.start()
+            self.addCleanup(mock.stop)
         self.close = report(self.state)
 
     def account(self, code="LBP-11"):
@@ -46,7 +54,7 @@ class DriverStatementTests(unittest.TestCase):
                 note="PRIVATE MANAGER NOTE",
                 **fields,
             ),
-            True,
+            False,
         )
 
     def test_statement_reconciles_all_accounts_without_private_data(self):
@@ -234,7 +242,7 @@ class DriverStatementTests(unittest.TestCase):
                 at=self.state["cutoff"],
                 amount=11000,
             ),
-            True,
+            False,
         )
         self.assertEqual(self.account()["balance"], 55000)
         self.assertEqual(self.account()["messages"][-1]["status"], "pending")
@@ -250,7 +258,7 @@ class DriverStatementTests(unittest.TestCase):
                 key="CASH-A04",
                 note="PRIVATE",
             ),
-            True,
+            False,
         )
         reopened = self.account()
         self.assertTrue(reopened["hold"])
@@ -271,7 +279,7 @@ class DriverStatementTests(unittest.TestCase):
                     at=at,
                     amount=11000,
                 ),
-                True,
+                False,
             )
             if ref == "D01":
                 self.review(key, claim="CASH-D01")

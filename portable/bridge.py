@@ -20,21 +20,18 @@ state_file = run.HOME / "state.json"
 
 
 def dispatch(request):
-    path, data, demo, raw = json.loads(request)
+    path, data, raw = json.loads(request)
     state = raw or run.fresh()
     previous = state["rev"]
-    if demo:
-        run.DEMO = state
-    else:
-        state_file.write_text(json.dumps(state))
+    state_file.write_text(json.dumps(state))
     try:
         if path == "/simulate":
             value = run.simulate(data)
         elif data is None:
             value = run.view(path)
         else:
-            value = run.update(data, demo)
-        after = run.load(demo)
+            value = run.update(data, False)
+        after = run.load(False)
         saved = after if after["rev"] != previous else None
         return json.dumps(dict(value=value, saved=saved))
     except Exception as exc:

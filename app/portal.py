@@ -27,9 +27,7 @@ def snapshot(state, report, session):
         raise access.Denied()
     result = driver.account(state, report, code)
     result["ownership"] = ownership.summary(state, report, code)
-    result["demo"] = session.demo
-    if session.demo:
-        result["wallet"] = wallet(report, user)
+    result["wallet"] = wallet(report, user)
     # An unrelated driver's activity neither leaks a global revision number nor
     # invalidates a half-written message. The account is recomputed under lock.
     result["version"] = digest(result)
@@ -58,8 +56,7 @@ def submit(state, report, session, data, post_event):
     if payment:
         amount = data["amount"]
         require(
-            session.demo
-            and type(amount) is int
+            type(amount) is int
             and not current["hold"]
             and 0 < amount <= min(current["wallet"], current["balance"]),
             "payment",

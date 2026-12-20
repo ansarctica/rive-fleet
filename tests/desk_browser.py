@@ -45,6 +45,26 @@ def run_checks(page):
                 width,
             )
 
+    # The total includes every positive balance. Status filters are disjoint.
+    assert page.locator('.focus [data-status="overdue"]').count() == 7
+    assert page.locator('.focus [data-status="verify"] small').all_text_contents() == [
+        "Unconfirmed payment", "Disputed breakdown"
+    ]
+    page.locator(".metric").first.click()
+    page.wait_for_selector(".drivers")
+    assert page.locator(".drivers tbody tr").count() == 9
+    page.locator('.toolbar a[href="#drivers"]').click()
+    page.wait_for_selector(".driverToolbar [data-act='filter:1']")
+    for i, (status, count) in enumerate(
+        [("overdue", 7), ("settled", 12), ("credit", 1), ("verify", 2), ("postponed", 0)], 1
+    ):
+        click(f"filter:{i}")
+        assert page.locator(".drivers tbody tr").count() == count
+        assert page.locator(f'.drivers [data-status="{status}"]').count() == count
+        assert page.inner_text("#csvCount") == str(count)
+    click("filter:0")
+    assert page.locator(".drivers [data-status]").count() == 22
+    nav("home")
     click("collections")
     click("period:0")
     assert page.locator(".col").count() == 7
@@ -120,6 +140,7 @@ def run_checks(page):
     assert not page.locator('[data-act="draft:LBP-09"]').count()
     click("subset:3")
     assert page.locator(".focus tbody tr").count() == 1
+    assert page.locator('.focus [data-status="postponed"]').count() == 1
     click("followUp:LBP-09")
     click("cancelFollowUp:LBP-09")
     page.fill("#cancelFollowUp textarea", "Contact complete")
@@ -153,13 +174,43 @@ def run_checks(page):
     click("filter:3")
     assert page.locator("#results .empty").count()
     nav("home")
+    # A verification hold takes priority, but the scheduled pause still
+    # prevents an evidence request. Resolving the hold reveals the pause.
+    click("driver:LBP-05")
+    click("followUp:LBP-05")
+    page.fill("#followUp textarea", "Office visit")
+    submit("followUp")
+    saved()
+    row = page.locator('.focus [data-act="driver:LBP-05"]')
+    assert row.locator('[data-status="verify"]').count() == 1
+    assert page.locator('.focus [data-status="postponed"]').count() == 0
+    click("draft:LBP-05")
+    assert page.locator("#drawer [data-act='issue:claim05']").count() == 1
+    assert not page.locator("#message, #notification").count()
+    click("close")
+    page.evaluate("""() => save("review", {key:"claim05", claim:"reject", note:"Receipt not found"})""")
+    assert row.locator('[data-status="postponed"]').count() == 1
+    page.evaluate("""() => save("cash", {driver:"LBP-05", ref:"PAID05",
+        at:R.cutoff, amount:68000})""")
+    assert row.count() == 0
+    nav("drivers")
+    assert page.locator('.drivers [data-act="driver:LBP-05"] [data-status="settled"]').count() == 1
+    nav("home")
     click("calendar")
     click("replay:11")
     saved()
+    assert not page.locator('[data-act="assist"]').count()
+    click("driver:LBP-09")
+    assert not page.locator('#drawer [data-act^="assist:"]').count()
+    assert page.locator("#drawer .box").count()
+    click("close")
+    page.goto(BASE + "/#ask")
+    page.wait_for_function("location.hash === '#ask' && R.replay")
+    assert not page.locator("#drawer[open]").count()
+    click("live")
+    page.wait_for_selector('[data-act="assist"]')
     click("assist")
-    assert not page.locator("#ask").count()
-    click("quick:ready")
-    assert "Ledger calculation" in page.inner_text("#answer")
+    assert page.locator("#ask").count() == 1
     assert not errors, errors
 
 

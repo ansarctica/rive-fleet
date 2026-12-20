@@ -499,15 +499,49 @@ td {
   width: 15px;
   height: 15px;
 }
-.status {
-  font-size: 13px;
-  color: #51665f;
+.accountStatus {
+  --tone: #b23927;
+  display: inline-grid;
+  gap: 3px;
+  color: var(--tone);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
 }
-.status.caution {
-  color: #98530c;
+.accountStatus[data-status="settled"] { --tone: #14674d; }
+.accountStatus[data-status="credit"] { --tone: #365f9c; }
+.accountStatus[data-status="verify"] { --tone: #98530c; }
+.accountStatus[data-status="postponed"] { --tone: #73519c; }
+.accountStatus > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
-.status.later {
-  color: var(--green);
+.accountStatus > span::before {
+  content: "";
+  background: var(--tone);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.accountStatus small {
+  font-size: 11.5px;
+  color: #526860;
+  font-weight: 450;
+  margin-left: 14px;
+  line-height: 1.3;
+  max-width: 25ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.debtorPanel .shead, .debtorPanel .tabs, .driverToolbar .tabs {
+  flex-wrap: wrap;
+}
+.drivers :is(td, th) { padding-inline: 12px; }
+@media (min-width: 1021px) and (max-width: 1190px) {
+  .drivers :is(td, th) { padding-inline: 7px; }
+  .drivers .cell { white-space: normal; }
 }
 .lastPayment {
   color: #425651;
@@ -622,8 +656,8 @@ td {
   .metric em {
     font-size: 11px;
   }
-  .focus td:nth-child(5),
-  .focus th:nth-child(5) {
+  .focus th:nth-child(4),
+  .focus td:nth-child(4) {
     display: none;
   }
   .focus td:nth-last-child(2) {
@@ -732,8 +766,6 @@ td {
   th {
     padding: 11px;
   }
-  .focus th:nth-child(4),
-  .focus td:nth-child(4),
   .focus th:last-child,
   .focus td:last-child {
     display: none;
@@ -1144,16 +1176,6 @@ dialog .stack {
   font-weight: 440;
   margin-top: 4px;
 }
-.quickAnswers h3 {
-  margin-top: 10px;
-}
-.quickAnswers button {
-  justify-content: space-between;
-  font-weight: 485;
-}
-.quickAnswers svg {
-  color: var(--green);
-}
 #answer:empty {
   display: none;
 }
@@ -1310,9 +1332,6 @@ dialog .stack {
   }
   .accountTools .btn {
     font-size: 11.5px;
-  }
-  .quickAnswers .item {
-    font-size: 13px;
   }
   .askFooter {
     flex-wrap: wrap;
@@ -1493,6 +1512,62 @@ a {
   }
 }
 
+/* Keep status and the reason visible on a second line on small screens. */
+@media (max-width: 800px) {
+  .focus, .focus thead, .focus tbody { display: block; }
+  .focus tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19% 21% 25%;
+    align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  .focus tr :is(td, th) { height: auto; width: auto; border: 0; }
+  .focus th:nth-child(5) { display: none; }
+  .focus td:nth-child(5) {
+    grid-area: 2 / 1 / 3 / -1;
+    padding: 0 13px 10px;
+  }
+  .focus tr .cell { white-space: normal; overflow-wrap: anywhere; }
+  .focus td:nth-last-child(2), .focus th:nth-last-child(2) { width: auto; }
+  .focus .accountStatus, .drivers .accountStatus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    font-size: 11.5px;
+  }
+  .focus .accountStatus small, .drivers .accountStatus small {
+    margin: 0;
+    max-width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .focus tr { grid-template-columns: minmax(0, 1fr) 28% 33%; }
+  .focus tr .btn { max-width: 100%; white-space: normal; line-height: 1.15; }
+  .debtorPanel .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  .drivers .cell { white-space: normal; }
+  .drivers :is(td, th) { padding-inline: 7px; }
+  .drivers :is(td, th):nth-child(2), .drivers .avatar { display: none; }
+}
+@media (max-width: 640px) {
+  .drivers, .drivers thead, .drivers tbody { display: block; }
+  .drivers tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  .drivers tr :is(td, th) { height: auto; border: 0; }
+  .drivers th:nth-child(8) { display: none; }
+  .drivers td:nth-child(8) { grid-column: 1 / -1; padding-top: 0; }
+  .debtorPanel .tabs { overflow: visible; }
+}
+
 /* Messages stay within the existing account drawer. */
 .thread, .quotes {
   max-height: min(52vh, 510px);
@@ -1594,7 +1669,7 @@ nav a[href="#messages"] b {
   nav { gap: 12px; }
   .utilities { gap: 8px; }
 }
-@media (min-width: 1021px) and (max-width: 1110px) {
+@media (max-width: 370px), (min-width: 1021px) and (max-width: 1110px) {
   .utilities .ask {
     width: 38px;
     font-size: 0;

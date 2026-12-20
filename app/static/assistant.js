@@ -8,22 +8,20 @@ function aiModel(id) {
     .replace(/-([a-z])([a-z]+)$/, (_, first, rest) => " " + first.toUpperCase() + rest);
 }
 
-// Offline, replay and demo workspaces keep the manual ledger tools in
-// their own drawer. They never contribute an answer to an AI conversation.
-function localToolsMode() {
-  return portable || demo || !!R.replay;
+function canAskRive() {
+  return !portable && !R.replay && !!R.assistant;
 }
 
 function assistantButton(code = "") {
-  const local = localToolsMode();
-  const label = local ? t("Outils du registre", "Ledger tools") : t("Assistant", "Ask Rive");
-  return act(code ? "assist:" + code : "assist", ic(local ? "ReceiptText" : "Spark") + label, "btn ask", label);
+  if (!canAskRive()) return "";
+  const label = t("Assistant", "Ask Rive");
+  return act(code ? "assist:" + code : "assist", ic("Spark") + label, "btn ask", label);
 }
 
 // Legacy balance links only choose the account. Never submit or calculate
 // an answer on behalf of the person opening the link.
 function openAskLink() {
-  if (sim) return false;
+  if (sim || !canAskRive()) return false;
   if (location.hash === "#ask") {
     assistant();
     return true;
@@ -50,30 +48,6 @@ function fleetExamples() {
   ];
   return `<details class="aiExamples"><summary>${t("Exemples d’analyses de la flotte", "Try a fleet question")}</summary>
     ${questions.map(q => '<button type="button">' + esc(q) + '</button>').join("")}</details>`;
-}
-
-function ledgerTools(d) {
-  const items = d
-    ? [
-        ["balance", t("Comment expliquer ce solde ?", "How is this balance calculated?")],
-        ["next", t("Quelle est la prochaine étape ?", "What should I do next?")],
-      ]
-    : [
-        ["ready", t("Qui puis-je relancer aujourd’hui ?", "Who can I contact today?")],
-        ["check", t("Quels comptes faut-il vérifier ?", "Which accounts need checking?")],
-        [
-          "unassigned",
-          t("Quels versements restent à identifier ?", "Which payments still need a match?"),
-        ],
-      ];
-  const explanation = portable
-    ? t("Pour utiliser l’IA, ouvrez Start Rive sur un ordinateur configuré avec une clé API OpenAI.",
-        "For AI, run Start Rive on a computer configured with an OpenAI API key.")
-    : t("L’assistant IA est disponible dans le registre actif.", "AI is available in the live workspace.");
-  return `<small>${explanation}</small>
-    <div class="quickAnswers"><h3>${t("Calculs locaux", "Local calculations")}</h3>
-      ${items.map(([key, text]) => act("quick:" + key, text + ic("ArrowRight"), "item spread")).join("")}
-    </div>`;
 }
 
 function assistantForm(code, fromChat) {
@@ -111,20 +85,18 @@ function assistantForm(code, fromChat) {
 }
 
 function assistant(code = "", fromChat = false) {
-  const d = R.drivers[code], local = localToolsMode();
-  const content = local ? ledgerTools(d) : R.assistant
-    ? assistantForm(code, fromChat) : `<div class="notice amber">${aiError("unavailable")}</div>`;
+  if (!canAskRive()) return;
+  const d = R.drivers[code];
   const scope = d
     ? t("Ce compte uniquement", "This account only")
     : `${D.length} ${t("comptes", "accounts")} · ${P.length} ${t("mouvements", "transactions")} · ${C.length} ${t("véhicules", "vehicles")}`;
   show(
-    local ? t("Outils du registre", "Ledger tools") : t("Assistant Rive", "Ask Rive"),
+    t("Assistant Rive", "Ask Rive"),
     `<div class="scope">${ic("Eye")}<div><b>${d ? esc(d.name) + " · " + esc(d.code) : t("Flotte d’Abidjan", "Abidjan fleet")}</b>
       <small>${scope}</small><small>${day(R.cutoff)} · ${R.cutoff.slice(11)} GMT · ${t("Lecture seule", "Read only")}</small></div></div>
-    <div id="answer" data-code="${esc(code)}" role="status"></div>${content}`,
+    <div id="answer" role="status"></div>${assistantForm(code, fromChat)}`,
     fromChat ? "chat:" + code : d ? "driver:" + code : "",
   );
-  if (local || !R.assistant) return;
   window.RiveHost?.showEstimate();
   const ask = $("#ask");
   ask.querySelector(".aiExamples")?.addEventListener("click", event => {
@@ -400,83 +372,6 @@ async function previewAI() {
   }
 }
 
-function quickAnswer(key) {
-  if (!localToolsMode()) return;
-  const box = $("#answer");
-  box.innerHTML = aiResult(ledgerTurn(key, R.drivers[box.dataset.code]));
-  box.scrollIntoView({ block: "start" });
-}
-
-function ledgerTurn(key, d) {
-  const links = [];
-  function cite(type, id) {
-    const at = links.findIndex((item) => item.type === type && item.id === id);
-    return "[" + (at < 0 ? links.push({type, id}) : at + 1) + "]";
-  }
-  let answer = "", selection = 0;
-  if (key === "balance" && d) {
-    answer = balanceExplanation(d, cite);
-  } else if (key === "next" && d) {
-    answer = waitingForCall(d)
-      ? followDate(d) + " " + cite("followUp", d.code)
-      : holds(d.code).length
-        ? reason(holds(d.code)[0].kind)
-        : d.balance > 0
-          ? nextStep(d)
-          : t("Aucune relance à faire.", "No reminder needed.");
-    for (const q of holds(d.code)) answer += " " + cite("issue", q.key);
-    if (d.balance > 0 && !waitingForCall(d)) answer += " " + cite("draft", d.code);
-  } else if (key === "unassigned") {
-    const rows = unknown();
-    answer = rows.length
-      ? t("Montant à identifier", "Awaiting identification") + " · " +
-        money(sum(rows, (p) => Math.max(0, p.amount))) + " " + cite("view", "unassigned") +
-        (pendingRefunds() ? "\n" + L("refundLink") + " · " + money(pendingRefunds()) : "") +
-        "\n" + reason("unmatched") + " " + rows.map((p) => cite("pay", p.id)).join("")
-      : t("Tout est affecté.", "Nothing is awaiting allocation.");
-  } else {
-    const ready = key === "ready";
-    const rows = debts().filter((row) => ready ? readyForContact(row) : holds(row.code).length);
-    answer = (ready ? t("Relances possibles", "Ready for contact")
-      : t("Justificatifs à vérifier avant toute relance", "Check evidence before requesting payment")) +
-      " · " + rows.length + " · " + money(sum(rows, (row) => row.balance));
-    for (const row of rows) {
-      const label = /^LBP-\d+$/.test(row.code) ? row.code : t("Compte", "Account");
-      answer += "\n- " + label + " · " + money(row.balance) + " " + cite("driver", row.code);
-      if (waitingForCall(row)) answer += " · " + followDate(row) + " " + cite("followUp", row.code);
-      if (!ready) for (const q of holds(row.code)) answer += " " + cite("issue", q.key);
-    }
-    if (rows.length) selection = ready ? 1 : 2;
-  }
-  return {route: "ledger", answer, links, selection};
-}
-
-function balanceExplanation(d, cite) {
-  const amount = money(Math.abs(d.balance));
-  const label = /^LBP-\d+$/.test(d.code) ? d.code + " · " : "";
-  const lines = [
-    label + (d.balance < 0 ? t("Avoir de ", "Credit of ") : t("Reste à payer · ", "Amount due · ")) +
-      amount + " " + cite("driver", d.code),
-    t("Report + charges − versements nets", "Opening + charges − net receipts") +
-      "\n" + num(d.opening) + " + " + num(d.expected) +
-      " − " + (d.received < 0 ? "(" + num(d.received) + ")" : num(d.received)) +
-      " = " + money(d.balance) + " " + cite("history", d.code),
-  ];
-  if (d.deposit) {
-    const deposits = P.filter((p) => p.driver === d.code && p.kind === "deposit");
-    lines.push(t("Caution séparée · ", "Separate deposit · ") + money(d.deposit) +
-      " " + deposits.map((p) => cite("pay", p.id)).join(""));
-  }
-  for (const c of d.days.filter((row) => row.left > 0 && row.left < row.due)) {
-    const evidence = c.funded.map(([id]) => id === "opening" ?
-      cite("driver", d.code) : cite("pay", id));
-    lines.push(day(c.date) + " · " + money(c.due - c.left) + t(" couverts", " covered") +
-      " " + evidence.join("") + ", " + money(c.left) + t(" encore dus", " still due") +
-      " " + cite("charge", d.code + "|" + c.date) + ".");
-  }
-  return lines.join("\n\n");
-}
-
 // The answer and its numbered references are immutable. Presentation can
 // group repeated links without changing the evidence sent with follow-ups.
 function answerSource(link, number) {
@@ -628,9 +523,7 @@ function aiResult(turn) {
   // A long chart should follow the model's conclusion and its source links.
   const charts = aiCharts(turn, sources);
   if (charts) blocks.splice(blocks[0]?.startsWith("<p>") ? 2 : 1, 0, charts);
-  const origin = turn.route === "ledger"
-    ? t("Calcul du registre · Aucun envoi à OpenAI", "Ledger calculation · Nothing sent to OpenAI")
-    : aiModel(turn.model) + (turn.serviceTier === "fast" ? " · Fast" : "");
+  const origin = aiModel(turn.model) + (turn.serviceTier === "fast" ? " · Fast" : "");
   const queries = turn.retrieval?.queries;
   const reads = Number.isSafeInteger(queries) && queries > 0
     ? `<small class="aiReads">${queries === 1
@@ -649,7 +542,6 @@ function aiResult(turn) {
     ${turn.hypothetical ? `<small class="aiScenario">${t("Hypothèse · Aucun versement enregistré", "Hypothetical payment · No entry posted")}</small>` : ""}
     <small class="aiOrigin">${esc(origin)}</small>
     <div class="aiBody">${blocks.join("")}</div>
-    ${turn.selection ? btn("focusGroup:" + turn.selection, "ArrowRight", t("Afficher la sélection", "Show selection")) : ""}
     </div>${records}`;
 }
 

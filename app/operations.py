@@ -3,6 +3,7 @@
 import csv
 import io
 import re
+from . import gateway
 from .common import DAY, instant, parse_day, require
 from .ledger import RULES, max_close_days
 from .receipts import digest
@@ -220,8 +221,10 @@ def unpack(payload):
     require(
         type(s["rev"]) is int
         and isinstance(s["log"], list)
-        and not s["events"]
-        and all(x["source"] == "Office" for x in s["extra"]),
+        and isinstance(s["events"], list)
+        and [x for x in s["extra"] if x["source"] != "Office"]
+        == [gateway.normalize(event) for event in s["events"]]
+        and len({event["id"] for event in s["events"]}) == len(s["events"]),
         "Backup",
     )
     require(instant(s["cutoff"]).isoformat(timespec="minutes") == s["cutoff"], "Date")

@@ -1,6 +1,6 @@
 // Operational views shared by the standalone file and the local server.
 const portable = typeof offlineRequest !== "undefined";
-const testLink = () => (portable ? "?sim" : "/sim");
+const simulatorLink = () => (portable ? "?sim" : "/sim");
 const mainLink = () => (portable ? "./" + location.pathname.split("/").at(-1) : "/");
 let replayPath = "",
   sortKey = "balance",
@@ -20,7 +20,6 @@ const replayLabel = () =>
     ? t("Messages à la date choisie", "Messages through cutoff")
     : t("Réparations confirmées après coup", "Later repair confirmations included");
 function calendar() {
-  if (demo) return toast(t("Date fixe du test", "Fixed test date"));
   show(
     t("Historique de février 2027", "February 2027 history"),
     `<p>${t("Rejouer les fichiers fournis à 8 h GMT. Vos modifications restent dans le registre actuel.", "Replay the supplied files at 08:00 GMT. Your changes stay in the current workspace.")}</p>
@@ -98,6 +97,46 @@ function reconciliation() {
 }
 const waitingForCall = (d) => R.contact[d.code].waiting;
 const readyForContact = (d) => R.contact[d.code].ready;
+// The balance, collection holds and reminder date are independent facts.
+// Give each account one display status without changing its contact policy.
+const driverFilters = ["all", "overdue", "settled", "credit", "verify", "postponed"];
+// The total opens all positive balances, including postponed and held accounts.
+const outstandingFilter = driverFilters.length;
+const collectionFilters = ["all", "overdue", "verify", "postponed"];
+const statusLabels = () => ({
+  all: t("Tous", "All"),
+  settled: t("À jour", "Settled"),
+  credit: t("Avoir", "Credit"),
+  overdue: t("En retard", "Overdue"),
+  verify: t("À vérifier", "Needs verification"),
+  postponed: t("Reporté", "Postponed"),
+});
+function accountStatus(d) {
+  if (d.balance < 0) return "credit";
+  if (d.balance === 0) return "settled";
+  if (R.contact[d.code].holds.length) return "verify";
+  return waitingForCall(d) ? "postponed" : "overdue";
+}
+function statusReason(d, status) {
+  if (status === "postponed") return day(d.followUp.date);
+  if (status !== "verify") return "";
+  const reasons = [...new Set(holds(d.code).map((q) => q.kind))];
+  return reasons.map((kind) => L(kind)).join(" · ");
+}
+function statusCell(d) {
+  const status = accountStatus(d);
+  const detail = statusReason(d, status);
+  return `<span class="accountStatus" data-status="${status}"><span>${statusLabels()[status]}</span>${detail ? `<small>${detail}</small>` : ""}</span>`;
+}
+function statusTabs(key, keys, drivers, selected) {
+  const counts = { all: drivers.length };
+  for (const d of drivers) {
+    const status = accountStatus(d);
+    counts[status] = (counts[status] || 0) + 1;
+  }
+  const labels = statusLabels();
+  return tabs(key, keys.map((k) => labels[k] + "<span>" + (counts[k] || 0) + "</span>"), selected);
+}
 function followDate(d) {
   return (
     (waitingForCall(d) ? t("Rappeler le ", "Call on ") : t("Suivi du ", "Follow up from ")) +
@@ -106,23 +145,12 @@ function followDate(d) {
 }
 function focusTable() {
   const overdue = debts();
-  const groups = [
-    overdue,
-    overdue.filter(readyForContact),
-    overdue.filter((d) => holds(d.code).length),
-    overdue.filter(waitingForCall),
-  ];
-  const titles = [t("Tous", "All"), t("À relancer", "Ready"), checkLabel(), t("Reportés", "Later")];
-  if (!groups[3].length) {
-    titles.pop();
-    if (subset === 3) subset = 0;
-  }
-  const rows = sorted(groups[subset]);
-  const tabLabels = titles.map((label, i) => label + "<span>" + groups[i].length + "</span>");
+  const selected = collectionFilters[subset];
+  const rows = sorted(overdue.filter((d) => !subset || accountStatus(d) === selected));
   const header = info(
-    t("Chauffeurs en retard", "Overdue drivers"),
+    t("Soldes à recouvrer", "Outstanding balances"),
     subset ? money(sum(rows, (d) => d.balance)) : "",
-    tabs("subset", tabLabels, subset),
+    statusTabs("subset", collectionFilters, overdue, subset),
   );
   const body = table(
     [
@@ -135,24 +163,13 @@ function focusTable() {
       "",
     ],
     rows.map((d) => {
-      const held = holds(d.code)[0],
-        paused = waitingForCall(d);
+      const status = accountStatus(d);
+      const held = status === "verify";
       const last = P.find(
         (p) => p.driver === d.code && p.kind === "payment" && p.amount > (p.reversed || 0),
       );
-      const status = held
-        ? L(held.kind)
-        : d.followUp
-          ? followDate(d)
-          : d.status === "left"
-            ? t("Contrat terminé", "Contract ended")
-            : openQ().some((q) => q.driver === d.code && q.kind === "illness")
-              ? t("Absence personnelle", "Personal absence")
-              : d.partial
-                ? t("Paiement partiel", "Partial payment")
-                : t("En retard", "Overdue");
-      const action = paused
-        ? btn("followUp:" + d.code, "CalendarCheck", day(d.followUp.date), "later")
+      const action = status === "postponed"
+        ? btn("followUp:" + d.code, "CalendarCheck", t("Modifier", "Reschedule"), "later")
         : btn(
             "draft:" + d.code,
             held ? "ClipboardCheck" : "MessageSquareText",
@@ -171,7 +188,7 @@ function focusTable() {
               t("Ouvrir le reçu", "Open receipt") + " · " + money(last.amount),
             )
           : "—",
-        `<span class="status ${held ? "caution" : paused ? "later" : ""}">${status}</span>`,
+        statusCell(d),
         action,
         ic("ChevronRight"),
       ]);
@@ -257,7 +274,7 @@ function officeTools() {
       : t("Données sur cet ordinateur · sauvegardes dans .local", "Local computer · revisions in .local");
   return panel(
     info(t("Opérations", "Operations")) +
-      `<div class="actions toolbox"><a class="btn" target="_blank" rel="opener" href="${testLink()}">${ic("FlaskConical")}${t("Simulateur", "Simulator")}${ic("ArrowUpRight")}</a>${btn("till", "Banknote", t("Importer la caisse", "Import cash register"))}${btn("incident", "Wrench", t("Saisir un arrêt", "Log downtime"))}${btn("rate", "SlidersHorizontal", t("Tester un tarif", "Test a rate"))}${!demo ? btn("backup", "Download", t("Sauvegarder", "Back up")) + btn("restore", "Upload", t("Restaurer", "Restore")) : ""}</div>
+      `<div class="actions toolbox"><a class="btn" target="_blank" rel="opener" href="${simulatorLink()}">${ic("FlaskConical")}${t("Simulation Wave", "Wave simulation")}${ic("ArrowUpRight")}</a>${btn("till", "Banknote", t("Importer la caisse", "Import cash register"))}${btn("incident", "Wrench", t("Saisir un arrêt", "Log downtime"))}${btn("rate", "SlidersHorizontal", t("Tester un tarif", "Test a rate"))}${btn("backup", "Download", t("Sauvegarder", "Back up")) + btn("restore", "Upload", t("Restaurer", "Restore"))}</div>
     <p class="toolbox muted">${storage}</p>`,
   );
 }

@@ -107,7 +107,7 @@ function chat(code = "") {
     <div class="actions threadActions">
     ${direct && page === "messages" ? btn("driver:" + code, "Users", t("Voir le compte", "View account")) : ""}
     ${!direct && !R.replay ? btn("incoming:", "Plus", t("Simuler un message du groupe", "Simulate group message")) : ""}
-    ${rows.length && !portable && !demo && !R.replay ? btn("chatAsk:" + code, "Spark", t("Analyser avec Rive", "Ask about chat")) : ""}
+    ${rows.length && canAskRive() ? btn("chatAsk:" + code, "Spark", t("Analyser avec Rive", "Ask about chat")) : ""}
     </div>
     ${rows.length > 5 ? `<input type="search" id="chatFind" aria-label="${t("Rechercher", "Search")}" placeholder="${t("Rechercher dans la conversation", "Search conversation")}">` : ""}
     <div class="thread" id="conversation" data-driver="${esc(code)}">${rows.map(bubble).join("") || `<small>${t("Aucun message pour le moment.", "No messages yet.")}</small>`}</div>

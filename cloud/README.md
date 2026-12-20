@@ -8,13 +8,13 @@ Open the [dashboard](https://rive-fleet.ansarctica.workers.dev/), [driver app](h
 
 1. Open the dashboard and select **Driver app**. Pick a name or search by driver ID. To change drivers, open **Profile → Switch driver**.
 2. The top bar links the two views of the same fleet. Select **Dashboard** in the driver app to return. Both views receive changes over WebSockets.
-3. To practice payments, open the [test dashboard](https://rive-fleet.ansarctica.workers.dev/?demo), then select **Driver app**. Choose LBP-11 and simulate a payment. The test workspace has its own balances. No money moves and no real messaging service is connected.
+3. Choose LBP-11 in **Driver app** and simulate a payment of 11,000 FCFA. The dashboard and the driver both show 55,000 FCFA remaining in the original sample. No money moves and no external messages are sent.
 
 ## Data and recovery
 
 Each browser gets a random demo ID stored in that browser. The link between views carries the sample ID. Anyone with a copy of that link can view, edit and reset the same sample. Opening a normal link in a new tab uses the browser’s own sample. Clearing browser storage can lose access to your sample. Use **Data → Back up** first. Check the restore preview before replacing a ledger.
 
-One Python Worker serves the app and static assets. A SQLite-backed Durable Object keeps each sample’s ledger and test workspace separate. A driver selection lasts up to 12 hours and is tied to one sample, workspace and driver identity. Resets and restores clear selections for the affected workspace. Uploads and serialized ledgers are limited to 8 MiB each. Saved demo data can be removed after 30 days without edits. The storage limit for all public ledgers combined is 512 MiB.
+One Python Worker serves the app and static assets. A SQLite-backed Durable Object keeps one ledger per sample fleet. A driver selection lasts up to 12 hours and is tied to one sample and driver identity. Resets and restores clear selections for the affected fleet. Uploads and serialized ledgers are limited to 8 MiB each. Saved demo data can be removed after 30 days without edits. The storage limit for all public ledgers combined is 512 MiB.
 
 Public demos start from the fictional files in `fleet_dataset`. The earlier password-protected cloud ledger, the local Mac ledger and the standalone file are separate. The public Worker never opens the former private ledger or uses its login credentials.
 

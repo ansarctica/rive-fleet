@@ -186,7 +186,7 @@ function followUp(code, cancel = false) {
   const next = new Date(Date.parse(R.cutoff.slice(0, 10)) + 86400000).toISOString().slice(0, 10);
   const current = d.followUp;
   show(
-    t("Suivi du chauffeur", "Driver follow-up"),
+    current ? t("Modifier le rappel", "Edit reminder") : t("Me le rappeler plus tard", "Remind me later"),
     name(d) +
       `<form id="${cancel ? "cancelFollowUp" : "followUp"}" class="stack" data-code="${esc(code)}">
       ${current ? `<div class="notice blue"><b>${followDate(d)}</b>${esc(current.note)}</div>` : ""}
@@ -194,9 +194,9 @@ function followUp(code, cancel = false) {
         cancel
           ? t("Renseignez le motif de fin du suivi.", "Record why you are ending this follow-up.")
           : `<p>${t("Les relances sont suspendues jusqu’à la clôture de cette date. Le solde et les vérifications restent inchangés.", "Pause reminders until the close on this date. The balance and evidence checks stay unchanged.")}</p>
-        <label>${t("Date de rappel", "Follow-up date")}<input type="date" name="date" required min="${next}" value="${waitingForCall(d) ? current.date : next}"></label>`
+        <label>${t("Date de rappel", "Reminder date")}<input type="date" name="date" required min="${next}" value="${waitingForCall(d) ? current.date : next}"></label>`
       }
-      ${noteField()}${submit(cancel ? t("Terminer le suivi", "End follow-up") : t("Enregistrer le suivi", "Save follow-up"))}
+      ${noteField()}${submit(cancel ? t("Terminer le suivi", "End follow-up") : t("Enregistrer le rappel", "Save reminder"))}
     </form>${!cancel && current ? act("cancelFollowUp:" + code, t("Terminer le suivi", "End follow-up"), "link") : ""}`,
     "driver:" + code,
   );
@@ -204,9 +204,8 @@ function followUp(code, cancel = false) {
 function accountTools(d) {
   const code = d.code;
   return `<div class="actions accountTools">
-    ${!portable && !R.replay ? btn("access:" + code, "Smartphone", t("Accès chauffeur","Driver access")) : ""}
     ${btn("statement:" + code, "Eye", t("Aperçu", "Preview"))}
-    ${d.balance > 0 && !R.replay ? btn("followUp:" + code, "CalendarCheck", d.followUp ? followDate(d) : t("Planifier un suivi", "Schedule follow-up")) : ""}
+    ${d.balance > 0 && !R.replay ? btn("followUp:" + code, "CalendarCheck", d.followUp ? followDate(d) : t("Me le rappeler plus tard", "Remind me later")) : ""}
     ${!R.replay ? btn("chat:" + code, "MessageSquareText", "WhatsApp") : ""}
     ${assistantButton(code)}
     </div>`;

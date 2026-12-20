@@ -40,10 +40,10 @@ English narration · [Watch by chapter with English subtitles](https://rive-flee
 | What the manager needs to know | What the records show |
 | --- | --- |
 | How much came in? | **0 FCFA** on Sunday. At 07:41 this morning, Bakayoko paid **14,000** and cleared Saturday’s charge. |
-| How much is overdue? | **321,000** across 9 drivers. N’Guessan’s 30,000 credit stays on his own account. |
+| How much is outstanding? | **321,000** across 9 drivers. N’Guessan’s 30,000 credit stays on his own account. |
 | Who owes the most? | Koffi Arsène **85,000** · Ouattara Ibrahim **68,000** · Koné Adama **66,000** |
-| Who can we remind? | **Ready** lists **7 drivers owing 220,000**. Staff review each French draft. Rive sends nothing automatically. |
-| Who needs a check first? | **Verify** lists **2 drivers owing 101,000**. Ask Ouattara for his receipt and check Kra’s breakdown with dispatch. |
+| Who can we remind? | **Overdue** lists **7 drivers owing 220,000**. Staff review each French draft. Rive sends nothing automatically. |
+| Who needs a check first? | **Needs verification** lists **2 drivers owing 101,000**. Ask Ouattara for his receipt and check Kra’s breakdown with dispatch. |
 | Which payment is still unassigned? | **11,000 FCFA** reached the company’s Wave account. The intended driver is still unknown. |
 | Are any cars still out of service? | **0 of 21** according to the latest vehicle log. |
 
@@ -144,7 +144,7 @@ Rive blocks a waiver while the trips contradict Kra’s report. If staff resolve
 
 1. **Check the money.** Back up the records. In **Data → Update files**, preview the new files. Compare the totals with the Wave statement and the cash in the till.
 2. **Resolve exceptions.** In **Review**, investigate missing receipts, disputed payments and days off the road. Record decisions and reasons. A note alone leaves a case open.
-3. **Choose the right message.** A driver appears in **Ready** only with money due, no blocking issue and no agreed delay. **Verify** gives staff a draft asking for evidence. Print **Daily report**, assign open cases and save a fresh backup.
+3. **Choose the right message.** Use **Overdue** for payment reminders. **Needs verification** shows what to check first. Choose **Verify** to review the evidence. **Postponed** shows when to follow up. Print **Daily report**, assign open cases and save a fresh backup.
 
 <details>
 <summary><strong>Compare the two French drafts</strong></summary>
@@ -157,7 +157,7 @@ Rive blocks a waiver while the trips contradict Kra’s report. If staff resolve
 
 > Bonjour Ouattara Ibrahim, votre dossier est en cours de vérification et le solde reste provisoire. Pourriez-vous nous transmettre la référence du versement déclaré et une copie du reçu ? Aucun règlement n’est demandé dans ce message. Merci. Équipe LBP
 
-Staff decide whether to use a draft. Scheduling a follow-up pauses reminders until the chosen date. It never sends one automatically.
+Staff decide whether to use a draft. Choosing **Remind me later** pauses reminders until the chosen date. It never sends one automatically.
 
 </details>
 
@@ -174,13 +174,13 @@ In the [driver app](https://rive-fleet.ansarctica.workers.dev/driver), choose **
 **Vehicle ownership** stays pending until the purchase agreement sets a target and a share of eligible payments. For example, a 25% share of Koné’s 132,000 would put 33,000 toward a 1,000,000 target. Those terms are illustrative. Deposits and unused credit stay separate.
 
 <details>
-<summary><strong>Try a payment, a repeat and a refund without changing the main demo</strong></summary>
+<summary><strong>Try a payment, a repeat and a refund on the dashboard</strong></summary>
 
 [![Koné’s balance falls from 66,000 to 55,000, stays there on a repeat and returns to 66,000 after a refund.](docs/demo/payment.gif)](https://rive-fleet.ansarctica.workers.dev/demo?t=219.52)
 
-Open the [simulator](https://rive-fleet.ansarctica.workers.dev/sim) and [test dashboard](https://rive-fleet.ansarctica.workers.dev/?demo) in the same browser. Simulate **11,000 FCFA for LBP-11**. Koné’s balance falls from 66,000 to 55,000 and the receipt covers 15 February. **Replay** leaves the balance at 55,000. **Refund** restores 66,000.
+Open the [simulator](https://rive-fleet.ansarctica.workers.dev/sim) and [dashboard](https://rive-fleet.ansarctica.workers.dev/) in the same browser. Simulate **11,000 FCFA for LBP-11**. Koné’s balance falls from 66,000 to 55,000 and the receipt covers 15 February. **Replay** leaves the balance at 55,000. **Refund** restores 66,000.
 
-[Open the test driver app](https://rive-fleet.ansarctica.workers.dev/driver?demo) · [Watch the 66-second driver tour in French](https://github.com/ansarctica/rive-fleet/raw/refs/heads/main/Rive-driver.mp4)
+[Open the driver app](https://rive-fleet.ansarctica.workers.dev/driver) · [Watch the 66-second driver tour in French](https://github.com/ansarctica/rive-fleet/raw/refs/heads/main/Rive-driver.mp4)
 
 </details>
 

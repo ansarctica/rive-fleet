@@ -2,31 +2,8 @@
 const managerHeader = () => ({ "X-Rive-Desk": "1", ...window.RiveHost?.headers });
 async function managerStart() {
   await refresh();
-  window.RiveHost?.watch(demo, checkDesk);
-  if (openAskLink()) return;
-  const selected = new URLSearchParams(location.hash.slice(1)).get("access");
-  if (selected && Object.hasOwn(R.drivers, selected)) driverAccess(selected);
-}
-function driverAccess(code) {
-  const d = R.drivers[code];
-  const desc = demo
-    ? t(
-        "Espace de test · Le chauffeur peut simuler un versement Wave ici.",
-        "Test workspace · The driver can simulate a Wave payment here.",
-      )
-    : t(
-        "Registre actuel · Retrouvez les échanges dans Messages et les dossiers dans À vérifier.",
-        "Current ledger · Open Messages for the conversation and Review for cases.",
-      );
-  show(
-    t("Accès chauffeur", "Driver access"),
-    name(d) +
-      `<p>${desc}</p>
-    <a class="btn primary" target="_blank" rel="noopener noreferrer" href="/driver${demo ? "?demo" : ""}#driver=${encodeURIComponent(code)}">${ic("ExternalLink")}${t("Ouvrir l’espace chauffeur", "Open driver app")}</a>
-    ${btn("ownership:" + code, "Car", t("Rachat du véhicule", "Vehicle ownership"))}
-    ${!demo ? `<a class="link" href="/?demo#access=${encodeURIComponent(code)}">${ic("FlaskConical")}${t("Essayer dans l’espace de test", "Try in test workspace")}</a>` : ""}`,
-    "driver:" + code,
-  );
+  window.RiveHost?.watch(checkDesk);
+  openAskLink();
 }
 function agreement(code) {
   const d = R.drivers[code],
@@ -70,7 +47,7 @@ function agreement(code) {
       ${submit(t("Enregistrer la simulation", "Save illustration"))}</form>`
         : `<small>${t("Aucune nouvelle période disponible pour ce véhicule à cette date.", "No further period is available for this vehicle at this close.")}</small>`
     }`,
-    "access:" + code,
+    "driver:" + code,
   );
   const status = $("#ownership select");
   if (status)

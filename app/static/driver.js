@@ -4,8 +4,8 @@
 const $ = (selector) => document.querySelector(selector);
 const root = $("#app"),
   sheet = $("dialog"),
-  demo = location.search === "?demo",
-  key = (demo ? "rive.driver.demo" : "rive.driver") + (window.RiveHost?.suffix || "");
+  key = "rive.driver" + (window.RiveHost?.suffix || "");
+if (location.search === "?demo") history.replaceState(null, "", location.pathname + location.hash);
 let en = localStorage.driverLang === "en",
   account,
   page = "home",
@@ -56,8 +56,6 @@ const submit = (text) =>
 const list = (items) =>
   `<div class="list">${items.join("") || "<small>" + t("Aucune opération sur la période.", "No entries for this period.") + "</small>"}</div>`;
 const locale = () => btn("lang", t("EN", "FR"), "Globe", "link");
-const demoLabel = () =>
-  demo ? '<span class="tag">' + icon("FlaskConical") + t("ESSAI", "TEST") + "</span>" : "";
 const stateText = () =>
   account.hold
     ? account.balance < 0
@@ -77,7 +75,7 @@ const balanceLine = () =>
     account.balance < 0 ? t("Avoir", "Credit") : t("Reste dû", "Amount due"),
     money(Math.abs(account.balance)),
   );
-const canSimulate = () => account.demo && !account.hold && account.balance > 0 && account.wallet > 0;
+const canSimulate = () => !account.hold && account.balance > 0 && account.wallet > 0;
 const reportButton = (cls = "outline") =>
   btn("claim", t("Paiement manquant ?", "Missing payment?"), "ReceiptText", cls);
 const scene = `<svg class="scene" viewBox="0 0 440 195" fill="none" aria-hidden="true">
@@ -124,9 +122,9 @@ const initials = (name) =>
 async function gate(error = "") {
   document.documentElement.lang = en ? "en" : "fr";
   const search = t("Rechercher un chauffeur", "Search drivers");
-  root.innerHTML = (window.RiveHost?.bar(true, demo, en) || "") + `<main class="gate stack">
+  root.innerHTML = (window.RiveHost?.bar(true, en) || "") + `<main class="gate stack">
     <div class="landscape">${brand}${scene}</div>
-    <div class="between"><div><h1>${t("Choisir un chauffeur", "Choose a driver")}</h1>${demoLabel()}</div>${locale()}</div>
+    <div class="between"><div><h1>${t("Choisir un chauffeur", "Choose a driver")}</h1></div>${locale()}</div>
     <div class="searchDriver">${icon("Search")}<input type="search" id="findDriver" placeholder="${search}" aria-label="${search}" autocomplete="off"></div>
     <div role="alert" class="error">${esc(error)}</div>
     <div id="drivers" class="list"><small>${t("Chargement…", "Loading…")}</small></div></main>`;
@@ -134,7 +132,7 @@ async function gate(error = "") {
   const results = $("#drivers"),
     input = $("#findDriver");
   try {
-    const drivers = await request("/driver/list" + (demo ? "?demo" : ""));
+    const drivers = await request("/driver/list");
     if (!results.isConnected) return;
     const filter = () => {
       const query = searchable(input.value);
@@ -165,7 +163,7 @@ async function openDriver(driver) {
   if (busy) return;
   busy = true;
   try {
-    const result = await request("/login", { role: "driver", driver, demo });
+    const result = await request("/login", { role: "driver", driver, demo: false });
     sessionStorage.setItem(key, result.token);
     window.scrollTo(0, 0);
   } catch {
@@ -191,9 +189,7 @@ function home() {
     : d.balance > 0
       ? `<div class="stack tight">
       ${canSimulate() ? btn("simulate", t("Simuler un paiement Wave", "Simulate Wave payment"), "FlaskConical", "primary") : ""}
-      <small>${demo ? t("Simulation uniquement. Aucun transfert réel.", "Simulation only. No money moves.") :
-        t(`Sur Wave, indiquez ${esc(d.code)}. En espèces, payez à la caisse de Yopougon. Le bureau enregistre le paiement.`,
-          `Include ${esc(d.code)} on Wave or pay cash at the Yopougon office. The office records the payment.`)}</small>
+      <small>${t("Les paiements simulés sont visibles par le bureau. Aucun transfert réel.", "The office sees simulated payments. No real money moves.")}</small>
       ${reportButton("link")}</div>`
       : `<p class="good">${icon("CircleCheck")} ${t("Aucun paiement à faire.", "No payment needed.")}</p>`;
   return `<div><h1>${t("Bonjour, ", "Hello, ")}${esc(d.name)}</h1><small>${date(d.cutoff, true)} · ${esc(d.cutoff.slice(11))} GMT</small></div>
@@ -271,7 +267,7 @@ const source = (p) =>
   p.source === "Wave"
     ? "Wave"
     : p.source === "Simulator"
-      ? t("Wave · essai", "Wave · test")
+      ? t("Wave · simulation", "Wave · simulated")
       : t("Espèces", "Cash");
 function paymentEntry(p) {
   const label =
@@ -515,7 +511,7 @@ function render() {
     ["vehicle", "Car", t("Véhicule", "Vehicle")],
     ["messages", "MessageSquareText", "Messages"],
   ];
-  root.innerHTML = (window.RiveHost?.bar(true, demo, en) || "") + `<header>${brand}${demoLabel()}<div class="bar">
+  root.innerHTML = (window.RiveHost?.bar(true, en) || "") + `<header>${brand}<div class="bar">
     ${circle("help", "CircleHelp", t("Aide", "Help"))}
     <button class="circle" data-action="profile" aria-label="${t("Mon profil", "Profile")}">
       <span class="avatar">${initials(account.name)}</span></button></div></header>
@@ -636,12 +632,12 @@ function simulate() {
   if (!canSimulate()) return;
   const max = Math.min(account.balance, account.wallet);
   openSheet(
-    t("Essai Wave", "Wave test"),
+    t("Simulation Wave", "Wave simulation"),
     `<form id="simulate" class="stack">
-    <div class="notice">${t("Simulation dans le registre de test. Aucun transfert réel.", "This affects the test ledger only. No real money moves.")}</div>
-    <div>${line(t("Portefeuille fictif", "Test wallet"), money(account.wallet))}${balanceLine()}</div>
+    <div class="notice">${t("Le solde sera mis à jour ici et au bureau. Aucun transfert réel.", "This updates your balance here and on the dashboard. No real money moves.")}</div>
+    <div>${line(t("Portefeuille fictif", "Simulated wallet"), money(account.wallet))}${balanceLine()}</div>
     <label>${t("Montant", "Amount")} · FCFA<input name="amount" type="number" inputmode="numeric" min="1" max="${max}" value="${Math.min(max, account.car?.rate || max)}" required></label>
-    <small>${t("Le paiement simulé couvre d’abord les journées les plus anciennes.", "The test payment covers the oldest debt first.")}</small>
+    <small>${t("Le paiement simulé couvre d’abord les journées les plus anciennes.", "The simulated payment covers the oldest debt first.")}</small>
     ${submit(t("Confirmer la simulation", "Confirm simulation"))}</form>`,
   );
 }
@@ -722,7 +718,7 @@ async function sync(manual = false) {
     account = d;
     if (!old) {
       lastSeen = "";
-      window.RiveHost?.watch(demo, sync, sessionStorage.getItem(key));
+      window.RiveHost?.watch(sync, sessionStorage.getItem(key));
     }
     if (sheet.open) sheet.close();
     render();
@@ -732,7 +728,7 @@ async function sync(manual = false) {
     if (generation !== current) return;
     if (e.status === 401) return reset(expired());
     if (!account) {
-      root.innerHTML = (window.RiveHost?.bar(true, demo, en) || "") + `<main class="gate stack">${brand}<p>${t("Impossible d’actualiser le compte.", "Could not load your account.")}</p>${btn("refresh", t("Réessayer", "Retry"), "RefreshCw")}${btn("logout", t("Changer de chauffeur", "Switch driver"), "Users")}</main>`;
+      root.innerHTML = (window.RiveHost?.bar(true, en) || "") + `<main class="gate stack">${brand}<p>${t("Impossible d’actualiser le compte.", "Could not load your account.")}</p>${btn("refresh", t("Réessayer", "Retry"), "RefreshCw")}${btn("logout", t("Changer de chauffeur", "Switch driver"), "Users")}</main>`;
     } else {
       pending = true;
       connection();

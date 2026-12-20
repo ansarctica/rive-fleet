@@ -1,7 +1,7 @@
 const $ = (s) => document.querySelector(s);
 const sim = location.pathname === "/sim" || location.search === "?sim",
-  demo = sim || location.search === "?demo",
-  api = demo ? "/api?demo" : "/api";
+  api = "/api";
+if (location.search === "?demo") history.replaceState(null, "", location.pathname + location.hash);
 let en = localStorage.lang === "en",
   R,
   D,
@@ -109,7 +109,7 @@ const labels = () => ({
   fault: t("Responsabilité du chauffeur", "Driver at fault"),
   unknown: t("À vérifier", "Check log"),
   disputed: t("Panne contestée", "Disputed breakdown"),
-  claim: t("Versement déclaré", "Reported payment"),
+  claim: t("Versement non confirmé", "Unconfirmed payment"),
   unmatched: t("Paiement non identifié", "Unidentified payment"),
   conflict: t("Code contradictoire", "Conflicting driver code"),
   proxy: t("Paiement par un tiers", "Third-party payer"),
@@ -305,12 +305,13 @@ function shell() {
     ${act("menu", ic("Menu"), "mobile", "Menu")}<a href="#home" class="logo" aria-label="Rive">${brand()}</a>
     <nav>${links.map(nav).join("")}${act("mobileGuide", ic("CircleHelp") + t("Guide rapide", "Quick guide"), "mobileGuide")}</nav>
     <div class="utilities">
+      ${!portable && !window.RiveHost ? `<a class="find" href="/driver" target="_blank" rel="noopener" aria-label="${t("Espace chauffeur", "Driver app")}" title="${t("Espace chauffeur", "Driver app")}">${ic("Smartphone")}</a>` : ""}
       ${act("find", ic("Search"), "find", t("Rechercher · ⌘ K", "Search · ⌘ K"))}
       ${act("help", ic("CircleHelp"), "guide", t("Guide rapide", "Quick guide"))}
       ${lang()}
       ${assistantButton()}
     </div></div></header>
-    <main>${demo ? `<div class="spread testbar"><b>${t("Espace de test · Soldes fictifs", "Test workspace · Simulated balances")}</b><div class="row"><a href="${testLink()}" target="_blank" rel="noopener">${t("Simulateur", "Simulator")}</a><a href="${mainLink()}">${t("Quitter", "Exit")}</a></div></div>` : ""}
+    <main>
     ${R.replay ? `<div class="spread replay"><span>${t("Exemple en lecture seule", "Read-only sample")} · ${replayLabel()}</span>${btn("live", "ArrowLeft", t("Retour au registre", "Current close"))}</div>` : ""}
     <section class="content"></section></main>`;
 }
@@ -318,7 +319,7 @@ function stamp() {
   const date = day(R.cutoff, { day: "numeric", month: "long", year: "numeric" });
   return act(
     "calendar",
-    ic("CalendarDays") + date + " · " + R.cutoff.slice(11) + " GMT" + (!demo ? ic("ChevronDown") : ""),
+    ic("CalendarDays") + date + " · " + R.cutoff.slice(11) + " GMT" + ic("ChevronDown"),
     "calendar",
   );
 }
@@ -347,7 +348,7 @@ function totals() {
       `<path d="M0 ${145 + i * 3.1} C 177 ${185 - i * 4}, 248 ${-10 + i * 6}, 433 ${49 + i * 4} S 655 ${185 + i * 4}, 881 ${122 + i * 3} S 1050 ${46 + i * 5}, 1240 ${52 + i * 3}"/>`,
   ).join("");
   return `<div class="metrics">
-    ${metric("jump:drivers/1", t("Total en retard", "Total overdue"), totalDebt(), debts().length + t(" chauffeurs sur ", " of ") + D.length + t("", " drivers"))}
+    ${metric("jump:drivers/" + outstandingFilter, t("Total à recouvrer", "Total outstanding"), totalDebt(), debts().length + t(" chauffeurs sur ", " of ") + D.length + t("", " drivers"))}
     ${metric("collections", t("Total encaissé", "Total collected"), totalPaid(), t("Hier", "Yesterday") + " · " + money(yesterday))}
     ${metric("jump:payments/5", t("Non affecté", "Unassigned"), waiting, detail)}
     ${metric("jump:cars/2", t("Véhicules à l’arrêt", "Off the road"), off.length, uncertain().length ? uncertain().length + t(" à confirmer", " unconfirmed") : t("Selon le registre", "From downtime records"), "/ " + C.length)}
@@ -396,8 +397,9 @@ function driverTable(arr) {
         ["expected", "Attendu", "Expected"],
         ["received", "Reçu", "Received"],
         ["balance", "Solde", "Balance"],
-        ["behind", "Retard (j)", "Days late"],
+        ["behind", "Retard (j)", "Days behind"],
       ].map(([key, f, e]) => ">" + sorter(key, t(f, e))),
+      t("Situation", "Status"),
       "",
     ],
     arr.map((d) =>
@@ -409,6 +411,7 @@ function driverTable(arr) {
         "~" + num(d.received),
         `~<b class="${d.balance > 0 ? "debt" : d.balance < 0 ? "credit" : ""}">${money(d.balance)}</b>`,
         "~" + behind(d),
+        statusCell(d),
         ic("ChevronRight"),
       ]),
     ),
@@ -454,7 +457,6 @@ function payments(arr, mini = false) {
 function list() {
   const all = t("Tous", "All"),
     options = {
-      drivers: [all, t("En retard", "Overdue"), t("À jour", "Settled"), t("Avoir", "Credit")],
       payments: [
         all,
         "Wave",
@@ -474,6 +476,12 @@ function list() {
       ],
       review: [t("À vérifier", "Open") + " · " + openQ().length, t("Traités", "Reviewed")],
     };
+  const filters = page !== "drivers"
+    ? tabs("filter", options[page], filter)
+    : filter === outstandingFilter
+      ? `<div class="row">${t("Soldes à recouvrer", "Outstanding balances")} · ${debts().length}
+          <a href="#drivers" class="link">${t("Tous les comptes", "All accounts")}${ic("ArrowRight")}</a></div>`
+      : statusTabs("filter", driverFilters, D, filter);
   let [title, sub] = {
     drivers: [
       t("Chauffeurs", "Drivers"),
@@ -521,7 +529,7 @@ function list() {
           : ""),
     ) +
     panel(
-      `<div class="toolbar"><div class="search">${ic("Search")}<input placeholder="${t("Rechercher…", "Search…")}" id="search" type="search" aria-label="${t("Rechercher", "Search")}" value="${esc(search)}"></div>${tabs("filter", options[page], filter)}</div>${page === "payments" ? paymentFilters() : ""}<div id="results">${results()}</div>`,
+      `<div class="toolbar${page === "drivers" ? " driverToolbar" : ""}"><div class="search">${ic("Search")}<input placeholder="${t("Rechercher…", "Search…")}" id="search" type="search" aria-label="${t("Rechercher", "Search")}" value="${esc(search)}"></div>${filters}</div>${page === "payments" ? paymentFilters() : ""}<div id="results">${results()}</div>`,
     )
   );
 }
@@ -536,7 +544,7 @@ const visibleDrivers = () =>
     D.filter(
       (d) =>
         match(d.name, d.code, d.phone, d.vehicle) &&
-        [true, d.balance > 0, !d.balance, d.balance < 0][filter],
+        (!filter || (filter === outstandingFilter ? d.balance > 0 : accountStatus(d) === driverFilters[filter])),
     ),
   );
 function visiblePayments() {
@@ -652,9 +660,7 @@ function dataPage() {
     heading(
       t("Données", "Data"),
       t("Clôture à l’heure d’Abidjan · GMT", "Close in Abidjan time · GMT"),
-      (demo
-        ? ""
-        : btn("import", "CloudUpload", t("Actualiser les fichiers", "Update files"), "primary")) +
+      btn("import", "CloudUpload", t("Actualiser les fichiers", "Update files"), "primary") +
         btn("reset", "RotateCcw", t("Réinitialiser", "Reset")),
     ) +
     `<div class="stack">${officeTools()}
@@ -710,9 +716,11 @@ function driver(code, idx = 0) {
     rate = R.cars[d.vehicle]?.driver === code ? R.cars[d.vehicle].rate : d.rate;
   show(
     t("Compte chauffeur", "Driver account"),
-    `<div class="spread">${name(d)}<span class="muted">${esc(d.phone)}</span></div><div class="box"><div class="spread"><span>${d.balance < 0 ? t("Avoir", "Credit") : t("Reste à payer", "Amount due")}</span><b class="big ${d.balance > 0 ? "debt" : "credit"}">${money(Math.abs(d.balance))}</b></div>
+    `<div class="spread">${name(d)}<span class="muted">${esc(d.phone)}</span></div>
+ ${statusCell(d)}
+ <div class="box"><div class="spread"><span>${d.balance < 0 ? t("Avoir", "Credit") : t("Reste à payer", "Amount due")}</span><b class="big ${d.balance > 0 ? "debt" : "credit"}">${money(Math.abs(d.balance))}</b></div>
  ${line(t("Report", "Opening"), num(d.opening))}${line(t("Montant attendu", "Expected charges"), num(d.expected))}${line(t("Reçu hors caution", "Paid, excluding deposit"), num(d.received))}${line(t("Retard en jours", "Days behind"), behind(d))}${line(t("Caution reçue sur la période", "Deposit this period"), num(d.deposit))}</div>
- <div class="spread"><span>${d.vehicle ? act("car:" + d.vehicle, esc(d.vehicle), "link") + " · " + money(rate) + " / " + t("jour", "day") : t("Sans véhicule", "No vehicle")}</span>${d.balance > 0 && !waitingForCall(d) ? btn("draft:" + code, "MessageSquareText", holds(code).length ? checkLabel() : t("Relance", "Draft"), "primary") : ""}</div>
+ <div class="spread"><span>${d.vehicle ? act("car:" + d.vehicle, esc(d.vehicle), "link") + " · " + money(rate) + " / " + t("jour", "day") : t("Sans véhicule", "No vehicle")}</span>${d.balance > 0 && accountStatus(d) !== "postponed" ? btn("draft:" + code, "MessageSquareText", holds(code).length ? checkLabel() : t("Relance", "Draft"), "primary") : ""}</div>
  ${accountTools(d)}
  ${qs.map((q) => issueItem(q)).join("")}${tabs("detail", [t("Calendrier", "Schedule"), t("Versements", "Payments") + " · " + ps.length, "Yango"], idx)}
  ${
@@ -762,6 +770,7 @@ function car(v) {
     esc(v) + " · " + esc(c.plate),
     `<h2>${esc(c.make_model)}</h2><div>${line(t("Assurance au", "Insurance until"), esc(c.insurance_valid_until) || "—")}${c.insuranceStatus !== "valid" ? insurance(c) : ""}${line(t("Tarif", "Rate"), money(c.rate))}</div>
  ${btn("incident:" + v, "Plus", t("Saisir un arrêt", "Log downtime"))}
+ ${!portable && !R.replay && c.driver ? btn("ownership:" + c.driver, "Car", t("Rachat du véhicule", "Vehicle ownership")) : ""}
  ${(c.assignments || [])
    .map((row) =>
      act(
@@ -797,10 +806,19 @@ function pay(id) {
   );
 }
 function draft(code) {
-  if (waitingForCall(R.drivers[code])) return followUp(code);
   if (!(R.drivers[code]?.balance > 0)) return driver(code);
   const d = R.drivers[code],
     pending = holds(code);
+  // A deferred account can still be investigated, without contacting the driver.
+  if (waitingForCall(d)) {
+    if (!pending.length) return followUp(code);
+    return show(
+      t("Vérification du dossier", "Verify account"),
+      name(d) + `<div class="notice amber">${followDate(d)} · ${t("Relances suspendues", "Contact postponed")}</div>` +
+        pending.map((q) => issueItem(q, true)).join(""),
+      "driver:" + code,
+    );
+  }
   const msg = pending.length
     ? R.proofDrafts[code]
     : `Bonjour ${d.name}, ${d.status === "left" ? "suite à la fin de votre contrat, il reste à régler" : "votre solde à régler est de"} ${d.balance.toLocaleString("fr-FR")} FCFA au ${R.cutoff.slice(0, 10).split("-").reverse().join("/")} à ${R.cutoff.slice(11)} GMT. Merci de régler par Wave avec le code ${code} ou au bureau de Yopougon. Si vous avez déjà payé, merci de nous transmettre le reçu. Équipe LBP`;
@@ -818,12 +836,11 @@ function draft(code) {
         ${submit(ic("Send") + t("Simuler l’envoi WhatsApp", "Simulate WhatsApp send"))}
         ${btn("copy", "Copy", t("Copier le brouillon", "Copy draft"))}
         ${btn("chat:" + code, "History", t("Conversation", "Conversation"))}</form>
-        <small>${t("Visible dans l’espace chauffeur de ce registre. Aucun envoi via WhatsApp.", "Visible in this workspace’s driver view. Nothing goes through WhatsApp.")}</small>`}`,
+        <small>${t("Visible par le chauffeur dans Rive. Aucun envoi via WhatsApp.", "Visible to the driver in Rive. Nothing goes through WhatsApp.")}</small>`}`,
     "driver:" + code,
   );
 }
 function nextStep(d) {
-  if (waitingForCall(d)) return followDate(d);
   const held = holds(d.code);
   if (held.length) return t("Vérifier", "Verify") + " · " + held.map((q) => L(q.kind)).join(", ");
   if (d.followUp) return followDate(d);
@@ -840,8 +857,8 @@ function summary() {
     title = t("Rapport du jour", "Daily report"),
     stamp = `LBP · ${day(R.cutoff, { day: "numeric", month: "long", year: "numeric" })} · ${R.cutoff.slice(11)} GMT · ${t("Rév.", "Rev.")} ${R.rev}`;
   const row = (body) => `<tr><td>${body}</td></tr>`;
-  const banner = demo
-    ? `<div class="testmark">${t("TEST • DONNÉES SIMULÉES", "TEST • SIMULATED DATA")}</div>`
+  const banner = R.events.length
+    ? `<div class="testmark">${t("PAIEMENTS SIMULÉS INCLUS", "INCLUDES SIMULATED PAYMENTS")}</div>`
     : R.replay
       ? `<div class="testmark">${replayLabel()}</div>`
       : "";
@@ -859,7 +876,7 @@ function summary() {
   const intro =
     line(t("Encaissé hier", "Collected yesterday") + " · " + day(R.end), money(sum(y, (p) => p.amount))) +
     line(t("Depuis minuit", "Since midnight"), money(currentReceipts())) +
-    line(t("En retard", "Overdue"), money(sum(debts(), (d) => d.balance))) +
+    line(t("Total à recouvrer", "Total outstanding"), money(sum(debts(), (d) => d.balance))) +
     line(
       t("À relancer", "Ready for contact") + " · " + available.length,
       money(sum(available, (d) => d.balance)),
@@ -1072,16 +1089,15 @@ function imports() {
 function simulator() {
   let e = R.events.at(-1);
   return `<div class="sim stack"><div class="spread">${brand()}${lang()}</div>
- ${panel(`<div class="pad stack"><div class="spread"><h1>${t("Simulateur", "Simulator")}</h1>${tag("TEST · XOF", "amber")}</div>
- <small>${t("Simulation indépendante de Wave. Aucun transfert réel.", "Independent Wave simulation. No real money moves.")}</small>
+ ${panel(`<div class="pad stack"><div class="spread"><h1>${t("Simulation Wave", "Wave simulation")}</h1>${tag("XOF", "amber")}</div>
+ <small>${t("La simulation met à jour les soldes du tableau de bord et des chauffeurs. Aucun transfert réel.", "Simulated payments update the dashboard and driver balances. No real money moves.")}</small>
  <form id="simulate" class="stack"><label>${t("Payeur", "Payer")}<select id="payer" name="driver">${options("LBP-11").replace(t("Choisir…", "Choose…"), t("Inconnu", "Unknown"))}</select></label>
  <div id="wallet"></div><div class="split"><label>${t("Montant", "Amount")} · FCFA<input name="amount" type="number" required min="1" value="11000"></label><label>${t("Référence", "Reference")}<input name="reference" maxlength="80" id="reference" value="LBP-11"></label></div>
  <label>${t("Scénario", "Scenario")}<select name="mode"><option value="pay">${t("Paiement", "Payment")}</option><option value="fail">${t("Échec", "Decline")}</option></select></label>
  ${submit(t("Simuler le versement", "Simulate payment"))}</form>
  <div id="outcome"></div><div class="error"></div>
  ${e ? `<small>${esc(e.type)} · ${esc(e.data.id)}</small><div class="actions">${btn("retry", "RefreshCw", t("Rejouer", "Replay"))}${e.type === "merchant.payment_received" ? btn("refund", "Undo2", t("Rembourser", "Refund")) : ""}</div>` : ""}
- <a class="btn" target="_blank" rel="noopener" href="${portable ? "?demo" : "/?demo"}">${ic("ExternalLink")}${t("Ouvrir le tableau de test", "Open test dashboard")}</a>
- ${act("reset", t("Effacer les essais", "Reset tests"), "link")}</div>`)}
+ </div>`)}
  <a href="${mainLink()}" class="link">${ic("ArrowLeft")}${t("Retour aux comptes", "Back to accounts")}</a></div>`;
 }
 function wallet() {
@@ -1094,11 +1110,11 @@ function wallet() {
       (p) => p.amount,
     );
   $("#wallet").innerHTML =
-    `<div class="notice green">${t("Portefeuille test", "Test wallet")} · ${money(amount)}${user ? `<b>${t("Solde chauffeur", "Driver balance")} · ${money(user.balance)}</b>` : ""}</div>`;
+    `<div class="notice green">${t("Portefeuille fictif", "Simulated wallet")} · ${money(amount)}${user ? `<b>${t("Solde chauffeur", "Driver balance")} · ${money(user.balance)}</b>` : ""}</div>`;
 }
 function render() {
   document.documentElement.lang = en ? "en" : "fr";
-  $("#root").innerHTML = (window.RiveHost?.bar(false, demo, en) || "") + (sim ? simulator() : shell());
+  $("#root").innerHTML = (window.RiveHost?.bar(false, en) || "") + (sim ? simulator() : shell());
   if (sim) wallet();
   else $(".content").innerHTML = ({ home, data: dataPage, messages: inbox }[page] || list)();
   if (R.replay)
@@ -1155,6 +1171,10 @@ function failure(e) {
 async function save(op, fields = {}) {
   if (R.replay) throw Error(t("Lecture seule", "Read only"));
   await request(api, { op, rev: R.rev, ...fields });
+  if (
+    op === "cancelFollowUp" && collectionFilters[subset] === "postponed" &&
+    !D.some((d) => d.code !== fields.driver && accountStatus(d) === "postponed")
+  ) subset = 0;
   await refresh();
   $("#drawer").close();
   toast(t("Enregistré", "Saved"));
@@ -1237,7 +1257,7 @@ function csv() {
     .join("\r\n");
   let a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["\ufeff" + body], { type: "text/csv" }));
-  a.download = `${demo ? "TEST-" : ""}${page}-${R.end}.csv`;
+  a.download = `${R.events.length ? "SIM-" : ""}${page}-${R.end}.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -1245,8 +1265,6 @@ async function action(s) {
   let [k, ...args] = s.split(":"),
     x = args.join(":");
   switch (k) {
-    case "access":
-      return driverAccess(x);
     case "ownership":
       return agreement(x);
     case "reload":
@@ -1282,21 +1300,9 @@ async function action(s) {
     }
     case "previewAI":
       return previewAI();
-    case "quick":
-      quickAnswer(x);
-      break;
     case "followUp":
     case "cancelFollowUp":
       followUp(x, k === "cancelFollowUp");
-      break;
-    case "focusGroup":
-      $("#drawer").close();
-      if (page !== "home") {
-        location.hash = "home-" + x;
-      } else {
-        subset = +x;
-        render();
-      }
       break;
     case "applied": {
       const [id, dt] = args;
@@ -1471,7 +1477,7 @@ async function action(s) {
       draft(x);
       break;
     case "copy":
-      if ((await request(demo ? "/rev?demo" : "/rev")) !== R.rev) {
+      if ((await request("/rev")) !== R.rev) {
         await refresh();
         $("#drawer").close();
         return toast(
@@ -1507,7 +1513,7 @@ async function action(s) {
     case "reset":
       show(
         t("Réinitialiser", "Reset"),
-        `<p>${window.RiveHost ? t("Réinitialiser les données de cette démo pour tous les participants ?", "Reset this demo for everyone using its link?") : demo ? t("Supprimer tous les essais de cette session ?", "Clear all tests in this session?") : t("Revenir aux sept fichiers fournis ? Les changements locaux seront archivés.", "Restore the seven original files? Local changes will be archived.")}</p>${btn("confirmReset", "RotateCcw", t("Confirmer", "Confirm"), "primary")}`,
+        `<p>${window.RiveHost ? t("Réinitialiser les données de cette démo pour tous les participants ?", "Reset this demo for everyone using its link?") : t("Revenir aux sept fichiers fournis ? Les changements locaux seront archivés.", "Restore the seven original files? Local changes will be archived.")}</p>${btn("confirmReset", "RotateCcw", t("Confirmer", "Confirm"), "primary")}`,
       );
       break;
     case "confirmReset":
@@ -1517,7 +1523,7 @@ async function action(s) {
     case "help":
       show(
         t("Guide rapide", "Quick guide"),
-        `<p>${t("1. Dans Données, importez des fichiers complets et vérifiez la date de clôture. Les charges s’arrêtent la veille, les encaissements à l’heure indiquée.", "1. Under Data, update full files and check the close time. Charges end yesterday. Receipts include the cutoff time.")}</p><p>${t("2. Vérifiez les cas en attente et les reçus de caisse. Ouvrez un compte pour retrouver les jours dus et les paiements associés.", "2. Review exceptions and cash receipts. Open an account to trace charges and payments.")}</p><p>${t("3. Relisez les relances avant de les copier. Imprimez le rapport du jour. Le simulateur utilise des comptes de test séparés.", "3. Check drafts before copying. Print the daily report. The simulator uses separate test accounts.")}</p><p>${t("4. Dans un compte, planifiez le prochain appel pour mettre la relance en pause. L’assistant peut expliquer le solde. Vérifiez les chiffres avant toute action.", "4. Schedule a follow-up from a driver’s account to pause reminders. Ask Rive can explain the balance. Check the figures before acting.")}</p>${btn("map", "Download", t("Schéma du système · PDF", "System map · PDF"))}`,
+        `<p>${t("1. Dans Données, importez des fichiers complets et vérifiez la date de clôture. Les charges s’arrêtent la veille, les encaissements à l’heure indiquée.", "1. Under Data, update full files and check the close time. Charges end yesterday. Receipts include the cutoff time.")}</p><p>${t("2. Vérifiez les cas en attente et les reçus de caisse. Ouvrez un compte pour retrouver les jours dus et les paiements associés.", "2. Review exceptions and cash receipts. Open an account to trace charges and payments.")}</p><p>${t("3. Relisez les relances avant de les copier. Imprimez le rapport du jour. Les paiements simulés mettent à jour les soldes des chauffeurs.", "3. Check drafts before copying. Print the daily report. Simulated payments update driver balances.")}</p><p>${t("4. Choisissez « Me le rappeler plus tard » pour suspendre les relances. Vérifiez les chiffres avant toute action.", "4. Choose “Remind me later” on a driver’s account to pause reminders. Check the figures before acting.")}</p>${btn("map", "Download", t("Schéma du système · PDF", "System map · PDF"))}`,
       );
       break;
   }
@@ -1699,7 +1705,7 @@ function tip(e) {
 for (let evt of ["pointermove", "focusin", "click"]) document.addEventListener(evt, tip);
 function route() {
   const [dest, option] = location.hash.slice(1).split("-");
-  const max = { drivers: 3, payments: 6, messages: 2, review: 1, cars: 3, data: 0 };
+  const max = { drivers: outstandingFilter, payments: 6, messages: 2, review: 1, cars: 3, data: 0 };
   page = Object.hasOwn(max, dest) ? dest : "home";
   filter = +option >= 0 && +option <= max[page] && Number.isInteger(+option) ? +option : 0;
   subset = page === "home" && ["1", "2", "3"].includes(option) ? +option : 0;
@@ -1725,7 +1731,7 @@ route();
 async function checkDesk() {
   if (!R || document.hidden) return;
   try {
-    const rev = await request(demo ? "/rev?demo" : "/rev");
+    const rev = await request("/rev");
     if (R.replay || sim || rev <= R.rev) return;
     if ($("#drawer").open) {
       // Preserve cited evidence, drafts and active searches during refresh.
@@ -1749,7 +1755,7 @@ async function checkDesk() {
     } else if (!document.activeElement.matches("input,select,textarea")) await refresh();
   } catch { /* Keep the current view while the server is unavailable. */ }
 }
-if (!portable || (demo && !sim)) {
-  if (!window.RiveHost) setInterval(checkDesk, demo ? 1500 : 6000);
+if (!sim) {
+  if (!window.RiveHost) setInterval(checkDesk, 3000);
   window.addEventListener("focus", checkDesk);
 }

@@ -199,7 +199,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         click("close")
         click("lang:0")
         click("summary")
-        assert "DONNÉES SIMULÉES" in page.inner_text("#report .testmark")
+        assert "PAIEMENTS SIMULÉS INCLUS" in page.inner_text("#report .testmark")
         # Stress the repeating table header without changing any underlying data.
         page.locator("#report tbody").evaluate(
             "(e) => e.innerHTML = e.innerHTML.repeat(3)"
