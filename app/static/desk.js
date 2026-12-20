@@ -128,6 +128,12 @@ function statusCell(d) {
   const detail = statusReason(d, status);
   return `<span class="accountStatus" data-status="${status}"><span>${statusLabels()[status]}</span>${detail ? `<small>${detail}</small>` : ""}</span>`;
 }
+function draftButton(d, cls = "") {
+  const status = accountStatus(d);
+  if (status === "verify") return btn("draft:" + d.code, "ClipboardCheck", checkLabel(), "check");
+  if (status === "overdue") return btn("draft:" + d.code, "MessageSquareText", t("Relancer", "Draft reminder"), cls);
+  return "";
+}
 function statusTabs(key, keys, drivers, selected) {
   const counts = { all: drivers.length };
   for (const d of drivers) {
@@ -163,19 +169,12 @@ function focusTable() {
       "",
     ],
     rows.map((d) => {
-      const status = accountStatus(d);
-      const held = status === "verify";
       const last = P.find(
         (p) => p.driver === d.code && p.kind === "payment" && p.amount > (p.reversed || 0),
       );
-      const action = status === "postponed"
+      const action = accountStatus(d) === "postponed"
         ? btn("followUp:" + d.code, "CalendarCheck", t("Modifier", "Reschedule"), "later")
-        : btn(
-            "draft:" + d.code,
-            held ? "ClipboardCheck" : "MessageSquareText",
-            held ? checkLabel() : t("Relancer", "Draft reminder"),
-            held ? "check" : "",
-          );
+        : draftButton(d);
       return tr("driver:" + d.code, [
         name(d, true),
         `~<b>${num(d.balance)} <em>F</em></b><small class="miniDays">${behind(d)} ${t("j", "d")}</small>`,

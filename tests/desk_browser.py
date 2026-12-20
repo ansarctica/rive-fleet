@@ -45,6 +45,19 @@ def run_checks(page):
                 width,
             )
 
+        click("driver:LBP-18")
+        assert page.locator('#drawer [data-status="verify"] + .check[data-act="draft:LBP-18"]').count() == 1
+        assert page.locator('#drawer .box [data-act="car:V-18"]').count() == 1
+        for width, rows in [(320, 2), (390, 2), (1440, 1)]:
+            page.set_viewport_size({"width": width, "height": 900})
+            assert page.locator("#drawer .accountTools").evaluate("""(tools, rows) => {
+                const buttons = [...tools.children];
+                return buttons.length === 4 && tools.scrollWidth <= tools.clientWidth &&
+                    new Set(buttons.map(b => b.offsetTop)).size === rows &&
+                    new Set(buttons.map(b => b.offsetHeight)).size === 1;
+            }""", rows), (lang, width)
+        click("close")
+
     # The total includes every positive balance. Status filters are disjoint.
     assert page.locator('.focus [data-status="overdue"]').count() == 7
     assert page.locator('.focus [data-status="verify"] small').all_text_contents() == [

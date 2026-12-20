@@ -717,10 +717,12 @@ function driver(code, idx = 0) {
   show(
     t("Compte chauffeur", "Driver account"),
     `<div class="spread">${name(d)}<span class="muted">${esc(d.phone)}</span></div>
- ${statusCell(d)}
+ <div class="spread">${statusCell(d)}${draftButton(d, "primary")}</div>
  <div class="box"><div class="spread"><span>${d.balance < 0 ? t("Avoir", "Credit") : t("Reste à payer", "Amount due")}</span><b class="big ${d.balance > 0 ? "debt" : "credit"}">${money(Math.abs(d.balance))}</b></div>
- ${line(t("Report", "Opening"), num(d.opening))}${line(t("Montant attendu", "Expected charges"), num(d.expected))}${line(t("Reçu hors caution", "Paid, excluding deposit"), num(d.received))}${line(t("Retard en jours", "Days behind"), behind(d))}${line(t("Caution reçue sur la période", "Deposit this period"), num(d.deposit))}</div>
- <div class="spread"><span>${d.vehicle ? act("car:" + d.vehicle, esc(d.vehicle), "link") + " · " + money(rate) + " / " + t("jour", "day") : t("Sans véhicule", "No vehicle")}</span>${d.balance > 0 && accountStatus(d) !== "postponed" ? btn("draft:" + code, "MessageSquareText", holds(code).length ? checkLabel() : t("Relance", "Draft"), "primary") : ""}</div>
+ ${line(t("Report", "Opening"), num(d.opening))}${line(t("Montant attendu", "Expected charges"), num(d.expected))}${line(t("Reçu hors caution", "Paid, excluding deposit"), num(d.received))}${line(t("Retard en jours", "Days behind"), behind(d))}${line(t("Caution reçue sur la période", "Deposit this period"), num(d.deposit))}
+ ${d.vehicle
+    ? line(act("car:" + d.vehicle, ic("Car") + esc(d.vehicle) + ic("ChevronRight"), "link"), money(rate) + " / " + t("jour", "day"))
+    : line(t("Véhicule", "Vehicle"), t("Sans véhicule", "No vehicle"))}</div>
  ${accountTools(d)}
  ${qs.map((q) => issueItem(q)).join("")}${tabs("detail", [t("Calendrier", "Schedule"), t("Versements", "Payments") + " · " + ps.length, "Yango"], idx)}
  ${

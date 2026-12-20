@@ -203,7 +203,7 @@ function followUp(code, cancel = false) {
 }
 function accountTools(d) {
   const code = d.code;
-  return `<div class="actions accountTools">
+  return `<div class="accountTools">
     ${btn("statement:" + code, "Eye", t("Aperçu", "Preview"))}
     ${d.balance > 0 && !R.replay ? btn("followUp:" + code, "CalendarCheck", d.followUp ? followDate(d) : t("Me le rappeler plus tard", "Remind me later")) : ""}
     ${!R.replay ? btn("chat:" + code, "MessageSquareText", "WhatsApp") : ""}
